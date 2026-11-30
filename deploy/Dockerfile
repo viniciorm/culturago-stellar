@@ -12,6 +12,7 @@ WORKDIR /app
 COPY --from=base /app/node_modules ./node_modules
 COPY . .
 
+ARG GIT_SHA=unknown
 ARG NEXT_PUBLIC_CULTURAGO_ENV
 ARG NEXT_PUBLIC_ENVIRONMENT
 ARG NEXT_PUBLIC_APP_URL
@@ -43,9 +44,13 @@ RUN pnpm run build
 FROM node:22-alpine AS runner
 WORKDIR /app
 
+ARG GIT_SHA=unknown
+LABEL org.opencontainers.image.revision="$GIT_SHA"
+
 ENV NODE_ENV=production
 ENV PORT=3080
 ENV HOSTNAME="0.0.0.0"
+ENV CULTURAGO_BUILD_SHA="$GIT_SHA"
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs

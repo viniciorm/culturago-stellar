@@ -57,4 +57,11 @@ describe('DEV Deployment Port & Healthcheck Invariants', () => {
     expect(composeProd).toMatch(/["']127\.0\.0\.1:3080:3080["']/);
     expect(composeProd).toMatch(/- PORT=3080/);
   });
+
+  it('7. embeds OCI git revision traceability in Dockerfile and DEV compose build args', () => {
+    expect(dockerfile).toMatch(/ARG GIT_SHA=unknown/);
+    expect(dockerfile).toMatch(/LABEL org\.opencontainers\.image\.revision="\$GIT_SHA"/);
+    expect(dockerfile).toMatch(/ENV CULTURAGO_BUILD_SHA="\$GIT_SHA"/);
+    expect(composeDev).toMatch(/GIT_SHA:\s*\$\{GIT_SHA:-unknown\}/);
+  });
 });

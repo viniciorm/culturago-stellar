@@ -1,0 +1,94 @@
+{
+  "observedAt": "2026-11-30T16:22:32Z",
+  "baseMergeCommit": "9b30d9baa37014228aa263243c0d44080835f4e5",
+  "branch": "feat/week-4-d4-release",
+  "testnetProtocolVersionObserved": 30,
+  "stellarSdkVersion": "16.2.0",
+  "ravenReadOnlyCheck": {
+    "status": "succeeded",
+    "observedAtRangeUtc": [
+      "2026-11-30T15:59:29.926Z",
+      "2026-11-30T16:17:38.393Z"
+    ],
+    "toolsInvoked": [
+      "stellar-raven:search",
+      "stellar-raven:execute"
+    ],
+    "operationsExecuted": [
+      "stellarDocs.search_rpc_horizon_data_docs",
+      "stellarDocs.search_soroban_contract_docs",
+      "stellarDocs.search_docs",
+      "stellarDocs.get_doc_page",
+      "scout.searchResearch",
+      "scout.explainRepo",
+      "codemode.skill.read"
+    ],
+    "sources": [
+      "https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/simulateTransaction",
+      "https://developers.stellar.org/docs/build/guides/transactions/simulateTransaction-Deep-Dive#handling-archived-ledger-entries",
+      "https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration",
+      "https://developers.stellar.org/docs/build/guides/archival/restore-data",
+      "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0066.md#automatic-entry-restoration",
+      "https://github.com/stellar/js-stellar-sdk"
+    ],
+    "summary": "Starting in Protocol 23 (CAP-66), Stellar RPC hydrates archived Persistent/Instance entries during simulateTransaction, returns the stored contract value in results[0].xdr, normally omits restorePreamble, and records the archived readWrite footprint indices inside SorobanTransactionData.ext (switch=1, SorobanResourcesExtV0.archivedSorobanEntries). A genuinely absent entry executes Option::None (scvVoid) with ext.switch()=0 and no restorePreamble. @stellar/stellar-sdk@16.2.0 does not expose a top-level archivedSorobanEntries property and rpc.Api.isSimulationRestore(sim) checks only restorePreamble; archived indices are accessible via sim.transactionData.build().ext().resourceExt().archivedSorobanEntries()."
+  },
+  "focusedTest1_readbackArchivedVsAbsent": {
+    "testFile": "tests/infrastructure/sdk-soroban-transport.test.ts",
+    "command": "pnpm exec vitest run tests/infrastructure/sdk-soroban-transport.test.ts",
+    "transactionsTransmitted": 0,
+    "expected": {
+      "absentEntry": "readback() returns null (mapped upstream to exists=false / public state 'absent')",
+      "archivedPersistentP23WithoutRestorePreamble": "isSimulationRestore(sim) === false, transactionData.ext().switch() === 1 with archivedSorobanEntries=[0], and readback() returns the hydrated CredentialRecord (never misclassified as null/'absent')",
+      "archivedWithRestorePreambleFallback": "isSimulationRestore(sim) === true and readback() throws domainError('STELLAR_UNAVAILABLE')"
+    },
+    "observed": {
+      "absentResult": null,
+      "archivedP23IsSimulationRestore": false,
+      "archivedP23ExtSwitch": 1,
+      "archivedP23Indices": [0],
+      "archivedP23ReturnedRecord": true,
+      "archivedMetadataSurfacedToCaller": false
+    },
+    "blocksD4SowFlow": false,
+    "limitationNote": "readback() accurately distinguishes a genuinely absent record (null) from an archived record, though under Protocol 23+ auto-restore simulation it returns the hydrated record without surfacing archival TTL metadata."
+  },
+  "focusedTest2_buildRestoreXdrSelection": {
+    "testFile": "tests/infrastructure/sdk-soroban-transport.test.ts",
+    "command": "pnpm exec vitest run tests/infrastructure/sdk-soroban-transport.test.ts",
+    "transactionsTransmitted": 0,
+    "preFixObservationOn_9b30d9baa3": {
+      "rootCause": "SdkSorobanTransport.buildRestoreXdr() called rpc.assembleTransaction(raw, sim), which in @stellar/stellar-sdk@16.2.0 always applies sim.transactionData (the main invocation footprint/fee) instead of sim.restorePreamble.transactionData.",
+      "expectedRestoreFootprint": {
+        "operationType": "restoreFootprint",
+        "readOnlyKeysCount": 0,
+        "readWriteKeys": ["archived_target_rw"],
+        "sorobanResourceFee": 2750,
+        "txTotalFee": 2850,
+        "instructions": 0
+      },
+      "observedBeforeFix": {
+        "operationType": "restoreFootprint",
+        "readOnlyKeysCount": 1,
+        "readWriteKeys": ["invocation_rw"],
+        "sorobanResourceFee": 500,
+        "txTotalFee": 600,
+        "instructions": 150000
+      }
+    },
+    "postFixVerificationOn_feat_week_4_d4_release": {
+      "fixAppliedIn": "src/infrastructure/stellar/SdkSorobanTransport.ts",
+      "observedAfterFix": {
+        "operationType": "restoreFootprint",
+        "readOnlyKeysCount": 0,
+        "readWriteKeys": ["archived_target_rw"],
+        "sorobanResourceFee": 2750,
+        "txTotalFee": 2850,
+        "instructions": 0,
+        "sendTransactionCalls": 0
+      }
+    },
+    "blocksD4SowFlow": false,
+    "impactAssessment": "Did not block D4 operational Testnet issuance or public verification because Testnet runs Protocol 30 (CAP-66 automatic restoration without restorePreamble) and operational contract CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6 has live TTLs; defect is now resolved and covered by regression test."
+  }
+}

@@ -4,6 +4,7 @@ services:
       context: ..
       dockerfile: deploy/Dockerfile
       args:
+        GIT_SHA: ${GIT_SHA:-unknown}
         NEXT_PUBLIC_CULTURAGO_ENV: ${NEXT_PUBLIC_CULTURAGO_ENV:-testnet}
         NEXT_PUBLIC_ENVIRONMENT: ${NEXT_PUBLIC_ENVIRONMENT:-development}
         NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-https://dev.culturago.cl}
