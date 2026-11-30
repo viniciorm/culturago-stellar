@@ -1,0 +1,741 @@
+{
+  "schema": "culturago.defensive-contract-review.v1",
+  "executedAt": "2026-11-30T17:16:33.996Z",
+  "reviewedSha": "16df297a35709bf951c8d1676f054ffb2638357b",
+  "pullRequest": "https://github.com/viniciorm/culturago-stellar/pull/18",
+  "contractsTreeParity": {
+    "baselineSha": "e1888f39aca361f2be102a71a0257a428e8c7faa",
+    "diffPaths": [
+      "contracts/",
+      "rust-toolchain.toml"
+    ],
+    "changedFiles": 0
+  },
+  "previousCampaign": {
+    "date": "2026-11-15",
+    "report": "https://docs.google.com/document/d/1zKRn6YvhVWUty48F9SsYDtiQ2GeLrW901G6vd9m3NAo/edit",
+    "tool": "Kuyfi 0.2.0 (2da3200780f83aee626e90c441f312d1f847e5c4)",
+    "vectors": 45,
+    "findings": 0,
+    "exitCode": 3,
+    "functionsCovered": 7
+  },
+  "verdict": "PARCIAL",
+  "guardrails": {
+    "operationalCredentialContract": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6 (no invocado)",
+    "entityRegistryTestnet": "CBUUMXY77DF4QG5KY5H37SEV63HOLPIVEUZGP2UEQ4PGBNWC2JYFJQGO (solo lectura de WASM)",
+    "contractBroadcasts": 0,
+    "friendbotAccountsFundedByKuyfi": 2,
+    "friendbotCallsByEnforcingMatrix": 0,
+    "devTestnetMutations": "CULTURAGO_ALLOW_TESTNET_MUTATIONS=false sin cambios",
+    "secretsPersisted": 0
+  },
+  "wasmParity": {
+    "syntheticCanary": {
+      "contractId": "CBJKJVMLTOMSSSEK6YIF6K4PO2LNABDZH3ZQZGD5D4TC62YRWEXX6YSZ",
+      "sha256": "263e95eec2f6eaacff362267bd2cdd4c1c55bc4584dac044c9049e33b1cb9f21",
+      "sizeBytes": 17545,
+      "matchesOperational": true
+    },
+    "entityRegistry": {
+      "contractId": "CBUUMXY77DF4QG5KY5H37SEV63HOLPIVEUZGP2UEQ4PGBNWC2JYFJQGO",
+      "sha256": "76f229bf36817460e7eff531e8cc8b7967d3d419365edc2d8bd630298443a941",
+      "sizeBytes": 13346,
+      "matchesManifest": true
+    }
+  },
+  "kuyfi": {
+    "version": "0.2.0",
+    "commit": "2da3200780f83aee626e90c441f312d1f847e5c4",
+    "target": "CBJKJVMLTOMSSSEK6YIF6K4PO2LNABDZH3ZQZGD5D4TC62YRWEXX6YSZ",
+    "replay7Functions": {
+      "reportId": "kyf-20261130T171414Z-6db73ad0",
+      "seed": {
+        "value": 42,
+        "generated": false
+      },
+      "exitCode": 3,
+      "mode": "simulate-only",
+      "allowedFunctions": [
+        "issue_credential_v2",
+        "revoke_credential",
+        "link_issuer_operator",
+        "unlink_issuer_operator",
+        "allow_hash_schema",
+        "transfer_admin",
+        "accept_admin_transfer"
+      ],
+      "maxVectors": 100,
+      "blockedSends": 0,
+      "refusedByBudget": 0,
+      "findings": 0,
+      "bySeverity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "preconditionFail": 0
+      },
+      "gate": {
+        "decidedBy": "fail_on_incomplete",
+        "reasons": [
+          "--fail-on-incomplete: 2 vector(s) not evaluated"
+        ]
+      },
+      "functionsWithZeroInvocations": [
+        "get_v2_scope",
+        "grant_issuer",
+        "__constructor",
+        "grant_revoker",
+        "revoke_issuer",
+        "get_credential",
+        "revoke_revoker",
+        "issue_credential",
+        "verify_credential",
+        "is_issuer_operator",
+        "accept_admin_transfer",
+        "get_credential_by_token_id"
+      ],
+      "notEvaluated": [
+        {
+          "function": "link_issuer_operator",
+          "vector": "UNAUTHORIZED_ADDR_CALL"
+        },
+        {
+          "function": "unlink_issuer_operator",
+          "vector": "UNAUTHORIZED_ADDR_CALL"
+        }
+      ],
+      "operationalErrors": 0
+    },
+    "expanded17Functions": {
+      "reportId": "kyf-20261130T171709Z-803d07ce",
+      "seed": {
+        "value": 42,
+        "generated": false
+      },
+      "exitCode": 3,
+      "mode": "simulate-only",
+      "allowedFunctions": [
+        "issue_credential_v2",
+        "issue_credential",
+        "revoke_credential",
+        "link_issuer_operator",
+        "unlink_issuer_operator",
+        "grant_issuer",
+        "revoke_issuer",
+        "grant_revoker",
+        "revoke_revoker",
+        "allow_hash_schema",
+        "transfer_admin",
+        "accept_admin_transfer",
+        "verify_credential",
+        "is_issuer_operator",
+        "get_credential",
+        "get_v2_scope",
+        "get_credential_by_token_id"
+      ],
+      "maxVectors": 250,
+      "blockedSends": 0,
+      "refusedByBudget": 0,
+      "findings": 0,
+      "bySeverity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "preconditionFail": 0
+      },
+      "gate": {
+        "decidedBy": "fail_on_incomplete",
+        "reasons": [
+          "--fail-on-incomplete: 7 vector(s) not evaluated"
+        ]
+      },
+      "functionsWithZeroInvocations": [
+        "__constructor",
+        "accept_admin_transfer"
+      ],
+      "notEvaluated": [
+        {
+          "function": "grant_issuer",
+          "vector": "UNAUTHORIZED_ADDR_CALL"
+        },
+        {
+          "function": "grant_revoker",
+          "vector": "UNAUTHORIZED_ADDR_CALL"
+        },
+        {
+          "function": "transfer_admin",
+          "vector": "UNAUTHORIZED_CALL"
+        },
+        {
+          "function": "transfer_admin",
+          "vector": "SELF_CALL_ATTACK"
+        },
+        {
+          "function": "is_issuer_operator",
+          "vector": "UNAUTHORIZED_ADDR_CALL"
+        },
+        {
+          "function": "link_issuer_operator",
+          "vector": "UNAUTHORIZED_ADDR_CALL"
+        },
+        {
+          "function": "unlink_issuer_operator",
+          "vector": "UNAUTHORIZED_ADDR_CALL"
+        }
+      ],
+      "operationalErrors": 0
+    },
+    "authzModule": {
+      "executed": false,
+      "reason": "La matriz authz de Kuyfi 0.2.0 no admite BytesN<32>/Option<BytesN<32>> y exige cuenta relay fondeada; se reemplazó por la matriz enforcing propia (enforcingMatrix)."
+    }
+  },
+  "enforcingMatrix": {
+    "rpc": "https://soroban-testnet.stellar.org",
+    "authMode": "enforce",
+    "target": "CBJKJVMLTOMSSSEK6YIF6K4PO2LNABDZH3ZQZGD5D4TC62YRWEXX6YSZ",
+    "broadcastTransactions": 0,
+    "friendbotCalls": 0,
+    "latestLedgerObserved": 6007068,
+    "ephemeralRoguePublicKey": "GAFBCZCTTLWSV5WX5R43OAEALSMHWRVSP2B4FBJKOLD4G5GR6TET3CWC",
+    "totals": {
+      "cases": 23,
+      "confirmed": 20,
+      "inconclusive": 3,
+      "unexpected": 0
+    },
+    "cases": [
+      {
+        "id": "ctrl-01-read-canary-token-1",
+        "category": "public_read_control",
+        "function": "get_credential_by_token_id",
+        "observed": {
+          "outcome": "success",
+          "returnValue": {
+            "credential_id": "081cd2ad71b388f3cb08cff869f032c19bce35b7f748747c4058e4fc5f3ef6e8",
+            "credential_type": 101,
+            "event_id": "440ba693b8ca01d5bc6300e4cbc7a26e98d5799d76413ac1181e5417be94d8b8",
+            "hash_schema": 2,
+            "issued_by": "GDJPB3XTOQD4SOPJL7KYYF4TT3VYGETU74UYTCXWEK3HRITEB3B3IXAN",
+            "issued_ledger": 5645791,
+            "issuer_id": "244d97ca113130f926301cd8b7f5eda38f7e48a94c4b9f408afcec27df48793a",
+            "metadata_hash": "2c848a4c9e3e6e8a7d59383b17041d5f69c733eb5e0bd44cfe551044043cb1fa",
+            "revoked": false,
+            "revoked_ledger": null,
+            "revoked_reason_hash": null,
+            "subject_id": "3a919436bf599d37350c5fd5167082371a8491ad9953369bca2819d99409bd39",
+            "token_id": "1"
+          }
+        },
+        "expected": {
+          "outcome": "success"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "ctrl-02-verify-credential-valid",
+        "category": "v2_verification",
+        "function": "verify_credential",
+        "observed": {
+          "outcome": "success",
+          "returnValue": true
+        },
+        "expected": {
+          "outcome": "success",
+          "equals": true
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "ctrl-03-verify-credential-tampered-digest",
+        "category": "v2_verification",
+        "function": "verify_credential",
+        "observed": {
+          "outcome": "success",
+          "returnValue": false
+        },
+        "expected": {
+          "outcome": "success",
+          "equals": false
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "ctrl-04-verify-credential-wrong-schema",
+        "category": "v2_verification",
+        "function": "verify_credential",
+        "observed": {
+          "outcome": "success",
+          "returnValue": false
+        },
+        "expected": {
+          "outcome": "success",
+          "equals": false
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "ctrl-05-get-v2-scope",
+        "category": "v2_issuance",
+        "function": "get_v2_scope",
+        "observed": {
+          "outcome": "success",
+          "returnValue": "98cbefa696ff25f020c5ec40422d991afbd7e943f6aa39335afde71d11dc5ce0"
+        },
+        "expected": {
+          "outcome": "success",
+          "equals": "98cbefa696ff25f020c5ec40422d991afbd7e943f6aa39335afde71d11dc5ce0"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "ctrl-06-is-issuer-operator-linked-true",
+        "category": "issuer_scope",
+        "function": "is_issuer_operator",
+        "observed": {
+          "outcome": "success",
+          "returnValue": true
+        },
+        "expected": {
+          "outcome": "success",
+          "equals": true
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "ctrl-07-is-issuer-operator-rogue-false",
+        "category": "issuer_scope",
+        "function": "is_issuer_operator",
+        "observed": {
+          "outcome": "success",
+          "returnValue": false
+        },
+        "expected": {
+          "outcome": "success",
+          "equals": false
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "auth-01-link-issuer-operator-missing-auth",
+        "category": "issuer_scope_auth",
+        "function": "link_issuer_operator",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "auth-02-link-issuer-operator-rogue-signed",
+        "category": "issuer_scope_auth",
+        "function": "link_issuer_operator",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "auth-03-unlink-issuer-operator-missing-auth",
+        "category": "issuer_scope_auth",
+        "function": "unlink_issuer_operator",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "auth-04-unlink-issuer-operator-rogue-signed",
+        "category": "issuer_scope_auth",
+        "function": "unlink_issuer_operator",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "auth-05-grant-issuer-rogue-signed",
+        "category": "admin_auth",
+        "function": "grant_issuer",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "auth-06-grant-revoker-rogue-signed",
+        "category": "admin_auth",
+        "function": "grant_revoker",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "auth-07-allow-hash-schema-missing-auth",
+        "category": "admin_auth",
+        "function": "allow_hash_schema",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "auth-08-transfer-admin-rogue-signed",
+        "category": "admin_auth",
+        "function": "transfer_admin",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "auth-09-accept-admin-transfer-no-pending",
+        "category": "admin_auth",
+        "function": "accept_admin_transfer",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Contract, #2200)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "contract",
+          "contractErrorCode": 2200
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "v2-01-issue-v2-linked-operator-missing-auth",
+        "category": "v2_issuance_auth",
+        "function": "issue_credential_v2",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "v2-02-issue-v2-linked-operator-forged-sig",
+        "category": "v2_issuance_auth",
+        "function": "issue_credential_v2",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "v2-03-issue-v2-rogue-valid-sig-rejected-by-role",
+        "category": "v2_issuance_role",
+        "function": "issue_credential_v2",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "contract",
+          "contractErrorCode": 1
+        },
+        "verdict": "inconclusive",
+        "note": "Rechazo en etapa de autorización del host antes de llegar a ensure_role/NotFound: la cuenta efímera no existe en el ledger (no se fondeó para no mutar Testnet). No atribuible al control de rol; ese control se cubre en las pruebas nativas listadas en nativeCoverage."
+      },
+      {
+        "id": "rev-01-revoke-linked-operator-missing-auth",
+        "category": "revocation_auth",
+        "function": "revoke_credential",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "rev-02-revoke-linked-operator-forged-sig",
+        "category": "revocation_auth",
+        "function": "revoke_credential",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "auth"
+        },
+        "verdict": "confirmed"
+      },
+      {
+        "id": "rev-03-revoke-existing-cred-rogue-valid-sig-rejected-by-role",
+        "category": "revocation_role",
+        "function": "revoke_credential",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "contract",
+          "contractErrorCode": 1
+        },
+        "verdict": "inconclusive",
+        "note": "Rechazo en etapa de autorización del host antes de llegar a ensure_role/NotFound: la cuenta efímera no existe en el ledger (no se fondeó para no mutar Testnet). No atribuible al control de rol; ese control se cubre en las pruebas nativas listadas en nativeCoverage."
+      },
+      {
+        "id": "rev-04-revoke-unknown-cred-rogue-valid-sig-not-found-order",
+        "category": "revocation_order",
+        "function": "revoke_credential",
+        "observed": {
+          "outcome": "rejection",
+          "error": "HostError: Error(Auth, InvalidAction)"
+        },
+        "expected": {
+          "outcome": "rejection",
+          "stage": "contract",
+          "contractErrorCode": 4
+        },
+        "verdict": "inconclusive",
+        "note": "Rechazo en etapa de autorización del host antes de llegar a ensure_role/NotFound: la cuenta efímera no existe en el ledger (no se fondeó para no mutar Testnet). No atribuible al control de rol; ese control se cubre en las pruebas nativas listadas en nativeCoverage."
+      }
+    ]
+  },
+  "native": {
+    "commands": [
+      "cargo test --locked --workspace --manifest-path contracts/Cargo.toml",
+      "cargo clippy --locked --workspace --all-targets --manifest-path contracts/Cargo.toml -- -D warnings"
+    ],
+    "results": {
+      "credentialRegistry": "33/33",
+      "entityRegistry": "23/23",
+      "clippy": "sin advertencias"
+    },
+    "nativeCoverage": {
+      "roleWithoutLink": "adversarial::role_without_link_cannot_issue, test::rejects_unlinked_operator_even_with_role",
+      "linkWithoutRole": "adversarial::link_without_role_cannot_issue",
+      "issuerScopeNotTransferable": "adversarial::link_to_other_issuer_does_not_transfer_scope, test::v2_rejects_wrong_issuer_scope_and_invalid_family_scope",
+      "issuerRevokerDisjoint": "adversarial::issuer_and_revoker_roles_are_disjoint",
+      "revokeRequiresRoleAndLink": "test::revoke_requires_revoker_role_and_link, test::unlinked_operator_cannot_issue_or_revoke",
+      "revokeHistory": "test::revoke_preserves_record_and_is_idempotent_by_reason, test::v2_reissue_preserves_revoked_history_and_prevents_id_reuse",
+      "v2Uniqueness": "test::v2_participations_do_not_collide_and_active_duplicate_is_rejected, test::v2_staff_has_one_scope_and_coexists_with_v1",
+      "v2RealAuth": "test::v2_requires_signature_and_explicit_schema_enablement (set_auths vacío)",
+      "entityRealAuth": "adversarial::register_requires_operator_auth (sin mock_all_auths)",
+      "entityRoles": "test::rejects_non_registrar, adversarial::admin_is_not_implicitly_registrar, adversarial::admin_transfer_expires_after_live_until_ledger"
+    }
+  },
+  "supplyChain": {
+    "tool": "cargo-audit 0.23.0",
+    "advisoryDb": 1591,
+    "dependencyCount": 216,
+    "vulnerabilities": [
+      {
+        "id": "RUSTSEC-2026-0387",
+        "package": "crypto-bigint",
+        "version": "0.5.5",
+        "title": "Multiple timing variability issues in operations intended to be constant-time"
+      },
+      {
+        "id": "RUSTSEC-2026-0620",
+        "package": "curve25519-dalek",
+        "version": "4.1.3",
+        "title": "Scalar Multiplication Arithmetic Bug in AVX-512 Backend"
+      },
+      {
+        "id": "RUSTSEC-2026-0620",
+        "package": "curve25519-dalek",
+        "version": "5.0.0",
+        "title": "Scalar Multiplication Arithmetic Bug in AVX-512 Backend"
+      }
+    ],
+    "warnings": [
+      {
+        "kind": "unmaintained",
+        "id": "RUSTSEC-2026-0543",
+        "package": "chrono",
+        "version": "0.4.45"
+      },
+      {
+        "kind": "unmaintained",
+        "id": "RUSTSEC-2024-0436",
+        "package": "paste",
+        "version": "1.0.15"
+      },
+      {
+        "kind": "unsound",
+        "id": "RUSTSEC-2026-0574",
+        "package": "heapless",
+        "version": "0.8.0"
+      },
+      {
+        "kind": "unsound",
+        "id": "RUSTSEC-2026-0575",
+        "package": "heapless",
+        "version": "0.8.0"
+      },
+      {
+        "kind": "unsound",
+        "id": "RUSTSEC-2026-0576",
+        "package": "heapless",
+        "version": "0.8.0"
+      },
+      {
+        "kind": "unsound",
+        "id": "RUSTSEC-2026-0577",
+        "package": "heapless",
+        "version": "0.8.0"
+      },
+      {
+        "kind": "unsound",
+        "id": "RUSTSEC-2026-0578",
+        "package": "heapless",
+        "version": "0.8.0"
+      },
+      {
+        "kind": "unsound",
+        "id": "RUSTSEC-2026-0579",
+        "package": "heapless",
+        "version": "0.8.0"
+      },
+      {
+        "kind": "unsound",
+        "id": "RUSTSEC-2026-0580",
+        "package": "heapless",
+        "version": "0.8.0"
+      },
+      {
+        "kind": "unsound",
+        "id": "RUSTSEC-2026-0581",
+        "package": "heapless",
+        "version": "0.8.0"
+      },
+      {
+        "kind": "unsound",
+        "id": "RUSTSEC-2026-0582",
+        "package": "heapless",
+        "version": "0.8.0"
+      }
+    ],
+    "wasm32v1NoneNormalTree": {
+      "cryptoBigint": false,
+      "paste": false,
+      "curve25519Dalek": false,
+      "sorobanEnvHost": false,
+      "heapless": "presente (heapless 0.8.0 <- stellar-strkey 0.0.16 <- soroban-sdk 26.1.1)"
+    }
+  },
+  "findings": [
+    {
+      "id": "SEC-001",
+      "status": "confirmado, sin cambios",
+      "severity": "baja (solo host de pruebas)",
+      "title": "RUSTSEC-2026-0387 crypto-bigint 0.5.5",
+      "detail": "Solo vía soroban-env-host (testutils/dev). Ausente del árbol wasm32v1-none."
+    },
+    {
+      "id": "SEC-002",
+      "status": "confirmado, sin cambios",
+      "severity": "informativa",
+      "title": "RUSTSEC-2024-0436 paste 1.0.15 sin mantenimiento",
+      "detail": "Proc-macro del host (ark-ff, wasmi_core). Ausente del árbol wasm32v1-none."
+    },
+    {
+      "id": "SEC-003",
+      "status": "cerrado parcialmente",
+      "severity": "n/a (brecha de cobertura)",
+      "title": "UNAUTHORIZED_ADDR_CALL no evaluado por Kuyfi en simulate-only",
+      "detail": "link/unlink_issuer_operator, grant_issuer, grant_revoker, allow_hash_schema y transfer_admin rechazan en modo enforce sin firma de admin y con firma ajena. SELF_CALL_ATTACK de transfer_admin sigue sin evaluar en red."
+    },
+    {
+      "id": "SEC-004",
+      "status": "nuevo desde 2026-11-15",
+      "severity": "baja, alcanzabilidad no determinada",
+      "title": "heapless 0.8.0: 9 avisos unsound (RUSTSEC-2026-0574..0582)",
+      "detail": "Dependencia transitiva de soroban-sdk 26.1.1 vía stellar-strkey 0.0.16 y presente en el grafo wasm32v1-none. No se determinó si el WASM desplegado ejecuta las rutas afectadas. La corrección depende de una versión upstream de soroban-sdk."
+    },
+    {
+      "id": "SEC-005",
+      "status": "nuevo desde 2026-11-15",
+      "severity": "informativa (solo host)",
+      "title": "RUSTSEC-2026-0620 curve25519-dalek 4.1.3/5.0.0 (backend AVX-512)",
+      "detail": "Solo vía ed25519-dalek de soroban-env-host. Ausente del árbol wasm32v1-none."
+    },
+    {
+      "id": "SEC-006",
+      "status": "nuevo desde 2026-11-15",
+      "severity": "informativa",
+      "title": "RUSTSEC-2026-0543 chrono 0.4.45 sin mantenimiento",
+      "detail": "Dependencia de herramientas de host; ausente del árbol wasm32v1-none."
+    },
+    {
+      "id": "OBS-001",
+      "status": "observación de diseño",
+      "severity": "informativa",
+      "title": "revoke_credential revela existencia antes del rol",
+      "detail": "Tras operator.require_auth(), NotFound (#4) se evalúa antes de ensure_role (#1). Un firmante válido sin rol puede distinguir IDs existentes. Los IDs y registros ya son públicos por get_credential, así que no hay fuga material. Está documentado en adversarial::issuer_and_revoker_roles_are_disjoint."
+    }
+  ],
+  "uncovered": [
+    "Kuyfi 0.2.0 no genera vectores para BytesN<32>/Option<BytesN<32>>; las mutaciones de esos argumentos no se fuzzearon con la herramienta.",
+    "accept_admin_transfer: 0 invocaciones de Kuyfi (sin parámetros). La matriz enforcing cubrió solo el caso sin transferencia pendiente (#2200).",
+    "Casos positivos de control en red (emisión, revocación o link exitosos) en el canario: las claves admin y operador se descartaron el 2026-11-09 y no se redesplegó.",
+    "Rechazo por rol (#1) y orden NotFound (#4) en red: inconclusos porque la cuenta efímera no existía. Cubiertos solo por pruebas nativas.",
+    "cultural-entity-registry: sin campaña Kuyfi ni matriz enforcing en red, porque no existe un canario sintético separado y CBUUMXY7... está configurado en la app. Cubierto por 23 pruebas nativas y paridad de WASM.",
+    "SELF_CALL_ATTACK de transfer_admin no evaluado en red.",
+    "Scout (coinfabrik/scout) no ejecutado: no está instalado localmente.",
+    "Alcanzabilidad de heapless 0.8.0 en el WASM desplegado (SEC-004) no determinada."
+  ]
+}
