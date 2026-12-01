@@ -42,4 +42,4 @@ Llevar la comparación de la huella a la ficha pública y distinguir los resulta
 - **Ficha pública en DEV:** https://dev.culturago.cl/credentials/cg2_5bjYVuqiWWw0JEWP
 - **Pasaporte público en DEV:** https://dev.culturago.cl/p/camila-danzante-sintetica
 - **Video demo D2:** https://drive.google.com/file/d/1vOo78cVi9gqIiQnsJZE0gvmWZ69SrfYO/view
-- **Post semanal en X:** enviado en Stellar Passport *(enlace directo por anexar)*.
+- **Post semanal en X:** https://x.com/blakyto/status/2125952735132491996

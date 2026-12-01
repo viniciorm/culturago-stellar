@@ -44,4 +44,4 @@ Integrar y validar en DEV el flujo de emisión, pasaporte, anclaje y verificaci�
 - **Ficha pública en DEV (indisponibilidad controlada):** https://dev.culturago.cl/credentials/cg2_qrxLiD7HACX_RFd7?demo=unavailable
 - **Pasaporte público en DEV:** https://dev.culturago.cl/p/camila-danzante-sintetica
 - **Video demo D3 (2:07):** https://drive.google.com/file/d/1kRWw_WFspwXwzJRndVfW-iIAJNPL6s78/view
-- **Post semanal en X:** enviado en Stellar Passport *(enlace directo por anexar)*.
+- **Post semanal en X:** https://x.com/blakyto/status/2127417389478555999
