@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "target": "CBJKJVMLTOMSSSEK6YIF6K4PO2LNABDZH3ZQZGD5D4TC62YRWEXX6YSZ",
+  "seed": 42,
+  "failOn": "medium",
+  "failOnIncomplete": true,
+  "limits": {
+    "mode": "simulate-only",
+    "maxVectors": 100,
+    "families": [
+      "access",
+      "math",
+      "call_order"
+    ],
+    "functions": [
+      "issue_credential_v2",
+      "revoke_credential",
+      "link_issuer_operator",
+      "unlink_issuer_operator",
+      "allow_hash_schema",
+      "transfer_admin",
+      "accept_admin_transfer"
+    ]
+  }
+}

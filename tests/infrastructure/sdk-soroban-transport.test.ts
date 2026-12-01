@@ -2,12 +2,14 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   Account,
   BASE_FEE,
+  Contract,
   Keypair,
   Operation,
   SorobanDataBuilder,
   StrKey,
   Transaction,
   TransactionBuilder,
+  nativeToScVal,
   rpc,
   xdr,
 } from '@stellar/stellar-sdk';
@@ -216,5 +218,230 @@ describe('SdkSorobanTransport fee cap', () => {
     await expect(transport.readback(spec)).rejects.toSatisfy((e: unknown) =>
       isDomainError(e, 'INVALID_CHAIN_RESPONSE')
     );
+  });
+
+  it('distinguishes a Protocol 23+ archived persistent entry (archivedSorobanEntries without restorePreamble) from a truly absent record in readback()', async () => {
+    const actor = makeActor();
+    const contractId = makeContractId();
+    const server = new rpc.Server('http://localhost:8000/rpc', {
+      allowHttp: true,
+    });
+    const transport = makeTransport(server, 100_000);
+    const spec: ContractCallSpec = {
+      contractId,
+      method: 'get_credential',
+      args: [{ kind: 'bytes32', hex: 'aa'.repeat(32) }],
+      actorAddress: actor.publicKey(),
+    };
+
+    const makeContractDataKey = (symbolName: string) =>
+      xdr.LedgerKey.contractData(
+        new xdr.LedgerKeyContractData({
+          contract: new Contract(contractId).address().toScAddress(),
+          key: xdr.ScVal.scvSymbol(symbolName),
+          durability: xdr.ContractDataDurability.persistent(),
+        })
+      );
+
+    // 1. Absent record: Option::None -> scvVoid, ext=0, no restorePreamble
+    const absentTxData = new xdr.SorobanTransactionData({
+      resources: new xdr.SorobanResources({
+        footprint: new xdr.LedgerFootprint({
+          readOnly: [makeContractDataKey('absent_cred')],
+          readWrite: [],
+        }),
+        instructions: 50_000,
+        diskReadBytes: 256,
+        writeBytes: 0,
+      }),
+      ext: new xdr.SorobanTransactionDataExt(0),
+      resourceFee: new xdr.Int64(300),
+    });
+    const rawAbsentRpc = {
+      id: 'sim-absent',
+      latestLedger: 6006000,
+      transactionData: absentTxData.toXDR('base64'),
+      minResourceFee: '300',
+      results: [{ auth: [], xdr: xdr.ScVal.scvVoid().toXDR('base64') }],
+      events: [],
+    };
+
+    // 2. Archived persistent entry under Protocol 23+ (CAP-66):
+    // RPC hydrates the archived record in simulation, omits restorePreamble, and marks
+    // archivedSorobanEntries=[0] inside SorobanTransactionData.ext (v=1).
+    const archivedKey = makeContractDataKey('archived_cred');
+    const archivedTxData = new xdr.SorobanTransactionData({
+      resources: new xdr.SorobanResources({
+        footprint: new xdr.LedgerFootprint({
+          readOnly: [],
+          readWrite: [archivedKey],
+        }),
+        instructions: 80_000,
+        diskReadBytes: 512,
+        writeBytes: 512,
+      }),
+      ext: new xdr.SorobanTransactionDataExt(
+        1,
+        new xdr.SorobanResourcesExtV0({ archivedSorobanEntries: [0] })
+      ),
+      resourceFee: new xdr.Int64(1800),
+    });
+    const recordScVal = xdr.ScVal.scvMap([
+      new xdr.ScMapEntry({
+        key: xdr.ScVal.scvSymbol('credential_id'),
+        val: xdr.ScVal.scvBytes(Buffer.alloc(32, 0xaa)),
+      }),
+      new xdr.ScMapEntry({
+        key: xdr.ScVal.scvSymbol('credential_type'),
+        val: nativeToScVal(101, { type: 'u32' }),
+      }),
+      new xdr.ScMapEntry({
+        key: xdr.ScVal.scvSymbol('hash_schema'),
+        val: nativeToScVal(2, { type: 'u32' }),
+      }),
+      new xdr.ScMapEntry({
+        key: xdr.ScVal.scvSymbol('issued_ledger'),
+        val: nativeToScVal(5887587, { type: 'u32' }),
+      }),
+      new xdr.ScMapEntry({
+        key: xdr.ScVal.scvSymbol('metadata_hash'),
+        val: xdr.ScVal.scvBytes(Buffer.alloc(32, 0xbb)),
+      }),
+      new xdr.ScMapEntry({
+        key: xdr.ScVal.scvSymbol('revoked'),
+        val: xdr.ScVal.scvBool(false),
+      }),
+      new xdr.ScMapEntry({
+        key: xdr.ScVal.scvSymbol('token_id'),
+        val: nativeToScVal(BigInt(1), { type: 'u64' }),
+      }),
+    ]);
+    const rawArchivedP23Rpc = {
+      id: 'sim-archived-p23',
+      latestLedger: 6006000,
+      transactionData: archivedTxData.toXDR('base64'),
+      minResourceFee: '1800',
+      results: [{ auth: [], xdr: recordScVal.toXDR('base64') }],
+      events: [],
+    };
+
+    // Exercise the real SDK simulateTransaction -> parseRawSimulation pipeline
+    (server as unknown as { _simulateTransaction: ReturnType<typeof vi.fn> })._simulateTransaction =
+      vi
+        .fn()
+        .mockResolvedValueOnce(rawArchivedP23Rpc)
+        .mockResolvedValueOnce(rawAbsentRpc)
+        .mockResolvedValueOnce(rawArchivedP23Rpc);
+
+    const dummyTx = new TransactionBuilder(new Account(actor.publicKey(), '1'), {
+      fee: String(INCLUSION_FEE),
+      networkPassphrase,
+    })
+      .addOperation(Operation.restoreFootprint({}))
+      .setTimeout(60)
+      .build();
+    const sdkParsedArchived = await server.simulateTransaction(dummyTx);
+    expect(rpc.Api.isSimulationSuccess(sdkParsedArchived)).toBe(true);
+    expect(rpc.Api.isSimulationRestore(sdkParsedArchived)).toBe(false);
+    if (rpc.Api.isSimulationSuccess(sdkParsedArchived)) {
+      const builtData = sdkParsedArchived.transactionData.build();
+      expect(builtData.ext().switch()).toBe(1);
+      expect(builtData.ext().resourceExt().archivedSorobanEntries()).toEqual([0]);
+    }
+
+    const absentResult = await transport.readback(spec);
+    const archivedResult = (await transport.readback(spec)) as Record<string, unknown> | null;
+
+    expect(absentResult).toBeNull();
+    expect(archivedResult).not.toBeNull();
+    expect(String(archivedResult?.token_id)).toBe('1');
+    expect(archivedResult?.issued_ledger).toBe(5887587);
+  });
+
+  it('inspects buildRestoreXdr() XDR with distinct invocation vs restorePreamble data without transmitting a transaction', async () => {
+    const actor = makeActor();
+    const contractId = makeContractId();
+    const server = new rpc.Server('http://localhost:8000/rpc', {
+      allowHttp: true,
+    });
+    const sendSpy = vi.spyOn(server, 'sendTransaction');
+    const transport = makeTransport(server, 100_000);
+
+    const makeContractDataKey = (symbolName: string) =>
+      xdr.LedgerKey.contractData(
+        new xdr.LedgerKeyContractData({
+          contract: new Contract(contractId).address().toScAddress(),
+          key: xdr.ScVal.scvSymbol(symbolName),
+          durability: xdr.ContractDataDurability.persistent(),
+        })
+      );
+
+    const invReadOnlyKey = makeContractDataKey('instance_ro');
+    const invReadWriteKey = makeContractDataKey('invocation_rw');
+    const restoreArchivedKey = makeContractDataKey('archived_target_rw');
+
+    const invocationTxData = new SorobanDataBuilder()
+      .setFootprint([invReadOnlyKey], [invReadWriteKey])
+      .setResources(150_000, 1024, 512)
+      .setResourceFee(500)
+      .build();
+
+    const restorePreambleTxData = new SorobanDataBuilder()
+      .setFootprint([], [restoreArchivedKey])
+      .setResources(0, 2048, 2048)
+      .setResourceFee(2750)
+      .build();
+
+    const rawRestoreSim = {
+      id: 'sim-restore-preamble',
+      latestLedger: 6006001,
+      transactionData: invocationTxData.toXDR('base64'),
+      minResourceFee: '500',
+      results: [{ auth: [], xdr: xdr.ScVal.scvU64(xdr.Uint64.fromString('1')).toXDR('base64') }],
+      restorePreamble: {
+        minResourceFee: '2750',
+        transactionData: restorePreambleTxData.toXDR('base64'),
+      },
+      events: [],
+    };
+
+    server.getAccount = vi.fn(async () => new Account(actor.publicKey(), '99'));
+    (server as unknown as { _simulateTransaction: ReturnType<typeof vi.fn> })._simulateTransaction =
+      vi.fn(async () => rawRestoreSim);
+
+    const outcome = await transport.simulate({
+      contractId,
+      method: 'issue_credential_v2',
+      args: [{ kind: 'bytes32', hex: 'cc'.repeat(32) }],
+      actorAddress: actor.publicKey(),
+    });
+
+    expect(sendSpy).not.toHaveBeenCalled();
+    expect(outcome.needsRestore).toBe(true);
+    expect(outcome.contractError).toBeNull();
+
+    const restoredTx = TransactionBuilder.fromXDR(
+      outcome.preparedXdr,
+      networkPassphrase
+    ) as Transaction;
+    const sorobanData = restoredTx.toEnvelope().v1().tx().ext().value()!;
+    const roKeysB64 = sorobanData
+      .resources()
+      .footprint()
+      .readOnly()
+      .map((k) => k.toXDR('base64'));
+    const rwKeysB64 = sorobanData
+      .resources()
+      .footprint()
+      .readWrite()
+      .map((k) => k.toXDR('base64'));
+
+    expect(restoredTx.operations).toHaveLength(1);
+    expect(restoredTx.operations[0]?.type).toBe('restoreFootprint');
+    expect(roKeysB64).toEqual([]);
+    expect(rwKeysB64).toEqual([restoreArchivedKey.toXDR('base64')]);
+    expect(sorobanData.resources().instructions()).toBe(0);
+    expect(Number(sorobanData.resourceFee().toBigInt())).toBe(2750);
+    expect(Number(restoredTx.fee)).toBe(INCLUSION_FEE + 2750);
   });
 });

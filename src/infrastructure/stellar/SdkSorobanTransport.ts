@@ -4,6 +4,7 @@ import {
   BASE_FEE,
   Contract,
   Operation,
+  SorobanDataBuilder,
   StrKey,
   Transaction,
   TransactionBuilder,
@@ -273,7 +274,7 @@ export class SdkSorobanTransport implements SorobanTransport {
 
   private async buildRestoreXdr(
     spec: ContractCallSpec,
-    sim: rpc.Api.SimulateTransactionResponse
+    sim: rpc.Api.SimulateTransactionRestoreResponse
   ): Promise<string> {
     const source = spec.feePayerAddress ?? spec.actorAddress;
     const account: Account = await this.server
@@ -282,19 +283,33 @@ export class SdkSorobanTransport implements SorobanTransport {
         throw domainError('NOT_FOUND', `fee payer account not found on-chain: ${this.sanitize(error)}`);
       });
 
-    const raw = new TransactionBuilder(account, {
-      // Same inclusion-fee discipline as buildTransaction: start at the network
-      // minimum and assert the total (inclusion + simulated resource fee) is
-      // within the configured cap after assembly.
+    // rpc.assembleTransaction() always applies sim.transactionData (the main
+    // invocation footprint/fee) rather than sim.restorePreamble. Build the
+    // RestoreFootprintOp directly from restorePreamble.transactionData and
+    // restorePreamble.minResourceFee per Stellar's State Archival JS SDK guide.
+    const restoreDataBuilder = new SorobanDataBuilder(
+      sim.restorePreamble.transactionData.build()
+    );
+    const preambleMinFee = BigInt(sim.restorePreamble.minResourceFee || '0');
+    if (
+      preambleMinFee >
+      BigInt(restoreDataBuilder.build().resourceFee().toString())
+    ) {
+      restoreDataBuilder.setResourceFee(preambleMinFee.toString());
+    }
+
+    const restoredTx = new TransactionBuilder(account, {
+      // Same inclusion-fee discipline as buildTransaction: TransactionBuilder.build()
+      // adds sorobanData.resourceFee() on top of BASE_FEE, and we assert the total
+      // stays within maxFeeStrokes.
       fee: String(BASE_FEE),
       networkPassphrase: this.config.networkPassphrase,
     })
+      .setSorobanData(restoreDataBuilder.build())
       .addOperation(Operation.restoreFootprint({}))
       .setTimeout(180)
       .build();
 
-    const assembled = rpc.assembleTransaction(raw, sim);
-    const restoredTx = assembled.build();
     this.assertFeeWithinBudget(restoredTx, this.config.maxFeeStrokes);
     return restoredTx.toXDR();
   }
