@@ -107,7 +107,9 @@
           "vector": "UNAUTHORIZED_ADDR_CALL"
         }
       ],
-      "operationalErrors": 0
+      "operationalErrors": 0,
+      "configPath": "docs/evidence/d4-defensive-campaign/kuyfi-replay-7fn.config.json",
+      "reportPath": "docs/evidence/d4-defensive-campaign/kuyfi-replay-7fn.report.json"
     },
     "expanded17Functions": {
       "reportId": "kyf-20261130T171709Z-803d07ce",
@@ -188,7 +190,9 @@
           "vector": "UNAUTHORIZED_ADDR_CALL"
         }
       ],
-      "operationalErrors": 0
+      "operationalErrors": 0,
+      "configPath": "docs/evidence/d4-defensive-campaign/kuyfi-expanded-17fn.config.json",
+      "reportPath": "docs/evidence/d4-defensive-campaign/kuyfi-expanded-17fn.report.json"
     },
     "authzModule": {
       "executed": false,
@@ -552,7 +556,9 @@
         "verdict": "inconclusive",
         "note": "Rechazo en etapa de autorización del host antes de llegar a ensure_role/NotFound: la cuenta efímera no existe en el ledger (no se fondeó para no mutar Testnet). No atribuible al control de rol; ese control se cubre en las pruebas nativas listadas en nativeCoverage."
       }
-    ]
+    ],
+    "artifactPath": "docs/evidence/d4-defensive-campaign/enforcing-rpc-matrix.json",
+    "reproductionScript": "scripts/run-d4-enforcing-rpc-matrix.mjs"
   },
   "native": {
     "commands": [
@@ -674,8 +680,9 @@
       "paste": false,
       "curve25519Dalek": false,
       "sorobanEnvHost": false,
-      "heapless": "presente (heapless 0.8.0 <- stellar-strkey 0.0.16 <- soroban-sdk 26.1.1)"
-    }
+      "heapless": "declarado en Cargo.lock/cargo-tree (heapless 0.8.0 <- stellar-strkey 0.0.16 <- soroban-sdk 26.1.1), pero excluido en compilación WASM por #[cfg(not(target_family = \"wasm\"))] y ausente de símbolos, DWARF y binarios WASM desplegados (ver sec-004-heapless-static-analysis.json)"
+    },
+    "artifactPath": "docs/evidence/d4-defensive-campaign/rust-supply-chain.json"
   },
   "findings": [
     {
@@ -701,10 +708,10 @@
     },
     {
       "id": "SEC-004",
-      "status": "nuevo desde 2026-11-15",
-      "severity": "baja, alcanzabilidad no determinada",
-      "title": "heapless 0.8.0: 9 avisos unsound (RUSTSEC-2026-0574..0582)",
-      "detail": "Dependencia transitiva de soroban-sdk 26.1.1 vía stellar-strkey 0.0.16 y presente en el grafo wasm32v1-none. No se determinó si el WASM desplegado ejecuta las rutas afectadas. La corrección depende de una versión upstream de soroban-sdk."
+      "status": "determinado: NO ALCANZABLE en WASM (análisis estático + binario completado)",
+      "severity": "informativa (dependencia transitiva inerte en WASM)",
+      "title": "heapless 0.8.0: 9 avisos unsound (RUSTSEC-2026-0574..0582) no compilados ni enlazados en WASM",
+      "detail": "Verificado en 4 capas (docs/evidence/d4-defensive-campaign/sec-004-heapless-static-analysis.json): (1) ni `contracts/` ni `stellar-access 0.7.2` referencian `heapless` o `stellar_strkey`; `soroban-sdk 26.1.1` declara `stellar-strkey = \"=0.0.16\"` en `[dependencies]` pero encapsula el 100% de sus usos (`src/address.rs` y `src/muxed_address.rs`) bajo `#[cfg(not(target_family = \"wasm\"))]`; (2) incluso en host, `stellar-strkey 0.0.16` (`default-features = false`) solo usa `heapless::Vec<u8, N>` y `heapless::String<N>`, sin importar ni invocar ninguno de los tipos/funciones afectados (`SortedLinkedList`, `Spsc`, `IndexMap`, `Deque`, `HistoryBuf`, `vec::IntoIter::drop`, `pool`); (3) los WASM compilados para `wasm32v1-none` con `strip = \"none\"` y `debug = 2` contienen `0` símbolos y `0` entradas DWARF de `heapless`, `stellar_strkey` o `data_encoding` (0/108 en credential, 0/81 en entity); (4) los WASM desplegados en Testnet (`CBJKJVML...`/`CBKX6WIZ...` con 77 funciones definidas y `CBUUMXY7...` con 56 funciones definidas tras spec-shaking) tampoco contienen referencias ni código de esos crates."
     },
     {
       "id": "SEC-005",
@@ -735,7 +742,21 @@
     "Rechazo por rol (#1) y orden NotFound (#4) en red: inconclusos porque la cuenta efímera no existía. Cubiertos solo por pruebas nativas.",
     "cultural-entity-registry: sin campaña Kuyfi ni matriz enforcing en red, porque no existe un canario sintético separado y CBUUMXY7... está configurado en la app. Cubierto por 23 pruebas nativas y paridad de WASM.",
     "SELF_CALL_ATTACK de transfer_admin no evaluado en red.",
-    "Scout (coinfabrik/scout) no ejecutado: no está instalado localmente.",
-    "Alcanzabilidad de heapless 0.8.0 en el WASM desplegado (SEC-004) no determinada."
-  ]
+    "Scout (coinfabrik/scout) no ejecutado: no está instalado localmente."
+  ],
+  "updatedAt": "2026-12-01T14:08:08.346Z",
+  "preservedCampaignArtifacts": {
+    "directory": "docs/evidence/d4-defensive-campaign",
+    "readme": "docs/evidence/d4-defensive-campaign/README.md",
+    "kuyfiReplay7Config": "docs/evidence/d4-defensive-campaign/kuyfi-replay-7fn.config.json",
+    "kuyfiReplay7Report": "docs/evidence/d4-defensive-campaign/kuyfi-replay-7fn.report.json",
+    "kuyfiReplay7Log": "docs/evidence/d4-defensive-campaign/kuyfi-replay-7fn.stdout.log",
+    "kuyfiExpanded17Config": "docs/evidence/d4-defensive-campaign/kuyfi-expanded-17fn.config.json",
+    "kuyfiExpanded17Report": "docs/evidence/d4-defensive-campaign/kuyfi-expanded-17fn.report.json",
+    "kuyfiExpanded17Log": "docs/evidence/d4-defensive-campaign/kuyfi-expanded-17fn.stdout.log",
+    "enforcingRpcMatrix": "docs/evidence/d4-defensive-campaign/enforcing-rpc-matrix.json",
+    "enforcingRpcRunnerScript": "scripts/run-d4-enforcing-rpc-matrix.mjs",
+    "rustSupplyChain": "docs/evidence/d4-defensive-campaign/rust-supply-chain.json",
+    "sec004StaticAnalysis": "docs/evidence/d4-defensive-campaign/sec-004-heapless-static-analysis.json"
+  }
 }

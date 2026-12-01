@@ -1,0 +1,433 @@
+{
+  "executedAt": "2026-11-30T17:16:33.996Z",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "targetContractId": "CBJKJVMLTOMSSSEK6YIF6K4PO2LNABDZH3ZQZGD5D4TC62YRWEXX6YSZ",
+  "targetKind": "synthetic_v2_canary_isolated",
+  "operationalContractUntouched": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+  "broadcastTransactions": 0,
+  "friendbotCalls": 0,
+  "latestLedgerObserved": 6007068,
+  "ephemeralRoguePublicKey": "GAFBCZCTTLWSV5WX5R43OAEALSMHWRVSP2B4FBJKOLD4G5GR6TET3CWC",
+  "totalCases": 23,
+  "passedCases": 20,
+  "failedCases": 3,
+  "cases": [
+    {
+      "id": "ctrl-01-read-canary-token-1",
+      "category": "public_read_control",
+      "function": "get_credential_by_token_id",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "success",
+        "returnValue": {
+          "credential_id": "081cd2ad71b388f3cb08cff869f032c19bce35b7f748747c4058e4fc5f3ef6e8",
+          "credential_type": 101,
+          "event_id": "440ba693b8ca01d5bc6300e4cbc7a26e98d5799d76413ac1181e5417be94d8b8",
+          "hash_schema": 2,
+          "issued_by": "GDJPB3XTOQD4SOPJL7KYYF4TT3VYGETU74UYTCXWEK3HRITEB3B3IXAN",
+          "issued_ledger": 5645791,
+          "issuer_id": "244d97ca113130f926301cd8b7f5eda38f7e48a94c4b9f408afcec27df48793a",
+          "metadata_hash": "2c848a4c9e3e6e8a7d59383b17041d5f69c733eb5e0bd44cfe551044043cb1fa",
+          "revoked": false,
+          "revoked_ledger": null,
+          "revoked_reason_hash": null,
+          "subject_id": "3a919436bf599d37350c5fd5167082371a8491ad9953369bca2819d99409bd39",
+          "token_id": "1"
+        },
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "success"
+      },
+      "passed": true
+    },
+    {
+      "id": "ctrl-02-verify-credential-valid",
+      "category": "v2_verification",
+      "function": "verify_credential",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "success",
+        "returnValue": true,
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "success",
+        "equals": true
+      },
+      "passed": true
+    },
+    {
+      "id": "ctrl-03-verify-credential-tampered-digest",
+      "category": "v2_verification",
+      "function": "verify_credential",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "success",
+        "returnValue": false,
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "success",
+        "equals": false
+      },
+      "passed": true
+    },
+    {
+      "id": "ctrl-04-verify-credential-wrong-schema",
+      "category": "v2_verification",
+      "function": "verify_credential",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "success",
+        "returnValue": false,
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "success",
+        "equals": false
+      },
+      "passed": true
+    },
+    {
+      "id": "ctrl-05-get-v2-scope",
+      "category": "v2_issuance",
+      "function": "get_v2_scope",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "success",
+        "returnValue": "98cbefa696ff25f020c5ec40422d991afbd7e943f6aa39335afde71d11dc5ce0",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "success",
+        "equals": "98cbefa696ff25f020c5ec40422d991afbd7e943f6aa39335afde71d11dc5ce0"
+      },
+      "passed": true
+    },
+    {
+      "id": "ctrl-06-is-issuer-operator-linked-true",
+      "category": "issuer_scope",
+      "function": "is_issuer_operator",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "success",
+        "returnValue": true,
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "success",
+        "equals": true
+      },
+      "passed": true
+    },
+    {
+      "id": "ctrl-07-is-issuer-operator-rogue-false",
+      "category": "issuer_scope",
+      "function": "is_issuer_operator",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "success",
+        "returnValue": false,
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "success",
+        "equals": false
+      },
+      "passed": true
+    },
+    {
+      "id": "auth-01-link-issuer-operator-missing-auth",
+      "category": "issuer_scope_auth",
+      "function": "link_issuer_operator",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "auth-02-link-issuer-operator-rogue-signed",
+      "category": "issuer_scope_auth",
+      "function": "link_issuer_operator",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "auth-03-unlink-issuer-operator-missing-auth",
+      "category": "issuer_scope_auth",
+      "function": "unlink_issuer_operator",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "auth-04-unlink-issuer-operator-rogue-signed",
+      "category": "issuer_scope_auth",
+      "function": "unlink_issuer_operator",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "auth-05-grant-issuer-rogue-signed",
+      "category": "admin_auth",
+      "function": "grant_issuer",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "auth-06-grant-revoker-rogue-signed",
+      "category": "admin_auth",
+      "function": "grant_revoker",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "auth-07-allow-hash-schema-missing-auth",
+      "category": "admin_auth",
+      "function": "allow_hash_schema",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "auth-08-transfer-admin-rogue-signed",
+      "category": "admin_auth",
+      "function": "transfer_admin",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "auth-09-accept-admin-transfer-no-pending",
+      "category": "admin_auth",
+      "function": "accept_admin_transfer",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "contract",
+        "contractErrorCode": 2200,
+        "error": "HostError: Error(Contract, #2200)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "contract",
+        "contractErrorCode": 2200
+      },
+      "passed": true
+    },
+    {
+      "id": "v2-01-issue-v2-linked-operator-missing-auth",
+      "category": "v2_issuance_auth",
+      "function": "issue_credential_v2",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "v2-02-issue-v2-linked-operator-forged-sig",
+      "category": "v2_issuance_auth",
+      "function": "issue_credential_v2",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "v2-03-issue-v2-rogue-valid-sig-rejected-by-role",
+      "category": "v2_issuance_role",
+      "function": "issue_credential_v2",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "contract",
+        "contractErrorCode": 1
+      },
+      "passed": false
+    },
+    {
+      "id": "rev-01-revoke-linked-operator-missing-auth",
+      "category": "revocation_auth",
+      "function": "revoke_credential",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "rev-02-revoke-linked-operator-forged-sig",
+      "category": "revocation_auth",
+      "function": "revoke_credential",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "auth"
+      },
+      "passed": true
+    },
+    {
+      "id": "rev-03-revoke-existing-cred-rogue-valid-sig-rejected-by-role",
+      "category": "revocation_role",
+      "function": "revoke_credential",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "contract",
+        "contractErrorCode": 1
+      },
+      "passed": false
+    },
+    {
+      "id": "rev-04-revoke-unknown-cred-rogue-valid-sig-not-found-order",
+      "category": "revocation_order",
+      "function": "revoke_credential",
+      "authMode": "enforce",
+      "observed": {
+        "outcome": "rejection",
+        "stage": "auth",
+        "contractErrorCode": null,
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "latestLedger": 6007069
+      },
+      "expected": {
+        "outcome": "rejection",
+        "stage": "contract",
+        "contractErrorCode": 4
+      },
+      "passed": false
+    }
+  ]
+}

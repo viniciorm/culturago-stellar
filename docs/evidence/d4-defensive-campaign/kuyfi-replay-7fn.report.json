@@ -1,0 +1,2319 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "kyf-20261130T171414Z-6db73ad0",
+  "seed": {
+    "value": 42,
+    "generated": false
+  },
+  "generatedAt": "2026-11-30T17:14:14.852Z",
+  "tool": {
+    "name": "kuyfi",
+    "version": "0.2.0"
+  },
+  "target": {
+    "contractId": "CBJKJVMLTOMSSSEK6YIF6K4PO2LNABDZH3ZQZGD5D4TC62YRWEXX6YSZ",
+    "network": "testnet",
+    "rpcUrl": "https://soroban-testnet.stellar.org",
+    "bytecodeSize": 17545
+  },
+  "scan": {
+    "totalFunctions": 18,
+    "functions": [
+      {
+        "name": "get_v2_scope",
+        "parameters": [
+          {
+            "name": "credential_id",
+            "type": "BytesN<32>"
+          }
+        ],
+        "hasReturn": true
+      },
+      {
+        "name": "grant_issuer",
+        "parameters": [
+          {
+            "name": "caller",
+            "type": "Address"
+          },
+          {
+            "name": "account",
+            "type": "Address"
+          }
+        ],
+        "hasReturn": false
+      },
+      {
+        "name": "__constructor",
+        "parameters": [
+          {
+            "name": "admin",
+            "type": "Address"
+          },
+          {
+            "name": "issuer",
+            "type": "Address"
+          },
+          {
+            "name": "revoker",
+            "type": "Address"
+          },
+          {
+            "name": "hash_schema",
+            "type": "U32"
+          }
+        ],
+        "hasReturn": false
+      },
+      {
+        "name": "grant_revoker",
+        "parameters": [
+          {
+            "name": "caller",
+            "type": "Address"
+          },
+          {
+            "name": "account",
+            "type": "Address"
+          }
+        ],
+        "hasReturn": false
+      },
+      {
+        "name": "revoke_issuer",
+        "parameters": [
+          {
+            "name": "caller",
+            "type": "Address"
+          },
+          {
+            "name": "account",
+            "type": "Address"
+          }
+        ],
+        "hasReturn": false
+      },
+      {
+        "name": "get_credential",
+        "parameters": [
+          {
+            "name": "credential_id",
+            "type": "BytesN<32>"
+          }
+        ],
+        "hasReturn": true
+      },
+      {
+        "name": "revoke_revoker",
+        "parameters": [
+          {
+            "name": "caller",
+            "type": "Address"
+          },
+          {
+            "name": "account",
+            "type": "Address"
+          }
+        ],
+        "hasReturn": false
+      },
+      {
+        "name": "transfer_admin",
+        "parameters": [
+          {
+            "name": "new_admin",
+            "type": "Address"
+          },
+          {
+            "name": "live_until_ledger",
+            "type": "U32"
+          }
+        ],
+        "hasReturn": false
+      },
+      {
+        "name": "issue_credential",
+        "parameters": [
+          {
+            "name": "operator",
+            "type": "Address"
+          },
+          {
+            "name": "credential_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "issuer_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "subject_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "event_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "credential_type",
+            "type": "U32"
+          },
+          {
+            "name": "metadata_hash",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "hash_schema",
+            "type": "U32"
+          }
+        ],
+        "hasReturn": true
+      },
+      {
+        "name": "allow_hash_schema",
+        "parameters": [
+          {
+            "name": "hash_schema",
+            "type": "U32"
+          }
+        ],
+        "hasReturn": false
+      },
+      {
+        "name": "revoke_credential",
+        "parameters": [
+          {
+            "name": "operator",
+            "type": "Address"
+          },
+          {
+            "name": "credential_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "reason_hash",
+            "type": "Option<BytesN<32>>"
+          }
+        ],
+        "hasReturn": true
+      },
+      {
+        "name": "verify_credential",
+        "parameters": [
+          {
+            "name": "credential_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "metadata_hash",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "hash_schema",
+            "type": "U32"
+          }
+        ],
+        "hasReturn": true
+      },
+      {
+        "name": "is_issuer_operator",
+        "parameters": [
+          {
+            "name": "issuer_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "operator",
+            "type": "Address"
+          }
+        ],
+        "hasReturn": true
+      },
+      {
+        "name": "issue_credential_v2",
+        "parameters": [
+          {
+            "name": "operator",
+            "type": "Address"
+          },
+          {
+            "name": "credential_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "issuer_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "subject_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "event_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "credential_type",
+            "type": "U32"
+          },
+          {
+            "name": "scope_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "metadata_hash",
+            "type": "BytesN<32>"
+          }
+        ],
+        "hasReturn": true
+      },
+      {
+        "name": "link_issuer_operator",
+        "parameters": [
+          {
+            "name": "issuer_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "operator",
+            "type": "Address"
+          }
+        ],
+        "hasReturn": false
+      },
+      {
+        "name": "accept_admin_transfer",
+        "parameters": [],
+        "hasReturn": false
+      },
+      {
+        "name": "unlink_issuer_operator",
+        "parameters": [
+          {
+            "name": "issuer_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "operator",
+            "type": "Address"
+          }
+        ],
+        "hasReturn": false
+      },
+      {
+        "name": "get_credential_by_token_id",
+        "parameters": [
+          {
+            "name": "token_id",
+            "type": "U64"
+          }
+        ],
+        "hasReturn": true
+      }
+    ],
+    "udts": [
+      {
+        "kind": "struct",
+        "name": "CredentialRecord",
+        "fields": [
+          {
+            "name": "credential_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "credential_type",
+            "type": "U32"
+          },
+          {
+            "name": "event_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "hash_schema",
+            "type": "U32"
+          },
+          {
+            "name": "issued_by",
+            "type": "Address"
+          },
+          {
+            "name": "issued_ledger",
+            "type": "U32"
+          },
+          {
+            "name": "issuer_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "metadata_hash",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "revoked",
+            "type": "Bool"
+          },
+          {
+            "name": "revoked_ledger",
+            "type": "Option<U32>"
+          },
+          {
+            "name": "revoked_reason_hash",
+            "type": "Option<BytesN<32>>"
+          },
+          {
+            "name": "subject_id",
+            "type": "BytesN<32>"
+          },
+          {
+            "name": "token_id",
+            "type": "U64"
+          }
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "vectorsExecuted": 45,
+    "broadcastTransactions": 0,
+    "transactionsWithHash": 0,
+    "verificationTransactions": []
+  },
+  "summary": {
+    "totalFindings": 0,
+    "bySeverity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0,
+      "preconditionFail": 0
+    },
+    "findingsBySignal": {},
+    "byStatus": {
+      "supported": 0,
+      "hypothesis": 0,
+      "inconclusive": 0
+    }
+  },
+  "findings": [],
+  "provenance": {
+    "audit": {
+      "definition": "population = every vector whose inputs were generated: executed ones (broadcast or simulated, including those that ended in an operational error) plus those refused by the campaign vector budget; NOT in the population: functions excluded by campaign limits and functions with no resolvable parameter types (no inputs are generated for them; see coverage). A vector passes when it has exactly one valid provenance entry per function parameter, in parameter order, each with param, rule, source, seeded, configKey iff source is configured_context, and nested (leaf sources) for composite parameters. A composite parameter (struct, vec, map, option, tuple, result) is one entry; its source is test_data if any leaf is generated test data. Baseline values reused across the vectors of a function are recorded once per vector that uses them. Context values replace scalar parameters only; nested fields are never replaced by context.",
+      "vectorsGenerated": 45,
+      "vectorsExecuted": 45,
+      "vectorsRefusedByBudget": 0,
+      "executedWithOperationalFailure": 0,
+      "invocations": 45,
+      "invocationsWithProvenance": 45,
+      "percent": 100,
+      "missing": []
+    },
+    "invocations": [
+      {
+        "functionName": "transfer_admin",
+        "vectorName": "new_admin::RANDOM_ADDR_A",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#2200"
+        },
+        "inputs": [
+          {
+            "param": "new_admin",
+            "rule": "attack:RANDOM_ADDR_A",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "live_until_ledger",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "transfer_admin",
+        "vectorName": "new_admin::RANDOM_ADDR_B",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#2200"
+        },
+        "inputs": [
+          {
+            "param": "new_admin",
+            "rule": "attack:RANDOM_ADDR_B",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "live_until_ledger",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "transfer_admin",
+        "vectorName": "live_until_ledger::ZERO",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#2200"
+        },
+        "inputs": [
+          {
+            "param": "new_admin",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "live_until_ledger",
+            "rule": "attack:ZERO",
+            "source": "type_boundary",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "transfer_admin",
+        "vectorName": "live_until_ledger::ONE",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#2201"
+        },
+        "inputs": [
+          {
+            "param": "new_admin",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "live_until_ledger",
+            "rule": "attack:ONE",
+            "source": "type_boundary",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "transfer_admin",
+        "vectorName": "live_until_ledger::MAX_U32",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#2201"
+        },
+        "inputs": [
+          {
+            "param": "new_admin",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "live_until_ledger",
+            "rule": "attack:MAX_U32",
+            "source": "type_boundary",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "transfer_admin",
+        "vectorName": "UNAUTHORIZED_CALL",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#2200"
+        },
+        "inputs": [
+          {
+            "param": "new_admin",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "live_until_ledger",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "transfer_admin",
+        "vectorName": "SELF_CALL_ATTACK",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#2200"
+        },
+        "inputs": [
+          {
+            "param": "new_admin",
+            "rule": "self_call:attacker_address",
+            "source": "test_data",
+            "seeded": false
+          },
+          {
+            "param": "live_until_ledger",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "allow_hash_schema",
+        "vectorName": "hash_schema::ZERO",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "hash_schema",
+            "rule": "attack:ZERO",
+            "source": "type_boundary",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "allow_hash_schema",
+        "vectorName": "hash_schema::ONE",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "hash_schema",
+            "rule": "attack:ONE",
+            "source": "type_boundary",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "allow_hash_schema",
+        "vectorName": "hash_schema::MAX_U32",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "hash_schema",
+            "rule": "attack:MAX_U32",
+            "source": "type_boundary",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "revoke_credential",
+        "vectorName": "operator::RANDOM_ADDR_A",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#4"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "attack:RANDOM_ADDR_A",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "reason_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "nested": [
+              "spec"
+            ],
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "revoke_credential",
+        "vectorName": "operator::RANDOM_ADDR_B",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#4"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "attack:RANDOM_ADDR_B",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "reason_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "nested": [
+              "spec"
+            ],
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "revoke_credential",
+        "vectorName": "credential_id::ZERO_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#4"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "attack:ZERO_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "reason_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "nested": [
+              "spec"
+            ],
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "revoke_credential",
+        "vectorName": "credential_id::FF_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#4"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "attack:FF_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "reason_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "nested": [
+              "spec"
+            ],
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "revoke_credential",
+        "vectorName": "reason_hash::NONE",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#4"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "reason_hash",
+            "rule": "attack:NONE",
+            "source": "type_boundary",
+            "nested": [
+              "type_boundary"
+            ],
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "revoke_credential",
+        "vectorName": "reason_hash::SOME_BASELINE",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#4"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "reason_hash",
+            "rule": "attack:SOME_BASELINE",
+            "source": "type_boundary",
+            "nested": [
+              "type_boundary"
+            ],
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "revoke_credential",
+        "vectorName": "UNAUTHORIZED_ADDR_CALL",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#4"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "reason_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "nested": [
+              "spec"
+            ],
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "operator::RANDOM_ADDR_A",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "attack:RANDOM_ADDR_A",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "operator::RANDOM_ADDR_B",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "attack:RANDOM_ADDR_B",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "credential_id::ZERO_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "attack:ZERO_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "credential_id::FF_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "attack:FF_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "issuer_id::ZERO_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "attack:ZERO_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "issuer_id::FF_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "attack:FF_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "subject_id::ZERO_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "attack:ZERO_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "subject_id::FF_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "attack:FF_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "event_id::ZERO_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "attack:ZERO_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "event_id::FF_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "attack:FF_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "credential_type::ZERO",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "attack:ZERO",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "credential_type::ONE",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "attack:ONE",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "credential_type::MAX_U32",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "attack:MAX_U32",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "scope_id::ZERO_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "attack:ZERO_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "scope_id::FF_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "attack:FF_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "metadata_hash::ZERO_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "attack:ZERO_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "metadata_hash::FF_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "attack:FF_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "issue_credential_v2",
+        "vectorName": "UNAUTHORIZED_ADDR_CALL",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "rejected",
+          "blockedBy": "CONTRACT",
+          "code": "Contract#1"
+        },
+        "inputs": [
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          },
+          {
+            "param": "credential_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "subject_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "event_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "credential_type",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "scope_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "metadata_hash",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "link_issuer_operator",
+        "vectorName": "issuer_id::ZERO_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "issuer_id",
+            "rule": "attack:ZERO_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "link_issuer_operator",
+        "vectorName": "issuer_id::FF_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "issuer_id",
+            "rule": "attack:FF_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "link_issuer_operator",
+        "vectorName": "operator::RANDOM_ADDR_A",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "operator",
+            "rule": "attack:RANDOM_ADDR_A",
+            "source": "test_data",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "link_issuer_operator",
+        "vectorName": "operator::RANDOM_ADDR_B",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "operator",
+            "rule": "attack:RANDOM_ADDR_B",
+            "source": "test_data",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "link_issuer_operator",
+        "vectorName": "UNAUTHORIZED_ADDR_CALL",
+        "mode": "simulation",
+        "signal": "NOT_EVALUATED",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "unlink_issuer_operator",
+        "vectorName": "issuer_id::ZERO_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "issuer_id",
+            "rule": "attack:ZERO_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "unlink_issuer_operator",
+        "vectorName": "issuer_id::FF_BYTES_N",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "issuer_id",
+            "rule": "attack:FF_BYTES_N",
+            "source": "type_boundary",
+            "seeded": true
+          },
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "unlink_issuer_operator",
+        "vectorName": "operator::RANDOM_ADDR_A",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "operator",
+            "rule": "attack:RANDOM_ADDR_A",
+            "source": "test_data",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "unlink_issuer_operator",
+        "vectorName": "operator::RANDOM_ADDR_B",
+        "mode": "simulation",
+        "signal": "SECURE",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "operator",
+            "rule": "attack:RANDOM_ADDR_B",
+            "source": "test_data",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "functionName": "unlink_issuer_operator",
+        "vectorName": "UNAUTHORIZED_ADDR_CALL",
+        "mode": "simulation",
+        "signal": "NOT_EVALUATED",
+        "outcome": {
+          "result": "accepted"
+        },
+        "inputs": [
+          {
+            "param": "issuer_id",
+            "rule": "baseline",
+            "source": "spec",
+            "seeded": true
+          },
+          {
+            "param": "operator",
+            "rule": "baseline",
+            "source": "test_data",
+            "seeded": true
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "functionsWithZeroInvocations": [
+      "get_v2_scope",
+      "grant_issuer",
+      "__constructor",
+      "grant_revoker",
+      "revoke_issuer",
+      "get_credential",
+      "revoke_revoker",
+      "issue_credential",
+      "verify_credential",
+      "is_issuer_operator",
+      "accept_admin_transfer",
+      "get_credential_by_token_id"
+    ],
+    "functionsWithoutParameters": [
+      "accept_admin_transfer"
+    ],
+    "operationalErrors": [],
+    "notEvaluated": [
+      {
+        "functionName": "link_issuer_operator",
+        "vectorName": "UNAUTHORIZED_ADDR_CALL",
+        "signal": "NOT_EVALUATED",
+        "errorCode": null,
+        "detail": "UNAUTHORIZED_ADDR_CALL: not evaluated in a simulate-only campaign (a recording-mode simulation cannot show whether link_issuer_operator would reject the call)"
+      },
+      {
+        "functionName": "unlink_issuer_operator",
+        "vectorName": "UNAUTHORIZED_ADDR_CALL",
+        "signal": "NOT_EVALUATED",
+        "errorCode": null,
+        "detail": "UNAUTHORIZED_ADDR_CALL: not evaluated in a simulate-only campaign (a recording-mode simulation cannot show whether unlink_issuer_operator would reject the call)"
+      }
+    ],
+    "vectorBudgetExhausted": false
+  },
+  "campaign": {
+    "mode": "simulate-only",
+    "allowedFunctions": [
+      "issue_credential_v2",
+      "revoke_credential",
+      "link_issuer_operator",
+      "unlink_issuer_operator",
+      "allow_hash_schema",
+      "transfer_admin",
+      "accept_admin_transfer"
+    ],
+    "allowedFamilies": [
+      "access",
+      "math",
+      "call_order"
+    ],
+    "maxVectors": 100,
+    "refusedByBudget": 0,
+    "blockedSends": 0,
+    "functionsSkippedByLimit": [
+      "get_v2_scope",
+      "grant_issuer",
+      "__constructor",
+      "grant_revoker",
+      "revoke_issuer",
+      "get_credential",
+      "revoke_revoker",
+      "issue_credential",
+      "verify_credential",
+      "is_issuer_operator",
+      "get_credential_by_token_id"
+    ],
+    "contextKeysUsed": [],
+    "contextKeysUnused": []
+  },
+  "gate": {
+    "settings": {
+      "failOn": "medium",
+      "includeHypotheses": false,
+      "failOnIncomplete": true
+    },
+    "exitCode": 3,
+    "triggered": [
+      "fail_on_incomplete"
+    ],
+    "decidedBy": "fail_on_incomplete",
+    "reasons": [
+      "--fail-on-incomplete: 2 vector(s) not evaluated"
+    ],
+    "counts": {
+      "supported": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "INFO": 0
+      },
+      "hypothesis": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "INFO": 0
+      },
+      "inconclusive": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "INFO": 0
+      }
+    },
+    "incomplete": [
+      "2 vector(s) not evaluated"
+    ]
+  }
+}

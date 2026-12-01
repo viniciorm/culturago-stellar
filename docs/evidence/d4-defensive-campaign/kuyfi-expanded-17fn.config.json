@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "target": "CBJKJVMLTOMSSSEK6YIF6K4PO2LNABDZH3ZQZGD5D4TC62YRWEXX6YSZ",
+  "seed": 42,
+  "failOn": "medium",
+  "failOnIncomplete": true,
+  "context": {
+    "roles": {
+      "admin": "GCGKNI32HZX7TLIIUPFUZJS56OJIKQI7RY5YPI246FWTX67WF5TB5L6O",
+      "operator": "GDJPB3XTOQD4SOPJL7KYYF4TT3VYGETU74UYTCXWEK3HRITEB3B3IXAN",
+      "caller": "GCGKNI32HZX7TLIIUPFUZJS56OJIKQI7RY5YPI246FWTX67WF5TB5L6O"
+    },
+    "knownValues": {
+      "hash_schema": {
+        "type": "u32",
+        "value": 2
+      },
+      "credential_type": {
+        "type": "u32",
+        "value": 101
+      },
+      "token_id": {
+        "type": "u64",
+        "value": "1"
+      },
+      "live_until_ledger": {
+        "type": "u32",
+        "value": 6500000
+      }
+    }
+  },
+  "limits": {
+    "mode": "simulate-only",
+    "maxVectors": 250,
+    "families": [
+      "access",
+      "math",
+      "call_order"
+    ],
+    "functions": [
+      "issue_credential_v2",
+      "issue_credential",
+      "revoke_credential",
+      "link_issuer_operator",
+      "unlink_issuer_operator",
+      "grant_issuer",
+      "revoke_issuer",
+      "grant_revoker",
+      "revoke_revoker",
+      "allow_hash_schema",
+      "transfer_admin",
+      "accept_admin_transfer",
+      "verify_credential",
+      "is_issuer_operator",
+      "get_credential",
+      "get_v2_scope",
+      "get_credential_by_token_id"
+    ]
+  }
+}

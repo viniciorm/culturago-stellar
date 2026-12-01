@@ -1,0 +1,972 @@
+{
+  "schema": "culturago.sec004-heapless-static-analysis.v1",
+  "analyzedAt": "2026-12-01T14:04:47.295Z",
+  "reviewedCodeSha": "16df297a35709bf951c8d1676f054ffb2638357b",
+  "package": {
+    "name": "heapless",
+    "version": "0.8.0",
+    "dependencyChainInCargoTree": "heapless 0.8.0 <- stellar-strkey 0.0.16 <- soroban-sdk 26.1.1",
+    "whyPresentInWasmCargoTree": "soroban-sdk 26.1.1 declara `stellar-strkey = \"=0.0.16\"` en `[dependencies]` general de Cargo.toml en lugar de `[target.'cfg(not(target_family=\"wasm\"))'.dependencies]`."
+  },
+  "advisoriesEvaluated": [
+    {
+      "id": "RUSTSEC-2026-0574",
+      "affectedFunctions": [
+        "heapless::sorted_linked_list::FindMutView::pop"
+      ],
+      "versionRange": "<0.9.4",
+      "referencedInGraph": false,
+      "compiledInWasm": false
+    },
+    {
+      "id": "RUSTSEC-2026-0575",
+      "affectedFunctions": [
+        "heapless::spsc::Spsc::peek"
+      ],
+      "versionRange": "<0.9.4",
+      "referencedInGraph": false,
+      "compiledInWasm": false,
+      "additionalNote": "Condición de carrera concurrente; wasm32v1-none es monohilo."
+    },
+    {
+      "id": "RUSTSEC-2026-0576",
+      "affectedFunctions": [
+        "heapless::index_map::IndexMap::truncate"
+      ],
+      "versionRange": "<0.9.4",
+      "referencedInGraph": false,
+      "compiledInWasm": false
+    },
+    {
+      "id": "RUSTSEC-2026-0577",
+      "affectedFunctions": [
+        "heapless::deque::Deque::clear",
+        "heapless::history_buf::HistoryBuf::clear",
+        "heapless::history_buf::HistoryBuf::write",
+        "heapless::index_map::IndexMap::clear",
+        "heapless::index_map::IndexMap::retain",
+        "heapless::index_map::IndexMap::truncate",
+        "heapless::vec::IntoIter::drop"
+      ],
+      "versionRange": "<0.9.4",
+      "referencedInGraph": false,
+      "compiledInWasm": false,
+      "additionalNote": "Requiere unwinding por pánico en Drop; [profile.release] fija `panic = \"abort\"` y stellar-strkey solo instancia `Vec<u8, N>` (`u8` es Copy sin Drop) sin llamar `.into_iter()`."
+    },
+    {
+      "id": "RUSTSEC-2026-0578",
+      "affectedFunctions": [
+        "heapless::sorted_linked_list::SortedLinkedList::zeroize"
+      ],
+      "versionRange": "<0.9.4",
+      "referencedInGraph": false,
+      "compiledInWasm": false
+    },
+    {
+      "id": "RUSTSEC-2026-0579",
+      "affectedFunctions": [
+        "heapless::Deque::try_from"
+      ],
+      "versionRange": ">=0.9.2, <0.9.4",
+      "referencedInGraph": false,
+      "compiledInWasm": false,
+      "additionalNote": "El rango afectado ni siquiera incluye 0.8.0."
+    },
+    {
+      "id": "RUSTSEC-2026-0580",
+      "affectedFunctions": [
+        "heapless::arc_pool",
+        "heapless::box_pool",
+        "heapless::object_pool",
+        "heapless::pool (<0.8.0)"
+      ],
+      "versionRange": "<0.9.4",
+      "referencedInGraph": false,
+      "compiledInWasm": false,
+      "additionalNote": "stellar-strkey compila heapless con `default-features = false` y wasm32v1-none es monohilo."
+    },
+    {
+      "id": "RUSTSEC-2026-0581",
+      "affectedFunctions": [
+        "heapless::deque::Deque::make_contiguous"
+      ],
+      "versionRange": "<0.9.4",
+      "referencedInGraph": false,
+      "compiledInWasm": false
+    },
+    {
+      "id": "RUSTSEC-2026-0582",
+      "affectedFunctions": [
+        "heapless::index_map::IndexMap::insert"
+      ],
+      "versionRange": "<0.9.4",
+      "referencedInGraph": false,
+      "compiledInWasm": false
+    }
+  ],
+  "verdict": {
+    "reachability": "NOT_REACHABLE",
+    "compiledIntoWasm": false,
+    "summary": "Determinado con certeza estática y binaria: NINGUNA función de `heapless` ni de `stellar-strkey` se compila, inlinea ni enlaza en los WASM de `cultural-credential-registry` ni de `cultural-entity-registry`. Todas las referencias a `stellar_strkey` dentro de `soroban-sdk 26.1.1` están excluidas en compilación para WASM mediante `#[cfg(not(target_family = \"wasm\"))]`. Además, incluso en código fuente host, `stellar-strkey 0.0.16` solo usa `heapless::Vec<u8, N>` y `heapless::String<N>`, sin tocar ninguno de los tipos/métodos afectados por RUSTSEC-2026-0574..0582."
+  },
+  "proofLayers": {
+    "layer1_sourceCfgGate": {
+      "contractsWorkspaceReferences": 0,
+      "stellarAccessReferences": 0,
+      "sorobanSdkReferences": [
+        {
+          "file": "soroban-sdk-26.1.1/src/address.rs",
+          "lines": "42-69",
+          "guard": "#[cfg(not(target_family = \"wasm\"))]",
+          "usage": "impl Debug for Address::fmt — en target_family = \"wasm\" ejecuta únicamente `write!(f, \"Address(..)\")`."
+        },
+        {
+          "file": "soroban-sdk-26.1.1/src/muxed_address.rs",
+          "lines": "59-90",
+          "guard": "#[cfg(not(target_family = \"wasm\"))]",
+          "usage": "impl Debug for MuxedAddress::fmt — en target_family = \"wasm\" ejecuta únicamente `write!(f, \"Address(..)\" | \"MuxedAddress(..)\")`."
+        }
+      ]
+    },
+    "layer2_stellarStrkeySourceScope": {
+      "cargoTomlFeatures": "heapless = { version = \"0.8\", default-features = false }",
+      "onlyTypesUsed": [
+        "heapless::Vec<u8, N>",
+        "heapless::String<N>"
+      ],
+      "onlyMethodsUsed": [
+        "Vec::new",
+        "Vec::push",
+        "Vec::extend_from_slice",
+        "Vec::resize_default",
+        "Vec::from_slice",
+        "String::new",
+        "String::push_str",
+        "String::from_utf8_unchecked"
+      ],
+      "affectedTypesPresentInSource": false
+    },
+    "layer3_unstrippedWasmSymbolsAndDwarf": {
+      "buildCommand": "SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo build --locked --workspace --manifest-path contracts/Cargo.toml --target wasm32v1-none --release --config profile.release.strip=\"none\" --config profile.release.debug=2",
+      "culturalCredentialRegistry": {
+        "importsCount": 29,
+        "definedFunctions": 79,
+        "totalNamedFunctions": 108,
+        "heaplessSymbols": 0,
+        "stellarStrkeySymbols": 0,
+        "dataEncodingSymbols": 0,
+        "dwarfCheck": {
+          "containsSorobanSdkDebugRefs": true,
+          "containsStellarAccessDebugRefs": true,
+          "containsHeaplessDebugRefs": false,
+          "containsStellarStrkeyDebugRefs": false,
+          "containsDataEncodingDebugRefs": false
+        },
+        "survivingFunctionNames": [
+          {
+            "idx": 0,
+            "name": "_ZN17soroban_env_guest5guest3int12obj_from_u6417hd93614a629d819b6E"
+          },
+          {
+            "idx": 1,
+            "name": "_ZN17soroban_env_guest5guest3int10obj_to_u6417h79e070d14b4ef895E"
+          },
+          {
+            "idx": 2,
+            "name": "_ZN17soroban_env_guest5guest6ledger17get_contract_data17h46bc7b496ae84d87E"
+          },
+          {
+            "idx": 3,
+            "name": "_ZN17soroban_env_guest5guest6ledger17put_contract_data17he2a2679da1210cf9E"
+          },
+          {
+            "idx": 4,
+            "name": "_ZN17soroban_env_guest5guest7address12require_auth17h6434e487fd75d3ceE"
+          },
+          {
+            "idx": 5,
+            "name": "_ZN17soroban_env_guest5guest3buf12bytes_append17ha7ac103ac09151f0E"
+          },
+          {
+            "idx": 6,
+            "name": "_ZN17soroban_env_guest5guest3buf9bytes_len17h198e1b89cef1333fE"
+          },
+          {
+            "idx": 7,
+            "name": "_ZN17soroban_env_guest5guest3buf9bytes_new17h45b1b957ef5ec95fE"
+          },
+          {
+            "idx": 8,
+            "name": "_ZN17soroban_env_guest5guest6crypto19compute_hash_sha25617h80bb1aeeac7c588dE"
+          },
+          {
+            "idx": 9,
+            "name": "_ZN17soroban_env_guest5guest7context14contract_event17hd8d88d02eef0f3dfE"
+          },
+          {
+            "idx": 10,
+            "name": "_ZN17soroban_env_guest5guest6ledger24extend_contract_data_ttl17ha827e50f3c07dd26E"
+          },
+          {
+            "idx": 11,
+            "name": "_ZN17soroban_env_guest5guest7context7obj_cmp17hb6052b17268531a1E"
+          },
+          {
+            "idx": 12,
+            "name": "_ZN17soroban_env_guest5guest6ledger17del_contract_data17h6500c3bd01685d30E"
+          },
+          {
+            "idx": 13,
+            "name": "_ZN17soroban_env_guest5guest7context25get_max_live_until_ledger17hc0de9c174336d78eE"
+          },
+          {
+            "idx": 14,
+            "name": "_ZN17soroban_env_guest5guest3vec26vec_new_from_linear_memory17hd5169edcd3b24f43E"
+          },
+          {
+            "idx": 15,
+            "name": "_ZN17soroban_env_guest5guest3buf29symbol_new_from_linear_memory17h85cd9fd427209856E"
+          },
+          {
+            "idx": 16,
+            "name": "_ZN17soroban_env_guest5guest7context19get_ledger_sequence17h3fc537184f9383e8E"
+          },
+          {
+            "idx": 17,
+            "name": "_ZN17soroban_env_guest5guest6ledger17has_contract_data17hae30586e9130ae20E"
+          },
+          {
+            "idx": 18,
+            "name": "_ZN17soroban_env_guest5guest6ledger45extend_current_contract_instance_and_code_ttl17h484cf2680fa7eba2E"
+          },
+          {
+            "idx": 19,
+            "name": "_ZN17soroban_env_guest5guest7context15fail_with_error17hd28bd2d49f67f425E"
+          },
+          {
+            "idx": 20,
+            "name": "_ZN17soroban_env_guest5guest3map26map_new_from_linear_memory17h30305c9c8bf08dbeE"
+          },
+          {
+            "idx": 21,
+            "name": "_ZN17soroban_env_guest5guest3map27map_unpack_to_linear_memory17hec8a43468cdeae25E"
+          },
+          {
+            "idx": 22,
+            "name": "_ZN17soroban_env_guest5guest3buf28bytes_new_from_linear_memory17h93384b6d353682f3E"
+          },
+          {
+            "idx": 23,
+            "name": "_ZN17soroban_env_guest5guest3buf29bytes_copy_from_linear_memory17h9d7a239c28fb2dd0E"
+          },
+          {
+            "idx": 24,
+            "name": "_ZN17soroban_env_guest5guest3vec7vec_len17hd1c755c2148c0d35E"
+          },
+          {
+            "idx": 25,
+            "name": "_ZN17soroban_env_guest5guest3vec13vec_push_back17he19af7145640317eE"
+          },
+          {
+            "idx": 26,
+            "name": "_ZN17soroban_env_guest5guest3vec7vec_new17hd37a5a711f8bfb75E"
+          },
+          {
+            "idx": 27,
+            "name": "_ZN17soroban_env_guest5guest3vec7vec_get17hbc2583442960482bE"
+          },
+          {
+            "idx": 28,
+            "name": "_ZN17soroban_env_guest5guest3vec7vec_del17hfaa8d9c288979814E"
+          },
+          {
+            "idx": 29,
+            "name": "_ZN103_$LT$soroban_env_common..val..Val$u20$as$u20$soroban_env_common..convert..TryFromVal$LT$E$C$u64$GT$$GT$12try_from_val17ha20d767cbcd7960eE"
+          },
+          {
+            "idx": 30,
+            "name": "_ZN103_$LT$u64$u20$as$u20$soroban_env_common..convert..TryFromVal$LT$E$C$soroban_env_common..val..Val$GT$$GT$12try_from_val17heeaca988aac3beceE"
+          },
+          {
+            "idx": 31,
+            "name": "_ZN11soroban_sdk7storage10Persistent3get17h301e2b1e390341dbE"
+          },
+          {
+            "idx": 32,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..IntoVal$LT$E$C$T$GT$$GT$8into_val17ha8459629530d0d97E"
+          },
+          {
+            "idx": 33,
+            "name": "_ZN11soroban_sdk7storage7Storage12has_internal17h37d690f7fe1c3c14E"
+          },
+          {
+            "idx": 34,
+            "name": "_ZN74_$LT$soroban_sdk..env..Env$u20$as$u20$soroban_env_common..env..EnvBase$GT$19map_unpack_to_slice17h48582ee649a08497E"
+          },
+          {
+            "idx": 35,
+            "name": "_ZN155_$LT$soroban_sdk..bytes..BytesN$LT$_$GT$$u20$as$u20$soroban_env_common..convert..TryFromVal$LT$soroban_sdk..env..Env$C$soroban_env_common..val..Val$GT$$GT$12try_from_val17he344f7e5efb8f808E"
+          },
+          {
+            "idx": 36,
+            "name": "_ZN18soroban_env_common6option139_$LT$impl$u20$soroban_env_common..convert..TryFromVal$LT$E$C$soroban_env_common..val..Val$GT$$u20$for$u20$core..option..Option$LT$T$GT$$GT$12try_from_val17hdef222ee92d9385dE"
+          },
+          {
+            "idx": 37,
+            "name": "_ZN11soroban_sdk7storage10Persistent3get17h3765eefc882cff4eE"
+          },
+          {
+            "idx": 38,
+            "name": "_ZN11soroban_sdk7storage10Persistent3get17h62f6efd741e1e14dE"
+          },
+          {
+            "idx": 39,
+            "name": "_ZN11soroban_sdk7storage10Persistent3set17ha76408697f9a0827E"
+          },
+          {
+            "idx": 40,
+            "name": "_ZN28cultural_credential_registry176_$LT$impl$u20$soroban_env_common..convert..TryFromVal$LT$soroban_sdk..env..Env$C$cultural_credential_registry..CredentialRecord$GT$$u20$for$u20$soroban_env_common..val..Val$GT$12try_from_val17h7516846578fc395bE"
+          },
+          {
+            "idx": 41,
+            "name": "_ZN11soroban_sdk7storage10Persistent3set17hd3ccd2de4eb4ba98E"
+          },
+          {
+            "idx": 42,
+            "name": "_ZN11soroban_sdk7storage7Storage3set17hd2f88359ae0ba0c2E"
+          },
+          {
+            "idx": 43,
+            "name": "_ZN11soroban_sdk7storage8Instance3set17h5723ed8519b03b73E"
+          },
+          {
+            "idx": 44,
+            "name": "_ZN11soroban_sdk7storage8Instance3set17h5dcc24bb80474294E"
+          },
+          {
+            "idx": 45,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..IntoVal$LT$E$C$T$GT$$GT$8into_val17h73ef0d4a3a20650eE"
+          },
+          {
+            "idx": 46,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..IntoVal$LT$E$C$T$GT$$GT$8into_val17h5841723ed20638e9E"
+          },
+          {
+            "idx": 47,
+            "name": "_ZN74_$LT$soroban_sdk..env..Env$u20$as$u20$soroban_env_common..env..EnvBase$GT$19map_new_from_slices17h168c20b302c53577E"
+          },
+          {
+            "idx": 48,
+            "name": "_ZN28cultural_credential_registry26CulturalCredentialRegistry11ensure_role17hc2f1f33903d5c936E"
+          },
+          {
+            "idx": 49,
+            "name": "_ZN11soroban_sdk6symbol6Symbol3new17h049e4ae9dcd6306cE"
+          },
+          {
+            "idx": 50,
+            "name": "_ZN14stellar_access14access_control7storage8has_role17h900aeeec42c107d1E"
+          },
+          {
+            "idx": 51,
+            "name": "_ZN28cultural_credential_registry26CulturalCredentialRegistry13ensure_linked17h6785d7230c8ce525E"
+          },
+          {
+            "idx": 52,
+            "name": "_ZN28cultural_credential_registry26CulturalCredentialRegistry17extend_persistent17ha0883abdca2d6543E"
+          },
+          {
+            "idx": 53,
+            "name": "_ZN28cultural_credential_registry26CulturalCredentialRegistry14issue_internal17h6aebcfcd3231d57eE"
+          },
+          {
+            "idx": 54,
+            "name": "_ZN4core3ops5range25RangeInclusive$LT$Idx$GT$8contains17ha66bb07d76448f26E"
+          },
+          {
+            "idx": 55,
+            "name": "_ZN74_$LT$soroban_sdk..env..Env$u20$as$u20$soroban_env_common..env..EnvBase$GT$20bytes_new_from_slice17h8550359a5b3aed7dE"
+          },
+          {
+            "idx": 56,
+            "name": "_ZN76_$LT$soroban_sdk..bytes..BytesN$LT$_$GT$$u20$as$u20$core..cmp..PartialEq$GT$2eq17hc72b9b9591e6bd4cE"
+          },
+          {
+            "idx": 57,
+            "name": "_ZN74_$LT$soroban_sdk..env..Env$u20$as$u20$soroban_env_common..env..EnvBase$GT$21bytes_copy_from_slice17h5ca156595302c37bE"
+          },
+          {
+            "idx": 58,
+            "name": "_ZN11soroban_sdk6ledger6Ledger8sequence17hab3286c9663ed7c0E"
+          },
+          {
+            "idx": 59,
+            "name": "_ZN11soroban_sdk7storage8Instance10extend_ttl17ha5179ddb2429c3d8E"
+          },
+          {
+            "idx": 60,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..FromVal$LT$E$C$T$GT$$GT$8from_val17h470099804e5abf90E"
+          },
+          {
+            "idx": 61,
+            "name": "_ZN126_$LT$soroban_sdk..symbol..Symbol$u20$as$u20$soroban_env_common..convert..TryFromVal$LT$soroban_sdk..env..Env$C$$RF$str$GT$$GT$12try_from_val17h0514a1303b33152eE"
+          },
+          {
+            "idx": 62,
+            "name": "_ZN18soroban_env_common5tuple123_$LT$impl$u20$soroban_env_common..convert..TryFromVal$LT$E$C$$LP$T0$C$$RP$$GT$$u20$for$u20$soroban_env_common..val..Val$GT$12try_from_val17h6985edf0556c5128E"
+          },
+          {
+            "idx": 63,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..IntoVal$LT$E$C$T$GT$$GT$8into_val17h89b9bcf71a7526efE"
+          },
+          {
+            "idx": 64,
+            "name": "_ZN74_$LT$U$u20$as$u20$soroban_env_common..convert..TryIntoVal$LT$E$C$T$GT$$GT$12try_into_val17h325b44199d2e7934E"
+          },
+          {
+            "idx": 65,
+            "name": "_ZN18soroban_env_common5tuple130_$LT$impl$u20$soroban_env_common..convert..TryFromVal$LT$E$C$$LP$T0$C$T1$C$T2$RP$$GT$$u20$for$u20$soroban_env_common..val..Val$GT$12try_from_val17hc36e3d80a81dcf25E"
+          },
+          {
+            "idx": 66,
+            "name": "_ZN81_$LT$T$u20$as$u20$soroban_sdk..into_val_for_contract_fn..IntoValForContractFn$GT$24into_val_for_contract_fn17h757b586fb6c0df29E"
+          },
+          {
+            "idx": 67,
+            "name": "_ZN81_$LT$T$u20$as$u20$soroban_sdk..into_val_for_contract_fn..IntoValForContractFn$GT$24into_val_for_contract_fn17hb17f626f94b15740E"
+          },
+          {
+            "idx": 68,
+            "name": "__constructor"
+          },
+          {
+            "idx": 69,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..FromVal$LT$E$C$T$GT$$GT$8from_val17h66dcaa77bd268b2fE"
+          },
+          {
+            "idx": 70,
+            "name": "_ZN14stellar_access14access_control7storage18grant_role_no_auth17h1c78e1943cec108eE"
+          },
+          {
+            "idx": 71,
+            "name": "_ZN70_$LT$soroban_sdk..env..Env$u20$as$u20$soroban_env_common..env..Env$GT$15fail_with_error17h8550d7c6131b5fd5E"
+          },
+          {
+            "idx": 72,
+            "name": "accept_admin_transfer"
+          },
+          {
+            "idx": 73,
+            "name": "_ZN14stellar_access14access_control7storage9get_admin17hc00767ae10e9af39E"
+          },
+          {
+            "idx": 74,
+            "name": "_ZN11soroban_sdk7storage9Temporary3get17hc8f7a2d6ff6978a3E"
+          },
+          {
+            "idx": 75,
+            "name": "_ZN11soroban_sdk7storage7Storage3set17h6cf46879ff0c586aE"
+          },
+          {
+            "idx": 76,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..FromVal$LT$E$C$T$GT$$GT$8from_val17h811be7a121f16fc6E"
+          },
+          {
+            "idx": 77,
+            "name": "allow_hash_schema"
+          },
+          {
+            "idx": 78,
+            "name": "_ZN14stellar_access14access_control7storage18enforce_admin_auth17h3e6bb5095488a498E"
+          },
+          {
+            "idx": 79,
+            "name": "get_credential"
+          },
+          {
+            "idx": 80,
+            "name": "get_credential_by_token_id"
+          },
+          {
+            "idx": 81,
+            "name": "get_v2_scope"
+          },
+          {
+            "idx": 82,
+            "name": "grant_issuer"
+          },
+          {
+            "idx": 83,
+            "name": "grant_revoker"
+          },
+          {
+            "idx": 84,
+            "name": "is_issuer_operator"
+          },
+          {
+            "idx": 85,
+            "name": "issue_credential"
+          },
+          {
+            "idx": 86,
+            "name": "issue_credential_v2"
+          },
+          {
+            "idx": 87,
+            "name": "link_issuer_operator"
+          },
+          {
+            "idx": 88,
+            "name": "revoke_credential"
+          },
+          {
+            "idx": 89,
+            "name": "revoke_issuer"
+          },
+          {
+            "idx": 90,
+            "name": "_ZN14stellar_access14access_control7storage19revoke_role_no_auth17hef7a3d7e08235151E"
+          },
+          {
+            "idx": 91,
+            "name": "revoke_revoker"
+          },
+          {
+            "idx": 92,
+            "name": "transfer_admin"
+          },
+          {
+            "idx": 93,
+            "name": "_ZN11soroban_sdk7storage7Storage10extend_ttl17h97f637e9e94d138bE"
+          },
+          {
+            "idx": 94,
+            "name": "unlink_issuer_operator"
+          },
+          {
+            "idx": 95,
+            "name": "verify_credential"
+          },
+          {
+            "idx": 96,
+            "name": "_ZN4core9panicking9panic_fmt17hab4ce2057cc11eddE"
+          },
+          {
+            "idx": 97,
+            "name": "_ZN4core6option13expect_failed17ha6198b06ecaa9079E"
+          },
+          {
+            "idx": 98,
+            "name": "_ZN102_$LT$soroban_env_common..symbol..SymbolSmallIter$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h1fff14c4298b5481E"
+          },
+          {
+            "idx": 99,
+            "name": "_ZN84_$LT$soroban_env_guest..guest..Guest$u20$as$u20$soroban_env_common..env..EnvBase$GT$18vec_new_from_slice17hacbcf4a036765086E"
+          },
+          {
+            "idx": 100,
+            "name": "_ZN113_$LT$soroban_env_common..symbol..Symbol$u20$as$u20$soroban_env_common..convert..TryFromVal$LT$E$C$$RF$str$GT$$GT$12try_from_val17hc513201817b6e727E"
+          },
+          {
+            "idx": 101,
+            "name": "_ZN11soroban_sdk7storage10Persistent10extend_ttl17h7da05105d2ee122aE"
+          },
+          {
+            "idx": 102,
+            "name": "_ZN11soroban_sdk7storage10Persistent3get17hab62382d8ff0088bE"
+          },
+          {
+            "idx": 103,
+            "name": "_ZN11soroban_sdk7storage10Persistent3set17h34b0bad5dc00c94fE"
+          },
+          {
+            "idx": 104,
+            "name": "_ZN11soroban_sdk7storage10Persistent3set17h65463e4e5427b223E"
+          },
+          {
+            "idx": 105,
+            "name": "_ZN11soroban_sdk7storage10Persistent3set17h917a491d015a7c0bE"
+          },
+          {
+            "idx": 106,
+            "name": "_ZN14stellar_access14access_control7storage18get_existing_roles17hd371a39ca290723aE"
+          },
+          {
+            "idx": 107,
+            "name": "_ZN14stellar_access14access_control7storage28remove_from_role_enumeration28_$u7b$$u7b$closure$u7d$$u7d$17haf84dac0257e6a5eE"
+          }
+        ]
+      },
+      "culturalEntityRegistry": {
+        "importsCount": 22,
+        "definedFunctions": 59,
+        "totalNamedFunctions": 81,
+        "heaplessSymbols": 0,
+        "stellarStrkeySymbols": 0,
+        "dataEncodingSymbols": 0,
+        "dwarfCheck": {
+          "containsSorobanSdkDebugRefs": true,
+          "containsStellarAccessDebugRefs": true,
+          "containsHeaplessDebugRefs": false,
+          "containsStellarStrkeyDebugRefs": false,
+          "containsDataEncodingDebugRefs": false
+        },
+        "survivingFunctionNames": [
+          {
+            "idx": 0,
+            "name": "_ZN17soroban_env_guest5guest6ledger17get_contract_data17h46bc7b496ae84d87E"
+          },
+          {
+            "idx": 1,
+            "name": "_ZN17soroban_env_guest5guest6ledger17put_contract_data17he2a2679da1210cf9E"
+          },
+          {
+            "idx": 2,
+            "name": "_ZN17soroban_env_guest5guest6ledger24extend_contract_data_ttl17ha827e50f3c07dd26E"
+          },
+          {
+            "idx": 3,
+            "name": "_ZN17soroban_env_guest5guest7context7obj_cmp17hb6052b17268531a1E"
+          },
+          {
+            "idx": 4,
+            "name": "_ZN17soroban_env_guest5guest7address12require_auth17h6434e487fd75d3ceE"
+          },
+          {
+            "idx": 5,
+            "name": "_ZN17soroban_env_guest5guest6ledger17del_contract_data17h6500c3bd01685d30E"
+          },
+          {
+            "idx": 6,
+            "name": "_ZN17soroban_env_guest5guest7context14contract_event17hd8d88d02eef0f3dfE"
+          },
+          {
+            "idx": 7,
+            "name": "_ZN17soroban_env_guest5guest3vec7vec_len17hd1c755c2148c0d35E"
+          },
+          {
+            "idx": 8,
+            "name": "_ZN17soroban_env_guest5guest3vec7vec_get17hbc2583442960482bE"
+          },
+          {
+            "idx": 9,
+            "name": "_ZN17soroban_env_guest5guest3vec7vec_del17hfaa8d9c288979814E"
+          },
+          {
+            "idx": 10,
+            "name": "_ZN17soroban_env_guest5guest7context25get_max_live_until_ledger17hc0de9c174336d78eE"
+          },
+          {
+            "idx": 11,
+            "name": "_ZN17soroban_env_guest5guest3vec26vec_new_from_linear_memory17hd5169edcd3b24f43E"
+          },
+          {
+            "idx": 12,
+            "name": "_ZN17soroban_env_guest5guest3buf29symbol_new_from_linear_memory17h85cd9fd427209856E"
+          },
+          {
+            "idx": 13,
+            "name": "_ZN17soroban_env_guest5guest7context19get_ledger_sequence17h3fc537184f9383e8E"
+          },
+          {
+            "idx": 14,
+            "name": "_ZN17soroban_env_guest5guest3buf9bytes_len17h198e1b89cef1333fE"
+          },
+          {
+            "idx": 15,
+            "name": "_ZN17soroban_env_guest5guest6ledger17has_contract_data17hae30586e9130ae20E"
+          },
+          {
+            "idx": 16,
+            "name": "_ZN17soroban_env_guest5guest6ledger45extend_current_contract_instance_and_code_ttl17h484cf2680fa7eba2E"
+          },
+          {
+            "idx": 17,
+            "name": "_ZN17soroban_env_guest5guest7context15fail_with_error17hd28bd2d49f67f425E"
+          },
+          {
+            "idx": 18,
+            "name": "_ZN17soroban_env_guest5guest3map26map_new_from_linear_memory17h30305c9c8bf08dbeE"
+          },
+          {
+            "idx": 19,
+            "name": "_ZN17soroban_env_guest5guest3map27map_unpack_to_linear_memory17hec8a43468cdeae25E"
+          },
+          {
+            "idx": 20,
+            "name": "_ZN17soroban_env_guest5guest3vec13vec_push_back17he19af7145640317eE"
+          },
+          {
+            "idx": 21,
+            "name": "_ZN17soroban_env_guest5guest3vec7vec_new17hd37a5a711f8bfb75E"
+          },
+          {
+            "idx": 22,
+            "name": "_ZN11soroban_sdk7storage10Persistent3get17h0b74d6d65c639adfE"
+          },
+          {
+            "idx": 23,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..IntoVal$LT$E$C$T$GT$$GT$8into_val17hdd442ba1ba6f0e5cE"
+          },
+          {
+            "idx": 24,
+            "name": "_ZN11soroban_sdk7storage7Storage12has_internal17h37d690f7fe1c3c14E"
+          },
+          {
+            "idx": 25,
+            "name": "_ZN74_$LT$soroban_sdk..env..Env$u20$as$u20$soroban_env_common..env..EnvBase$GT$19map_unpack_to_slice17h48582ee649a08497E"
+          },
+          {
+            "idx": 26,
+            "name": "_ZN155_$LT$soroban_sdk..bytes..BytesN$LT$_$GT$$u20$as$u20$soroban_env_common..convert..TryFromVal$LT$soroban_sdk..env..Env$C$soroban_env_common..val..Val$GT$$GT$12try_from_val17he344f7e5efb8f808E"
+          },
+          {
+            "idx": 27,
+            "name": "_ZN11soroban_sdk7storage10Persistent3get17h5d094193cadb051fE"
+          },
+          {
+            "idx": 28,
+            "name": "_ZN11soroban_sdk7storage10Persistent3set17h248779fc459b20c2E"
+          },
+          {
+            "idx": 29,
+            "name": "_ZN24cultural_entity_registry169_$LT$impl$u20$soroban_env_common..convert..TryFromVal$LT$soroban_sdk..env..Env$C$cultural_entity_registry..EntityVersion$GT$$u20$for$u20$soroban_env_common..val..Val$GT$12try_from_val17h84926a3d145c3eefE"
+          },
+          {
+            "idx": 30,
+            "name": "_ZN11soroban_sdk7storage10Persistent3set17hb881bfe8aa7aa11eE"
+          },
+          {
+            "idx": 31,
+            "name": "_ZN24cultural_entity_registry166_$LT$impl$u20$soroban_env_common..convert..TryFromVal$LT$soroban_sdk..env..Env$C$cultural_entity_registry..EntityHead$GT$$u20$for$u20$soroban_env_common..val..Val$GT$12try_from_val17hb4a7e52874ba4f74E"
+          },
+          {
+            "idx": 32,
+            "name": "_ZN11soroban_sdk7storage8Instance3set17he0e0cdb4f3d747feE"
+          },
+          {
+            "idx": 33,
+            "name": "_ZN74_$LT$soroban_sdk..env..Env$u20$as$u20$soroban_env_common..env..EnvBase$GT$19map_new_from_slices17h168c20b302c53577E"
+          },
+          {
+            "idx": 34,
+            "name": "_ZN24cultural_entity_registry22CulturalEntityRegistry13ensure_schema17hcd6124443f087aecE"
+          },
+          {
+            "idx": 35,
+            "name": "_ZN24cultural_entity_registry22CulturalEntityRegistry16ensure_registrar17h0f07c02204601d00E"
+          },
+          {
+            "idx": 36,
+            "name": "_ZN11soroban_sdk6symbol6Symbol3new17h049e4ae9dcd6306cE"
+          },
+          {
+            "idx": 37,
+            "name": "_ZN14stellar_access14access_control7storage8has_role17h900aeeec42c107d1E"
+          },
+          {
+            "idx": 38,
+            "name": "_ZN24cultural_entity_registry22CulturalEntityRegistry17extend_persistent17h187fcaf9ef366608E"
+          },
+          {
+            "idx": 39,
+            "name": "_ZN126_$LT$soroban_sdk..symbol..Symbol$u20$as$u20$soroban_env_common..convert..TryFromVal$LT$soroban_sdk..env..Env$C$$RF$str$GT$$GT$12try_from_val17h0514a1303b33152eE"
+          },
+          {
+            "idx": 40,
+            "name": "_ZN74_$LT$U$u20$as$u20$soroban_env_common..convert..TryIntoVal$LT$E$C$T$GT$$GT$12try_into_val17h325b44199d2e7934E"
+          },
+          {
+            "idx": 41,
+            "name": "_ZN18soroban_env_common5tuple130_$LT$impl$u20$soroban_env_common..convert..TryFromVal$LT$E$C$$LP$T0$C$T1$C$T2$RP$$GT$$u20$for$u20$soroban_env_common..val..Val$GT$12try_from_val17hc36e3d80a81dcf25E"
+          },
+          {
+            "idx": 42,
+            "name": "_ZN76_$LT$soroban_sdk..bytes..BytesN$LT$_$GT$$u20$as$u20$core..cmp..PartialEq$GT$2eq17hc8feb7fbc274701bE"
+          },
+          {
+            "idx": 43,
+            "name": "_ZN81_$LT$T$u20$as$u20$soroban_sdk..into_val_for_contract_fn..IntoValForContractFn$GT$24into_val_for_contract_fn17hb498a9d66a054938E"
+          },
+          {
+            "idx": 44,
+            "name": "__constructor"
+          },
+          {
+            "idx": 45,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..FromVal$LT$E$C$T$GT$$GT$8from_val17h66dcaa77bd268b2fE"
+          },
+          {
+            "idx": 46,
+            "name": "_ZN14stellar_access14access_control7storage18grant_role_no_auth17h1c78e1943cec108eE"
+          },
+          {
+            "idx": 47,
+            "name": "_ZN11soroban_sdk7storage8Instance10extend_ttl17ha5179ddb2429c3d8E"
+          },
+          {
+            "idx": 48,
+            "name": "_ZN70_$LT$soroban_sdk..env..Env$u20$as$u20$soroban_env_common..env..Env$GT$15fail_with_error17h8550d7c6131b5fd5E"
+          },
+          {
+            "idx": 49,
+            "name": "accept_admin_transfer"
+          },
+          {
+            "idx": 50,
+            "name": "_ZN14stellar_access14access_control7storage9get_admin17hc00767ae10e9af39E"
+          },
+          {
+            "idx": 51,
+            "name": "_ZN11soroban_sdk7storage9Temporary3get17hc8f7a2d6ff6978a3E"
+          },
+          {
+            "idx": 52,
+            "name": "_ZN11soroban_sdk6ledger6Ledger8sequence17hab3286c9663ed7c0E"
+          },
+          {
+            "idx": 53,
+            "name": "_ZN11soroban_sdk7storage7Storage3set17h6cf46879ff0c586aE"
+          },
+          {
+            "idx": 54,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..FromVal$LT$E$C$T$GT$$GT$8from_val17h811be7a121f16fc6E"
+          },
+          {
+            "idx": 55,
+            "name": "allow_hash_schema"
+          },
+          {
+            "idx": 56,
+            "name": "_ZN14stellar_access14access_control7storage18enforce_admin_auth17h3e6bb5095488a498E"
+          },
+          {
+            "idx": 57,
+            "name": "deactivate_entity"
+          },
+          {
+            "idx": 58,
+            "name": "_ZN60_$LT$U$u20$as$u20$soroban_sdk..env..FromVal$LT$E$C$T$GT$$GT$8from_val17h470099804e5abf90E"
+          },
+          {
+            "idx": 59,
+            "name": "get_entity"
+          },
+          {
+            "idx": 60,
+            "name": "get_entity_version"
+          },
+          {
+            "idx": 61,
+            "name": "grant_registrar"
+          },
+          {
+            "idx": 62,
+            "name": "register_entity"
+          },
+          {
+            "idx": 63,
+            "name": "revoke_registrar"
+          },
+          {
+            "idx": 64,
+            "name": "_ZN11soroban_sdk7storage10Persistent3get17hab62382d8ff0088bE"
+          },
+          {
+            "idx": 65,
+            "name": "_ZN11soroban_sdk7storage10Persistent3set17h34b0bad5dc00c94fE"
+          },
+          {
+            "idx": 66,
+            "name": "_ZN11soroban_sdk7storage10Persistent3set17h65463e4e5427b223E"
+          },
+          {
+            "idx": 67,
+            "name": "_ZN14stellar_access14access_control7storage28remove_from_role_enumeration28_$u7b$$u7b$closure$u7d$$u7d$17haf84dac0257e6a5eE"
+          },
+          {
+            "idx": 68,
+            "name": "_ZN14stellar_access14access_control7storage18get_existing_roles17hd371a39ca290723aE"
+          },
+          {
+            "idx": 69,
+            "name": "_ZN102_$LT$soroban_env_common..symbol..SymbolSmallIter$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h1fff14c4298b5481E"
+          },
+          {
+            "idx": 70,
+            "name": "_ZN4core6option13expect_failed17ha6198b06ecaa9079E"
+          },
+          {
+            "idx": 71,
+            "name": "_ZN11soroban_sdk7storage10Persistent3set17h917a491d015a7c0bE"
+          },
+          {
+            "idx": 72,
+            "name": "transfer_admin"
+          },
+          {
+            "idx": 73,
+            "name": "_ZN11soroban_sdk7storage7Storage10extend_ttl17h97f637e9e94d138bE"
+          },
+          {
+            "idx": 74,
+            "name": "verify_entity"
+          },
+          {
+            "idx": 75,
+            "name": "version_entity"
+          },
+          {
+            "idx": 76,
+            "name": "_ZN4core9panicking9panic_fmt17hab4ce2057cc11eddE"
+          },
+          {
+            "idx": 77,
+            "name": "_ZN84_$LT$soroban_env_guest..guest..Guest$u20$as$u20$soroban_env_common..env..EnvBase$GT$18vec_new_from_slice17hacbcf4a036765086E"
+          },
+          {
+            "idx": 78,
+            "name": "_ZN113_$LT$soroban_env_common..symbol..Symbol$u20$as$u20$soroban_env_common..convert..TryFromVal$LT$E$C$$RF$str$GT$$GT$12try_from_val17hc513201817b6e727E"
+          },
+          {
+            "idx": 79,
+            "name": "_ZN11soroban_sdk7storage10Persistent10extend_ttl17h7da05105d2ee122aE"
+          },
+          {
+            "idx": 80,
+            "name": "_ZN18soroban_env_common5tuple123_$LT$impl$u20$soroban_env_common..convert..TryFromVal$LT$E$C$$LP$T0$C$$RP$$GT$$u20$for$u20$soroban_env_common..val..Val$GT$12try_from_val17h6985edf0556c5128E"
+          }
+        ]
+      }
+    },
+    "layer4_deployedTestnetWasmInspection": {
+      "note": "Los binarios desplegados en Testnet fueron construidos con `stellar contract build` (`stellar-cli 30.0.1`, `rustc 1.92.0`, `soroban-sdk 26.1.1`), que además aplica `experimental_spec_shaking_v2` eliminando marcadores de spec no usados (79 -> 77 funciones definidas en credential; 59 -> 56 en entity).",
+      "credentialCanary_CBJKJVML": {
+        "contractId": "CBJKJVMLTOMSSSEK6YIF6K4PO2LNABDZH3ZQZGD5D4TC62YRWEXX6YSZ",
+        "sha256": "263e95eec2f6eaacff362267bd2cdd4c1c55bc4584dac044c9049e33b1cb9f21",
+        "sizeBytes": 17545,
+        "importsCount": 29,
+        "definedFunctions": 77,
+        "exportsCount": 22,
+        "containsHeaplessSubstring": false,
+        "containsStrkeySubstring": false
+      },
+      "credentialOperational_CBKX6WIZ": {
+        "contractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+        "sha256": "263e95eec2f6eaacff362267bd2cdd4c1c55bc4584dac044c9049e33b1cb9f21",
+        "sizeBytes": 17545,
+        "identicalToCanary": true
+      },
+      "entityRegistry_CBUUMXY7": {
+        "contractId": "CBUUMXY77DF4QG5KY5H37SEV63HOLPIVEUZGP2UEQ4PGBNWC2JYFJQGO",
+        "sha256": "76f229bf36817460e7eff531e8cc8b7967d3d419365edc2d8bd630298443a941",
+        "sizeBytes": 13346,
+        "importsCount": 22,
+        "definedFunctions": 56,
+        "exportsCount": 14,
+        "containsHeaplessSubstring": false,
+        "containsStrkeySubstring": false
+      }
+    }
+  }
+}
