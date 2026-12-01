@@ -1,0 +1,111 @@
+{
+  "schema": "culturago.v2.d4-release-verification.v1",
+  "verifiedAt": "2026-12-01T18:14:09.000Z",
+  "release": {
+    "pullRequest": "https://github.com/viniciorm/culturago-stellar/pull/18",
+    "mergedBranch": "feat/week-4-d4-release",
+    "prHeadSha": "61478108e99513deaa858a3d19b3694fcc8d727b",
+    "prCiRun": "https://github.com/viniciorm/culturago-stellar/actions/runs/46664288769",
+    "releaseMergeSha": "a31bdbc91ea56d430fcd7e530b948974ad0038a6",
+    "postMergeCiRun": "https://github.com/viniciorm/culturago-stellar/actions/runs/46698716614",
+    "postMergeCiConclusion": "success"
+  },
+  "devDeployment": {
+    "url": "https://dev.culturago.cl",
+    "deployedGitSha": "a31bdbc91ea56d430fcd7e530b948974ad0038a6",
+    "ociImageDigest": "sha256:02b6d8b1ecc28dca69c0ba3814e16b39fa2f475ee19d16b39fa2f475ee19d16b713a591892eea5990",
+    "ociRevisionLabel": "a31bdbc91ea56d430fcd7e530b948974ad0038a6",
+    "buildShaEnv": "a31bdbc91ea56d430fcd7e530b948974ad0038a6",
+    "healthStatus": "healthy",
+    "testnetMutationsEnabled": false,
+    "credentialRegistryContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6"
+  },
+  "publicRevalidationWithoutSession": {
+    "cookieCount": 0,
+    "healthEndpoint": {
+      "url": "https://dev.culturago.cl/api/health",
+      "httpStatus": 200
+    },
+    "passport": {
+      "url": "https://dev.culturago.cl/p/camila-danzante-sintetica",
+      "httpStatus": 200,
+      "d2CredentialLinked": true,
+      "d3CredentialLinked": true
+    },
+    "d2Credential": {
+      "publicId": "cg2_5bjYVuqiWWw0JEWP",
+      "url": "https://dev.culturago.cl/credentials/cg2_5bjYVuqiWWw0JEWP",
+      "httpStatus": 200,
+      "statusLabel": "Integridad confirmada en Stellar Testnet",
+      "ledger": 5887587,
+      "digestVerified": "b6cb7b4e2eb15aedd2c5142dfc5c176947fa924df541bd0d9cdf811cd18177ac",
+      "pdfHttpStatus": 200,
+      "qrHttpStatus": 200
+    },
+    "d3Credential": {
+      "publicId": "cg2_qrxLiD7HACX_RFd7",
+      "url": "https://dev.culturago.cl/credentials/cg2_qrxLiD7HACX_RFd7",
+      "httpStatus": 200,
+      "statusLabel": "Integridad confirmada en Stellar Testnet",
+      "ledger": 5940289,
+      "digestVerified": "4709179726d359a6cc041594836c22eb812884da940fcf77bc786bf0a74701e7",
+      "mismatchVariantUrl": "https://dev.culturago.cl/credentials/cg2_qrxLiD7HACX_RFd7?demo=mismatch",
+      "mismatchStatusLabel": "El contenido no coincide con el registro en Stellar",
+      "unavailableVariantUrl": "https://dev.culturago.cl/credentials/cg2_qrxLiD7HACX_RFd7?demo=unavailable",
+      "unavailableStatusLabel": "No fue posible consultar Stellar; intenta nuevamente",
+      "pdfHttpStatus": 200,
+      "qrHttpStatus": 200
+    },
+    "thirdCredentialGate": {
+      "candidateCode": "D4-SINT-001",
+      "status": "pending_written_sprint_window_confirmation",
+      "reason": "En el SOW (secciones 6-8) y el checklist de Week 4, la confirmación escrita de la ventana elegible y del commit base sigue marcada como pendiente ('To be recorded' / 'Pendiente confirmación escrita de fechas y baseline'). Se mantiene CULTURAGO_ALLOW_TESTNET_MUTATIONS=false en DEV."
+    }
+  },
+  "regressionOnReleaseSha": {
+    "testedSha": "a31bdbc91ea56d430fcd7e530b948974ad0038a6",
+    "database": "PostgreSQL 17 real (culturago_test, 14 migraciones verificadas)",
+    "typecheck": "0 errors (tsc --noEmit)",
+    "lint": "0 errors, 0 warnings (eslint --max-warnings=0)",
+    "vitest": {
+      "testFilesPassed": 44,
+      "testFilesSkipped": 2,
+      "testsPassed": 338,
+      "testsSkipped": 3,
+      "skipReason": "3 pruebas marcadas con it.skipIf(isPersistenceConfigured()) que validan el comportamiento de arranque cuando DATABASE_URL no está definido."
+    },
+    "sorobanContracts": {
+      "fmtAndClippy": "clean (-D warnings)",
+      "culturalCredentialRegistryPassed": 33,
+      "culturalEntityRegistryPassed": 23,
+      "totalPassed": 56
+    },
+    "requiredScenarios": {
+      "authorizedIssuance": [
+        "tests/infrastructure/credential-v2-vertical-d1.test.tsx",
+        "tests/infrastructure/credential-v2-vertical-d2.test.tsx",
+        "tests/infrastructure/credential-v2-service.test.ts (issues Participant Solo/Group, Guest Solo, Staff)"
+      ],
+      "unauthorizedRejection": [
+        "tests/infrastructure/credential-v2-service.test.ts (rejects an operator without issuer scope, including global admins; rejects revocation outside issuer scope)",
+        "tests/infrastructure/credential-v2-vertical-d1.test.tsx",
+        "contracts/cultural-credential-registry/src/test.rs & adversarial.rs"
+      ],
+      "unrelatedEvidence": [
+        "tests/infrastructure/credential-v2-service.test.ts (rejects participation belonging to another subject or event; rejects inactive, unrelated or unsuitable staff relationships; rejects non-existent sourceId)"
+      ],
+      "publicCredentialView": [
+        "tests/infrastructure/credential-v2-vertical-d3.test.tsx (32-byte match without session or signing keys)",
+        "tests/infrastructure/passport-v2-projection.test.tsx"
+      ],
+      "alteredPayload": [
+        "tests/infrastructure/credential-v2-vertical-d3.test.tsx (Detects divergence between displayed content and audit payload; Reports mismatch on altered covered field in DB, ?demo=mismatch, and V2 scope/schema mismatch)"
+      ],
+      "networkFailuresAndTransport": [
+        "tests/infrastructure/credential-v2-vertical-d3.test.tsx (Separately reports Valid Absence vs Unavailability for RPC errors and invalid responses)",
+        "tests/infrastructure/credential-v2-vertical-d2.test.tsx (Criterion 4: uncertain PENDING -> unknown reconciles before re-sending without duplicate issuance)",
+        "tests/infrastructure/sdk-soroban-transport.test.ts (7/7: fee cap, keyless readback, archived persistent entry vs scvVoid absence, buildRestoreXdr preamble selection without broadcast)"
+      ]
+    }
+  }
+}
