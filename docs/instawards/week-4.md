@@ -74,7 +74,7 @@ Inspeccionar el XDR ensamblado sin transmitir transacciones permitió detectar y
 
 ## Próximos pasos
 
-Editar y publicar la demostración grabada de punta a punta (hasta 3 minutos) junto con el post semanal en X para dejar público este changelog en `main`, coordinar la sesión piloto opcional con consentimiento explícito y abordar los requisitos previos de arquitectura y auditoría antes de evaluar un paso a Mainnet.
+Coordinar la sesión piloto opcional con consentimiento explícito y abordar los requisitos previos de arquitectura, gobernanza de llaves y auditoría formal antes de evaluar cualquier paso a Mainnet.
 
 ## Enlaces y evidencia
 
@@ -88,5 +88,5 @@ Editar y publicar la demostración grabada de punta a punta (hasta 3 minutos) ju
 - **Matriz y respaldos RPC de credenciales:** [`v2-d4-credential-matrix.md`](../evidence/v2-d4-credential-matrix.md) · [`v2-d4-rpc-tx-d2-5887587.json`](../evidence/v2-d4-rpc-tx-d2-5887587.json) · [`v2-d4-rpc-tx-d3-5940289.json`](../evidence/v2-d4-rpc-tx-d3-5940289.json) · [`v2-d4-rpc-tx-d4-6027319.json`](../evidence/v2-d4-rpc-tx-d4-6027319.json)
 - **Diagnósticos D3 y revisión defensiva de contratos:** [`v2-d4-d3-followup-diagnostics.json`](../evidence/v2-d4-d3-followup-diagnostics.json) · [`v2-d4-defensive-contract-review.md`](../evidence/v2-d4-defensive-contract-review.md)
 - **Verificación de despliegue y regresión del release D4:** [`v2-d4-release-verification.json`](../evidence/v2-d4-release-verification.json)
-- **Video demo D4 (≤ 3:00):** *pendiente de edición y enlace público antes de publicar en `main`*.
-- **Post semanal en X:** *pendiente de publicación y enlace directo antes de publicar en `main`*.
+- **Video demo D4:** https://drive.google.com/file/d/1olOu-3bEAG2IX-6bRiB-aAMwxdKQqzCA/view?usp=drivesdk
+- **Post semanal en X:** https://x.com/blakyto/status/2128583868014121080
