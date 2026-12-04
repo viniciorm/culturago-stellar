@@ -6,31 +6,25 @@ CulturaGO es una plataforma de reputación cultural para artistas, escuelas, fes
 
 Sitio: [culturago.cl](https://culturago.cl) · [Documentación técnica](docs/) · [CI](https://github.com/viniciorm/culturago-stellar/actions)
 
-## Estado técnico — 24 de noviembre de 2026
+## Estado técnico — 4 de diciembre de 2026
 
-El desarrollo integra los avances D1 y D2 en `develop`. La evidencia de D2 corresponde a Stellar Testnet, no a un despliegue del nuevo flujo en el VPS público ni a adopción por usuarios reales.
+Los cuatro hitos técnicos de Instawards de noviembre están documentados en `main`. El MVP integrado se desplegó en DEV con datos sintéticos y anclaje en Stellar Testnet. El [pasaporte de demostración](https://dev.culturago.cl/p/camila-danzante-sintetica) reúne **tres credenciales de prueba verificables sin iniciar sesión**.
 
-| Hito | Estado técnico |
-| --- | --- |
-| Week 1 / D1 | Emisión Credential V2 de participación desde la aplicación, validación de operador, emisor y evidencia, digest canónico, pasaporte público, PDF y QR. [PR #12](https://github.com/viniciorm/culturago-stellar/pull/12). |
-| Week 2 / D2 | Gateway V2 conectado a un contrato operativo en Soroban Testnet, firma con cuentas diferenciadas del proyecto, confirmación de transacción, reconciliación idempotente y comparación del digest leído. [PR #13](https://github.com/viniciorm/culturago-stellar/pull/13). |
-| Week 3 / D3 | Pendiente: completar la verificación pública independiente y los estados previstos en el SOW. |
-| Week 4 / D4 | Pendiente: completar pruebas, despliegue y conjunto de tres nuevas credenciales del sprint. |
+| Hito | Resultado | Documentación |
+| --- | --- | --- |
+| Week 1 / D1 | Emisión V2 autorizada con evidencia de participación, pasaporte público, PDF y QR. El recorrido inicial de emisión se probó localmente con un gateway simulado. | [Changelog](docs/instawards/week-1.md) |
+| Week 2 / D2 | Anclaje de la huella canónica en Soroban Testnet, lectura del registro, control del alcance del operador y reconciliación de transacciones sin duplicar la emisión. | [Changelog](docs/instawards/week-2.md) |
+| Week 3 / D3 | Verificación pública en DEV que distingue coincidencia, discrepancia e indisponibilidad temporal de la consulta a Stellar. | [Changelog](docs/instawards/week-3.md) |
+| Week 4 / D4 | Release integrado en DEV, regresión con PostgreSQL, gateway y contratos, y emisión de la tercera credencial sintética con verificación pública de las tres. Después de la demo, se deshabilitaron las escrituras en Testnet desde DEV. | [Changelog](docs/instawards/week-4.md) |
 
-La autenticación WebAuthn/Passkey protege la sesión web; las operaciones Soroban se firman con cuentas del proyecto. Los registros históricos locales no se presentan como confirmados en Stellar. Los canaries anteriores a D2 no cuentan como entregables financiados.
+### Demo y documentación de Instawards
 
-### Evidencia técnica D2
+- [Video del recorrido completo](https://drive.google.com/file/d/1olOu-3bEAG2IX-6bRiB-aAMwxdKQqzCA/view) y [publicación de cierre](https://x.com/blakyto/status/2128583868014121080).
+- [Devlog del programa](docs/instawards/devlog.md) y [respaldo del cierre en Airtable](docs/instawards/airtable-closeout.md).
+- [Matriz de las tres credenciales](docs/evidence/v2-d4-credential-matrix.md), con fichas, transacciones y ledgers de Testnet.
+- [Despliegue del contrato V2](docs/evidence/v2-d2-contract-deployment.json), [evidencia del anclaje D2](docs/evidence/v2-d2-anchoring.json) y [procedencia del artefacto](docs/evidence/v2-source-provenance.json).
 
-- [Despliegue del contrato V2](docs/evidence/v2-d2-contract-deployment.json).
-- [Emisión sintética desde la aplicación y anclaje](docs/evidence/v2-d2-anchoring.json).
-- [Procedencia del artefacto](docs/evidence/v2-source-provenance.json).
-- Credencial: `cg2_5bjYVuqiWWw0JEWP`; ledger: `5887587`; digest local y leído del contrato: coincidencia byte a byte de 32 bytes.
-- Contrato Testnet: `CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6`.
-- Transacción: `a11f5c4c81ae80db6fb7b9d6f73290fb3cb82085606568ce25954f35db1073f1`.
-- El informe de implementación registra reconciliación sin duplicar la emisión, build, lint, typecheck, 44 pruebas focalizadas de aplicación/gateway y 33 pruebas del contrato aprobadas. Los rechazos de registro no autorizado en Testnet se comprobaron mediante simulación, sin enviar transacciones adicionales.
-- Estos resultados son evidencia de desarrollo reportada, no una auditoría independiente ni confirmación de aceptación administrativa del entregable.
-
-Una coincidencia de digest demuestra integridad respecto del registro consultado; no prueba la verdad de la participación, identidad legal ni acreditación del emisor. Testnet no garantiza permanencia de los registros. El piloto formal y el despliegue público del nuevo flujo quedan por validar.
+La autenticación WebAuthn/Passkey protege la sesión web. Las operaciones Soroban se firman con cuentas del proyecto. La verificación pública indica si la huella del contenido de la ficha coincide con el registro consultado. La participación se acredita mediante la declaración del emisor. Los resultados corresponden a un MVP en DEV y Testnet con datos sintéticos. El piloto con una organización cultural queda como siguiente etapa.
 
 ### Antecedentes de remediación
 
