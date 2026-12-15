@@ -49,6 +49,8 @@ pub enum CredentialKey {
     /// Hash de esquema admitido.
     AllowedSchema(u32),
     V2Scope(BytesN<32>),
+    Successor(BytesN<32>),
+    Predecessor(BytesN<32>),
 }
 
 #[contracttype]
@@ -69,6 +71,7 @@ pub enum ContractError {
     TokenIdOverflow = 8,
     IssuerOperatorNotLinked = 9,
     UnknownCredentialType = 10,
+    AlreadyReplaced = 11,
 }
 
 #[contractevent]
@@ -98,6 +101,19 @@ pub struct CredentialRevoked {
     pub revoker: Address,
     pub reason_hash: Option<BytesN<32>>,
     pub revoked_ledger: u32,
+}
+
+#[contractevent]
+#[derive(Clone)]
+pub struct CredentialReplaced {
+    #[topic]
+    pub original_id: BytesN<32>,
+    #[topic]
+    pub successor_id: BytesN<32>,
+    pub successor_token_id: u64,
+    pub issuer_id: BytesN<32>,
+    pub replaced_by: Address,
+    pub replaced_ledger: u32,
 }
 
 #[contractevent]
@@ -172,6 +188,7 @@ impl CulturalCredentialRegistry {
             metadata_hash,
             hash_schema,
             None,
+            None,
         )
     }
 
@@ -198,7 +215,89 @@ impl CulturalCredentialRegistry {
             metadata_hash,
             2,
             Some(scope_id),
+            None,
         )
+    }
+
+    /// Deploy this interface to a separate registry for V2.1 credentials.
+    pub fn replace_credential(
+        env: Env,
+        operator: Address,
+        original_id: BytesN<32>,
+        successor_id: BytesN<32>,
+        metadata_hash: BytesN<32>,
+    ) -> Result<u64, ContractError> {
+        operator.require_auth();
+        Self::ensure_role(&env, &operator, ISSUER_ROLE)?;
+        let original = Self::get_credential(env.clone(), original_id.clone())
+            .ok_or(ContractError::NotFound)?;
+        Self::ensure_linked(&env, &original.issuer_id, &operator)?;
+        if original.credential_type != 101
+            || original.hash_schema != 2
+            || original_id == successor_id
+            || original.metadata_hash == metadata_hash
+        {
+            return Err(ContractError::InvalidInput);
+        }
+        if original.revoked {
+            return Err(ContractError::AlreadyRevoked);
+        }
+        if let Some(existing_id) = Self::get_successor(env.clone(), original_id.clone()) {
+            if existing_id != successor_id {
+                return Err(ContractError::AlreadyReplaced);
+            }
+            let successor =
+                Self::get_credential(env.clone(), existing_id).ok_or(ContractError::NotFound)?;
+            return if successor.metadata_hash == metadata_hash {
+                Self::extend_persistent(&env, &CredentialKey::Predecessor(successor_id));
+                Ok(successor.token_id)
+            } else {
+                Err(ContractError::AlreadyExists)
+            };
+        }
+
+        let scope_id = Self::get_v2_scope(env.clone(), original_id.clone())
+            .ok_or(ContractError::InvalidInput)?;
+        let issuer_id = original.issuer_id.clone();
+        let token_id = Self::issue_internal(
+            env.clone(),
+            operator.clone(),
+            successor_id.clone(),
+            original.issuer_id,
+            original.subject_id,
+            original.event_id,
+            original.credential_type,
+            metadata_hash,
+            original.hash_schema,
+            Some(scope_id),
+            Some(&original_id),
+        )?;
+        let forward = CredentialKey::Successor(original_id.clone());
+        let reverse = CredentialKey::Predecessor(successor_id.clone());
+        env.storage().persistent().set(&forward, &successor_id);
+        env.storage().persistent().set(&reverse, &original_id);
+        Self::extend_persistent(&env, &forward);
+        Self::extend_persistent(&env, &reverse);
+
+        CredentialReplaced {
+            original_id,
+            successor_id,
+            successor_token_id: token_id,
+            issuer_id,
+            replaced_by: operator,
+            replaced_ledger: env.ledger().sequence(),
+        }
+        .publish(&env);
+
+        Ok(token_id)
+    }
+
+    pub fn get_successor(env: Env, credential_id: BytesN<32>) -> Option<BytesN<32>> {
+        Self::get_replacement_link(&env, CredentialKey::Successor(credential_id))
+    }
+
+    pub fn get_predecessor(env: Env, credential_id: BytesN<32>) -> Option<BytesN<32>> {
+        Self::get_replacement_link(&env, CredentialKey::Predecessor(credential_id))
     }
 
     pub fn get_v2_scope(env: Env, credential_id: BytesN<32>) -> Option<BytesN<32>> {
@@ -212,6 +311,14 @@ impl CulturalCredentialRegistry {
 }
 
 impl CulturalCredentialRegistry {
+    fn get_replacement_link(env: &Env, key: CredentialKey) -> Option<BytesN<32>> {
+        let link = env.storage().persistent().get(&key);
+        if link.is_some() {
+            Self::extend_persistent(env, &key);
+        }
+        link
+    }
+
     fn issue_internal(
         env: Env,
         operator: Address,
@@ -223,10 +330,13 @@ impl CulturalCredentialRegistry {
         metadata_hash: BytesN<32>,
         hash_schema: u32,
         scope: Option<BytesN<32>>,
+        replaces: Option<&BytesN<32>>,
     ) -> Result<u64, ContractError> {
-        operator.require_auth();
-        Self::ensure_role(&env, &operator, ISSUER_ROLE)?;
-        Self::ensure_linked(&env, &issuer_id, &operator)?;
+        if replaces.is_none() {
+            operator.require_auth();
+            Self::ensure_role(&env, &operator, ISSUER_ROLE)?;
+            Self::ensure_linked(&env, &issuer_id, &operator)?;
+        }
         Self::ensure_schema(&env, hash_schema)?;
         if let Some(ref value) = scope {
             if !(101..=103).contains(&credential_type) {
@@ -274,9 +384,11 @@ impl CulturalCredentialRegistry {
             {
                 return Ok(existing.token_id);
             }
-            if scope.is_none() || !existing.revoked {
+            if replaces != Some(&existing_id) && (scope.is_none() || !existing.revoked) {
                 return Err(ContractError::AlreadyExists);
             }
+        } else if replaces.is_some() {
+            return Err(ContractError::NotFound);
         }
 
         if env
@@ -375,6 +487,9 @@ impl CulturalCredentialRegistry {
         Self::ensure_linked(&env, &record.issuer_id, &operator)?;
         Self::extend_persistent(&env, &key);
 
+        if Self::get_successor(env.clone(), credential_id.clone()).is_some() {
+            return Err(ContractError::AlreadyReplaced);
+        }
         if record.revoked {
             if record.revoked_reason_hash == reason_hash {
                 return Ok(());
@@ -430,7 +545,7 @@ impl CulturalCredentialRegistry {
     }
 
     /// Verificación pública completa: existe, coincide hash/esquema y no
-    /// está revocada.
+    /// está revocada ni reemplazada.
     pub fn verify_credential(
         env: Env,
         credential_id: BytesN<32>,
@@ -440,10 +555,14 @@ impl CulturalCredentialRegistry {
         match env
             .storage()
             .persistent()
-            .get::<_, CredentialRecord>(&CredentialKey::ById(credential_id))
+            .get::<_, CredentialRecord>(&CredentialKey::ById(credential_id.clone()))
         {
             Some(record) => {
                 !record.revoked
+                    && !env
+                        .storage()
+                        .persistent()
+                        .has(&CredentialKey::Successor(credential_id))
                     && record.metadata_hash == metadata_hash
                     && record.hash_schema == hash_schema
             }
