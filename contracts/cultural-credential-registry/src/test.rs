@@ -656,3 +656,57 @@ fn v2_staff_has_one_scope_and_coexists_with_v1() {
         Err(Ok(ContractError::AlreadyExists))
     );
 }
+
+#[test]
+fn replacement_preserves_participation_and_links_across_retries() {
+    let s = setup();
+    s.client.allow_hash_schema(&2);
+    let original = id(&s.env, 1);
+    let successor = id(&s.env, 8);
+    let digest = id(&s.env, 10);
+    let scope = id(&s.env, 6);
+    s.client.issue_credential_v2(
+        &s.issuer,
+        &original,
+        &s.issuer_id,
+        &id(&s.env, 2),
+        &id(&s.env, 3),
+        &101,
+        &scope,
+        &id(&s.env, 9),
+    );
+    assert_eq!(
+        s.client
+            .try_replace_credential(&s.revoker, &original, &successor, &digest),
+        Err(Ok(ContractError::Unauthorized)),
+    );
+    assert_eq!(s.client.get_successor(&original), None);
+
+    let token = s
+        .client
+        .replace_credential(&s.issuer, &original, &successor, &digest);
+    assert_eq!(s.client.get_successor(&original), Some(successor.clone()));
+    assert_eq!(s.client.get_predecessor(&successor), Some(original.clone()));
+    assert_eq!(s.client.get_v2_scope(&successor), Some(scope));
+    assert_eq!(
+        s.client.get_credential(&successor).unwrap().metadata_hash,
+        digest
+    );
+    assert_eq!(
+        s.client
+            .try_replace_credential(&s.issuer, &original, &id(&s.env, 11), &digest),
+        Err(Ok(ContractError::AlreadyReplaced)),
+    );
+    s.client.revoke_credential(&s.revoker, &successor, &None);
+    assert_eq!(
+        s.client
+            .replace_credential(&s.issuer, &original, &successor, &digest),
+        token
+    );
+    assert!(s.client.get_credential(&successor).unwrap().revoked);
+    assert_eq!(
+        s.client
+            .try_replace_credential(&s.issuer, &successor, &id(&s.env, 12), &id(&s.env, 13)),
+        Err(Ok(ContractError::AlreadyRevoked)),
+    );
+}
