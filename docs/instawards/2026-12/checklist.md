@@ -9,13 +9,13 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 
 ### D1 · Registro Soroban V2.1 y compatibilidad · 27 h
 
-- [x] Registrar la base de código del sprint.
-- [x] Compilar el WASM V2.1 y ejecutar las pruebas locales de reemplazo para participant.
-- [ ] Vincular el operador al emisor de demo en la nueva instancia de Testnet.
-- [x] Probar autorización del emisor, reintento idempotente, rechazo de reemplazo tras revocación y de dos sucesores distintos para el mismo original.
-- [ ] Desplegar una nueva instancia en Stellar Testnet. Guardar dirección, SHA y huella WASM.
-- [ ] Confirmar una transacción que sustituya A por B para la misma participación de forma atómica. Guardar hash, ledger y lecturas RPC de ambos registros y sus vínculos.
-- [ ] Verificar, sin sesión, los tres QR de noviembre con el registro V2 original y registrar las URL y resultados.
+- [x] Registrar la base de código del sprint (`98f4d1e0886cf2796d4bdae2b807b4274e12a58d`).
+- [x] Compilar el WASM V2.1 (`19.715` bytes, SHA-256 `8ea974d87c0b47eb153f48a1b1473fcbf256942195b288448f1a66ee3346420d`) y ejecutar las pruebas locales de reemplazo para `participant` (`59/59` pruebas de contratos aprobadas: `36` en `cultural-credential-registry` y `23` en `cultural-entity-registry`).
+- [x] Vincular el operador (`GA5PR7FSYR3U4UQEMAFHBZ5VASPIXZLUKCGCURP6V3SGIJJLW2XB7NGL`) al emisor de demo (`Agrupación Danza Viva Sintética`, `d1000001-0000-4000-8000-000000000001`) en la nueva instancia de Testnet (tx `5c31e9f6d42659205b972bba995e9b0637b46eb6c6991e57084f89002271ebd4`, ledger `6263762`).
+- [x] Probar autorización del emisor, reintento idempotente, rechazo de reemplazo tras revocación y de dos sucesores distintos para el mismo original, verificando preservación de estado tras cada rechazo.
+- [x] Desplegar una nueva instancia en Stellar Testnet (`CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y`, tx `e05a7eda51c183dc460df810ee326087c40a51f0042dd816c3590489c77262c8`, ledger `6263761`). Guardar dirección, SHA (`a68bb5e806118c26c9ee8fadf2f396011362eb7a`) y huella WASM (`8ea974d87c0b47eb153f48a1b1473fcbf256942195b288448f1a66ee3346420d`).
+- [x] Confirmar una transacción que sustituya A (`cg2_dec26d1sintA0001`, emitida en tx `21fef1e5c2abcab71aab7f26f91447b0a3cfdda9ffbb4aec32d4870b91dcefb0`, ledger `6263763`) por B (`cg2_dec26d1sintB0002`) para la misma participación de forma atómica (tx `7936a5c7ff77ec5f00e166fdfd0cac551c0ea98a3ec6d7a52ce2cc66ffbe1284`, ledger `6263764`). Guardar hash, ledger y lecturas RPC de ambos registros y sus vínculos (`docs/evidence/2026-12/`).
+- [x] Verificar, sin sesión, los tres QR de noviembre con el registro V2 original (`CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6`) después del despliegue de V2.1 y registrar las URL y resultados (`docs/evidence/2026-12/v21-d1-november-v2-regression.json`).
 
 ### D2 · Organizador, reconciliación y controles de demo · 39 h
 
@@ -41,7 +41,7 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 
 | Semana | Submit deliverable | Submit video | Submit social proof |
 |---|---|---|---|
-| D1 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
+| D1 | ☑ Changelog con evidencia listo ([`week-1.md`](week-1.md), envío en Passport coordinado por separado) | ☐ Demo pública ≤3 min (guion y tomas listos) | ☐ Post público en X (resultado y enlace listos) |
 | D2 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
 | D3 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
 | D4 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
@@ -64,16 +64,13 @@ Confirmar habilitación y fechas en Passport. Cierres internos propuestos:
 - [ ] Kit de marca de la guía. Reutilizar logos SVG/PNG claros y oscuros, colores y tipografías. Actualizar capturas, descripciones y enlaces.
 - [ ] Dejar constancia del siguiente paso del SOW: postulación a SCF Build Award.
 
-## Evidencia de arranque · 15 de diciembre
+## Evidencia de compatibilidad de noviembre · 15 de diciembre
 
-Las tres fichas de noviembre devolvieron HTTP 200 y mostraron
-«Integridad confirmada en Stellar Testnet» en consultas sin sesión. La segunda
-ficha agotó el tiempo en el primer intento y respondió al repetir la consulta.
-Este control de arranque se repite tras desplegar V2.1.
+Tanto al arranque como después del despliegue de V2.1 (`CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y`), las tres fichas de noviembre devolvieron HTTP 200 sin sesión (`0` cookies), coincidieron en los 32 bytes de huella frente al contrato V2 original (`CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6`) y mostraron «Integridad confirmada en Stellar Testnet». Al arranque, la segunda ficha agotó el tiempo en el primer intento y respondió al repetir la consulta; en la verificación posterior al despliegue de V2.1 las tres fichas respondieron en el primer intento (`attempts = 1`).
 
-- [D2 · ledger 5887587](https://dev.culturago.cl/credentials/cg2_5bjYVuqiWWw0JEWP)
-- [D3 · ledger 5940289](https://dev.culturago.cl/credentials/cg2_qrxLiD7HACX_RFd7)
-- [D4 · ledger 6027319](https://dev.culturago.cl/credentials/cg2_bcNUtw-vqL9a_htS)
+- [D2 · `cg2_5bjYVuqiWWw0JEWP` · ledger 5887587](https://dev.culturago.cl/credentials/cg2_5bjYVuqiWWw0JEWP)
+- [D3 · `cg2_qrxLiD7HACX_RFd7` · ledger 5940289](https://dev.culturago.cl/credentials/cg2_qrxLiD7HACX_RFd7)
+- [D4 · `cg2_bcNUtw-vqL9a_htS` · ledger 6027319](https://dev.culturago.cl/credentials/cg2_bcNUtw-vqL9a_htS)
 
 ## Fuentes
 

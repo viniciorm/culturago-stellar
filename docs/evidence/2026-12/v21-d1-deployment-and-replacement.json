@@ -1,0 +1,141 @@
+{
+  "sprint": "Instawards December 2026",
+  "milestone": "Week 1 / D1 — Soroban V2.1 Registry and Compatibility",
+  "observedAt": "2026-12-15T13:48:05.660Z",
+  "baselineMainSha": "98f4d1e0886cf2796d4bdae2b807b4274e12a58d",
+  "codeHeadShaAtExecution": "a68bb5e806118c26c9ee8fadf2f396011362eb7a",
+  "environment": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "wasm": {
+    "artifact": "contracts/target/wasm32v1-none/release/cultural_credential_registry.wasm",
+    "sizeBytes": 19715,
+    "sha256": "8ea974d87c0b47eb153f48a1b1473fcbf256942195b288448f1a66ee3346420d",
+    "deployedWasmMatches": true,
+    "toolchain": {
+      "rustc": "1.92.0 (ded5c06cf 2025-12-08)",
+      "stellarCliLocal": "28.1.0",
+      "stellarCliCi": "27.1.0"
+    }
+  },
+  "contracts": {
+    "v21ContractId": "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+    "v21ContractExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+    "preservedNovemberV2ContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+    "preservedNovemberV2ExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+    "contractsDistinct": true
+  },
+  "authorizedAccountsAndIssuer": {
+    "adminAddress": "GBXGC46MI24BK4A4MMCLBVOB5ZJHTLGN37EJWBJB26M2UTCRZKJMMTXL",
+    "operatorAddress": "GA5PR7FSYR3U4UQEMAFHBZ5VASPIXZLUKCGCURP6V3SGIJJLW2XB7NGL",
+    "accountsDistinct": true,
+    "issuerEntityId": "d1000001-0000-4000-8000-000000000001",
+    "issuerDisplayName": "Agrupación Danza Viva Sintética",
+    "issuerIdHex": "52e41ff0dbdf47573f9743c586363426126b458ee8471cf32069abd87c9bb96f",
+    "isIssuerOperatorLinked": true,
+    "familyCode": 101,
+    "familyName": "participant",
+    "hashSchema": 2
+  },
+  "transactions": {
+    "uploadWasm": {
+      "hash": "07d0af00d35537f8ac718f66856e192ad66024a906b0a341257e24a9406d534e",
+      "ledger": 6263760,
+      "stellarExpertUrl": "https://stellar.expert/explorer/testnet/tx/07d0af00d35537f8ac718f66856e192ad66024a906b0a341257e24a9406d534e"
+    },
+    "deployContract": {
+      "hash": "e05a7eda51c183dc460df810ee326087c40a51f0042dd816c3590489c77262c8",
+      "ledger": 6263761,
+      "stellarExpertUrl": "https://stellar.expert/explorer/testnet/tx/e05a7eda51c183dc460df810ee326087c40a51f0042dd816c3590489c77262c8"
+    },
+    "linkIssuerOperator": {
+      "hash": "5c31e9f6d42659205b972bba995e9b0637b46eb6c6991e57084f89002271ebd4",
+      "ledger": 6263762,
+      "stellarExpertUrl": "https://stellar.expert/explorer/testnet/tx/5c31e9f6d42659205b972bba995e9b0637b46eb6c6991e57084f89002271ebd4"
+    },
+    "issueCredentialA": {
+      "hash": "21fef1e5c2abcab71aab7f26f91447b0a3cfdda9ffbb4aec32d4870b91dcefb0",
+      "ledger": 6263763,
+      "stellarExpertUrl": "https://stellar.expert/explorer/testnet/tx/21fef1e5c2abcab71aab7f26f91447b0a3cfdda9ffbb4aec32d4870b91dcefb0",
+      "rpcBackupFile": "docs/evidence/2026-12/v21-d1-rpc-tx-issue-a.json"
+    },
+    "atomicReplaceAToB": {
+      "hash": "7936a5c7ff77ec5f00e166fdfd0cac551c0ea98a3ec6d7a52ce2cc66ffbe1284",
+      "ledger": 6263764,
+      "stellarExpertUrl": "https://stellar.expert/explorer/testnet/tx/7936a5c7ff77ec5f00e166fdfd0cac551c0ea98a3ec6d7a52ce2cc66ffbe1284",
+      "singleConfirmedTransaction": true,
+      "rpcBackupFile": "docs/evidence/2026-12/v21-d1-rpc-tx-replace-a-to-b.json"
+    }
+  },
+  "syntheticCredentials": {
+    "participationId": "d1261202-0000-4000-8000-000000000002",
+    "presentationCode": "DEC26-D1-SINT-001",
+    "scopeIdHex": "c32180da9cac5c09d6dad1c71e0ca42080c04498ae22a0c44c22c8154800a466",
+    "businessKeyHex": "40c48956277c771409750dabe727b596e433d8bf75f450b26e989210646ca5db",
+    "credentialA": {
+      "publicId": "cg2_dec26d1sintA0001",
+      "credentialIdHex": "0bcf261ec3ffdd717f5f0ab102db6f04776ed01e174d38e158079bcf743b017f",
+      "tokenId": "1",
+      "issuedLedger": 6263763,
+      "digestSha256": "873084959e076bdc33f4a547e014989505b1fe91ead8ef94deaadb0a89524add",
+      "canonicalJson": "{\"claim\":{\"display_label\":\"Participación Acreditada (Sintética D1)\",\"display_subtitle\":\"Solista — Categoría por corregir (Credencial A)\",\"evidences\":[{\"evidence_role\":\"dancer\",\"source_id\":\"d1261202-0000-4000-8000-000000000002\",\"source_type\":\"participation\"}],\"presentation_code\":\"DEC26-D1-SINT-001\",\"roles\":[\"dancer\"]},\"credential_family\":\"participant\",\"event\":{\"id\":\"d1261201-0000-4000-8000-000000000001\",\"location\":\"Santiago, Chile (Sintético Testnet)\",\"name\":\"Muestra Sintética Reemplazo V2.1 Diciembre 2026\",\"year\":2026},\"issued_at\":\"2026-12-15T13:30:00.000Z\",\"issuer\":{\"display_name\":\"Agrupación Danza Viva Sintética\",\"id\":\"d1000001-0000-4000-8000-000000000001\",\"kind\":\"organization\",\"slug\":\"agrupacion-danza-viva-sintetica\"},\"participation_mode\":\"solo\",\"public_id\":\"cg2_dec26d1sintA0001\",\"schema_version\":\"culturago.credential.v2\",\"subject\":{\"artistic_name\":\"Kamila Nur\",\"display_name\":\"Camila Danzante Sintética\",\"id\":\"d1000003-0000-4000-8000-000000000003\",\"kind\":\"person\",\"slug\":\"camila-danzante-sintetica\"}}",
+      "preReplacementActiveVerified": true,
+      "postReplacementState": {
+        "lifecycleStatus": "replaced",
+        "revoked": false,
+        "successorIdHex": "8dd306f1a663899d4c8d14e5aac7f105b9b04228790670025fc5fc41faa48a8e",
+        "predecessorIdHex": null,
+        "verifyCredentialActive": false
+      }
+    },
+    "credentialB": {
+      "publicId": "cg2_dec26d1sintB0002",
+      "credentialIdHex": "8dd306f1a663899d4c8d14e5aac7f105b9b04228790670025fc5fc41faa48a8e",
+      "tokenId": "2",
+      "issuedLedger": 6263764,
+      "digestSha256": "38ad89e91470fa983d6efea1024290ae819e63a31d36786416656b228f10bb0e",
+      "canonicalJson": "{\"claim\":{\"display_label\":\"Participación Acreditada (Sintética D1)\",\"display_subtitle\":\"Solista Profesional — Categoría corregida (Credencial B)\",\"evidences\":[{\"evidence_role\":\"soloist_dancer\",\"source_id\":\"d1261202-0000-4000-8000-000000000002\",\"source_type\":\"participation\"}],\"presentation_code\":\"DEC26-D1-SINT-001\",\"roles\":[\"soloist_dancer\"]},\"credential_family\":\"participant\",\"event\":{\"id\":\"d1261201-0000-4000-8000-000000000001\",\"location\":\"Santiago, Chile (Sintético Testnet)\",\"name\":\"Muestra Sintética Reemplazo V2.1 Diciembre 2026\",\"year\":2026},\"issued_at\":\"2026-12-15T13:31:00.000Z\",\"issuer\":{\"display_name\":\"Agrupación Danza Viva Sintética\",\"id\":\"d1000001-0000-4000-8000-000000000001\",\"kind\":\"organization\",\"slug\":\"agrupacion-danza-viva-sintetica\"},\"participation_mode\":\"solo\",\"public_id\":\"cg2_dec26d1sintB0002\",\"schema_version\":\"culturago.credential.v2\",\"subject\":{\"artistic_name\":\"Kamila Nur\",\"display_name\":\"Camila Danzante Sintética\",\"id\":\"d1000003-0000-4000-8000-000000000003\",\"kind\":\"person\",\"slug\":\"camila-danzante-sintetica\"}}",
+      "postReplacementState": {
+        "lifecycleStatus": "active",
+        "revoked": false,
+        "successorIdHex": null,
+        "predecessorIdHex": "0bcf261ec3ffdd717f5f0ab102db6f04776ed01e174d38e158079bcf743b017f",
+        "verifyCredentialActive": true
+      }
+    },
+    "rpcReadbackFile": "docs/evidence/2026-12/v21-d1-rpc-readback-a-and-b.json"
+  },
+  "novemberV2CompatibilityPostDeploy": {
+    "allThreeVerifiedWithoutSession": true,
+    "regressionFile": "docs/evidence/2026-12/v21-d1-november-v2-regression.json",
+    "results": [
+      {
+        "milestone": "D2",
+        "publicId": "cg2_5bjYVuqiWWw0JEWP",
+        "url": "https://dev.culturago.cl/credentials/cg2_5bjYVuqiWWw0JEWP",
+        "httpStatus": 200,
+        "visibleStatusLabel": "Integridad confirmada en Stellar Testnet",
+        "contractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+        "digestsMatch32Bytes": true
+      },
+      {
+        "milestone": "D3",
+        "publicId": "cg2_qrxLiD7HACX_RFd7",
+        "url": "https://dev.culturago.cl/credentials/cg2_qrxLiD7HACX_RFd7",
+        "httpStatus": 200,
+        "visibleStatusLabel": "Integridad confirmada en Stellar Testnet",
+        "contractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+        "digestsMatch32Bytes": true
+      },
+      {
+        "milestone": "D4",
+        "publicId": "cg2_bcNUtw-vqL9a_htS",
+        "url": "https://dev.culturago.cl/credentials/cg2_bcNUtw-vqL9a_htS",
+        "httpStatus": 200,
+        "visibleStatusLabel": "Integridad confirmada en Stellar Testnet",
+        "contractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+        "digestsMatch32Bytes": true
+      }
+    ]
+  }
+}
