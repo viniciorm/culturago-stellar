@@ -96,6 +96,8 @@ Integrar revocación y reemplazo con preajustes en el flujo de `/organizer`, per
 
 ## Enlaces y evidencia
 
+- **Pull Request D1 (PR #24):** https://github.com/viniciorm/culturago-stellar/pull/24
+- **CI de la rama D1 (GitHub Actions):** https://github.com/viniciorm/culturago-stellar/actions/workflows/ci.yml?query=branch%3Afeat%2Finstawards-dec-d1-v21
 - **Checklist del sprint:** [`checklist.md`](checklist.md)
 - **Evidencia maestra de despliegue V2.1 y reemplazo A → B:** [`v21-d1-deployment-and-replacement.json`](../../evidence/2026-12/v21-d1-deployment-and-replacement.json)
 - **Respaldo RPC transacción emisión A (ledger `6263763`):** [`v21-d1-rpc-tx-issue-a.json`](../../evidence/2026-12/v21-d1-rpc-tx-issue-a.json)
