@@ -10,7 +10,8 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 ### D1 · Registro Soroban V2.1 y compatibilidad · 27 h
 
 - [x] Registrar la base de código del sprint.
-- [ ] Compilar y probar el registro V2.1 con una familia participant y un emisor de demo.
+- [x] Compilar el WASM V2.1 y ejecutar las pruebas locales de reemplazo para participant.
+- [ ] Vincular el operador al emisor de demo en la nueva instancia de Testnet.
 - [x] Probar autorización del emisor, reintento idempotente, rechazo de reemplazo tras revocación y de dos sucesores distintos para el mismo original.
 - [ ] Desplegar una nueva instancia en Stellar Testnet. Guardar dirección, SHA y huella WASM.
 - [ ] Confirmar una transacción que sustituya A por B para la misma participación de forma atómica. Guardar hash, ledger y lecturas RPC de ambos registros y sus vínculos.

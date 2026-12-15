@@ -22,3 +22,7 @@ Pruebas locales al 15 de diciembre: 34 del registro de credenciales y 23 del
 registro de entidades aprobadas. La primera ejecución detectó una solicitud
 duplicada de autorización en el mismo marco de Soroban. Se corrigió para
 autorizar una sola vez por entrada y se repitió toda la suite.
+
+Compilación WASM aprobada con Stellar CLI 27.1.0. Artefacto local optimizado:
+19.155 bytes, SHA-256
+`da64bc9feef293078aafd49326b3120b1db5979e9caf9c2a0e37d48c896bc4c2`.
