@@ -3,7 +3,7 @@
 
 use super::*;
 use soroban_sdk::{
-    testutils::{Address as _, Ledger},
+    testutils::{Address as _, Events, Ledger},
     BytesN, Env, Symbol,
 };
 use stellar_access::access_control as access;
@@ -663,8 +663,94 @@ fn replacement_preserves_participation_and_links_across_retries() {
     s.client.allow_hash_schema(&2);
     let original = id(&s.env, 1);
     let successor = id(&s.env, 8);
+    let subject = id(&s.env, 2);
+    let event = id(&s.env, 3);
+    let original_digest = id(&s.env, 9);
     let digest = id(&s.env, 10);
     let scope = id(&s.env, 6);
+    let original_token = s.client.issue_credential_v2(
+        &s.issuer,
+        &original,
+        &s.issuer_id,
+        &subject,
+        &event,
+        &101,
+        &scope,
+        &original_digest,
+    );
+    assert_eq!(original_token, 1);
+    assert!(s.client.verify_credential(&original, &original_digest, &2));
+
+    let token = s
+        .client
+        .replace_credential(&s.issuer, &original, &successor, &digest);
+    assert_eq!(token, 2);
+    assert_eq!(s.client.get_successor(&original), Some(successor.clone()));
+    assert_eq!(s.client.get_predecessor(&successor), Some(original.clone()));
+    assert_eq!(s.client.get_predecessor(&original), None);
+    assert_eq!(s.client.get_successor(&successor), None);
+    assert_eq!(s.client.get_v2_scope(&original), Some(scope.clone()));
+    assert_eq!(s.client.get_v2_scope(&successor), Some(scope));
+
+    // A queda marcada como reemplazada (no revocada, pero no pasa verify_credential activa).
+    let original_record = s.client.get_credential(&original).unwrap();
+    let successor_record = s.client.get_credential(&successor).unwrap();
+    assert!(!original_record.revoked);
+    assert!(!successor_record.revoked);
+    assert_eq!(successor_record.issuer_id, original_record.issuer_id);
+    assert_eq!(successor_record.subject_id, original_record.subject_id);
+    assert_eq!(successor_record.event_id, original_record.event_id);
+    assert_eq!(
+        successor_record.credential_type,
+        original_record.credential_type
+    );
+    assert_eq!(successor_record.hash_schema, original_record.hash_schema);
+    assert_eq!(successor_record.metadata_hash, digest);
+    assert!(!s.client.verify_credential(&original, &original_digest, &2));
+    assert!(s.client.verify_credential(&successor, &digest, &2));
+
+    // Reintento idéntico: devuelve el mismo token sin crear otro sucesor ni emitir eventos.
+    let retry_token = s
+        .client
+        .replace_credential(&s.issuer, &original, &successor, &digest);
+    assert_eq!(retry_token, token);
+    assert_eq!(s.env.events().all().events().len(), 0);
+    assert!(s.client.get_credential_by_token_id(&(token + 1)).is_none());
+    assert_eq!(s.client.get_successor(&original), Some(successor.clone()));
+    assert_eq!(s.client.get_predecessor(&successor), Some(original.clone()));
+
+    // Mismo ID de sucesor con digest distinto se rechaza y preserva el estado.
+    assert_eq!(
+        s.client
+            .try_replace_credential(&s.issuer, &original, &successor, &id(&s.env, 99)),
+        Err(Ok(ContractError::AlreadyExists)),
+    );
+    assert_eq!(
+        s.client.get_credential(&successor).unwrap().metadata_hash,
+        digest
+    );
+
+    // El reintento idempotente sigue devolviendo el mismo token incluso si B luego se revoca.
+    s.client.revoke_credential(&s.revoker, &successor, &None);
+    assert_eq!(
+        s.client
+            .replace_credential(&s.issuer, &original, &successor, &digest),
+        token
+    );
+    assert!(s.client.get_credential(&successor).unwrap().revoked);
+    assert!(s.client.get_credential_by_token_id(&(token + 1)).is_none());
+}
+
+#[test]
+fn replacement_rejects_unauthorized_and_unlinked_operators_preserving_state() {
+    let s = setup();
+    s.client.allow_hash_schema(&2);
+    let original = id(&s.env, 71);
+    let successor = id(&s.env, 72);
+    let original_digest = id(&s.env, 73);
+    let successor_digest = id(&s.env, 74);
+    let scope = id(&s.env, 75);
+
     s.client.issue_credential_v2(
         &s.issuer,
         &original,
@@ -673,40 +759,173 @@ fn replacement_preserves_participation_and_links_across_retries() {
         &id(&s.env, 3),
         &101,
         &scope,
-        &id(&s.env, 9),
+        &original_digest,
     );
+
+    // 1. Operador sin rol ISSUER (revoker) es rechazado y preserva estado.
     assert_eq!(
         s.client
-            .try_replace_credential(&s.revoker, &original, &successor, &digest),
+            .try_replace_credential(&s.revoker, &original, &successor, &successor_digest),
         Err(Ok(ContractError::Unauthorized)),
     );
     assert_eq!(s.client.get_successor(&original), None);
+    assert!(s.client.get_credential(&successor).is_none());
+    assert!(s.client.get_predecessor(&successor).is_none());
+    assert!(s.client.get_credential_by_token_id(&2).is_none());
+    assert!(s.client.verify_credential(&original, &original_digest, &2));
 
-    let token = s
-        .client
-        .replace_credential(&s.issuer, &original, &successor, &digest);
-    assert_eq!(s.client.get_successor(&original), Some(successor.clone()));
-    assert_eq!(s.client.get_predecessor(&successor), Some(original.clone()));
-    assert_eq!(s.client.get_v2_scope(&successor), Some(scope));
+    // 2. Operador con rol ISSUER global vinculado a OTRO emisor es rechazado y preserva estado.
+    let foreign_operator = Address::generate(&s.env);
+    let foreign_issuer_id = id(&s.env, 88);
+    s.client.grant_issuer(&s.admin, &foreign_operator);
+    s.client
+        .link_issuer_operator(&foreign_issuer_id, &foreign_operator);
     assert_eq!(
-        s.client.get_credential(&successor).unwrap().metadata_hash,
-        digest
+        s.client.try_replace_credential(
+            &foreign_operator,
+            &original,
+            &successor,
+            &successor_digest
+        ),
+        Err(Ok(ContractError::IssuerOperatorNotLinked)),
+    );
+    assert_eq!(s.client.get_successor(&original), None);
+    assert!(s.client.get_credential(&successor).is_none());
+    assert!(s.client.get_credential_by_token_id(&2).is_none());
+
+    // 3. Operador desvinculado del emisor original es rechazado y preserva estado.
+    s.client.unlink_issuer_operator(&s.issuer_id, &s.issuer);
+    assert_eq!(
+        s.client
+            .try_replace_credential(&s.issuer, &original, &successor, &successor_digest),
+        Err(Ok(ContractError::IssuerOperatorNotLinked)),
+    );
+    assert_eq!(s.client.get_successor(&original), None);
+    assert!(s.client.get_credential(&successor).is_none());
+    s.client.link_issuer_operator(&s.issuer_id, &s.issuer);
+
+    // 4. Llamada sin firma criptográfica del operador falla y preserva estado.
+    s.env.set_auths(&[]);
+    assert!(s
+        .client
+        .try_replace_credential(&s.issuer, &original, &successor, &successor_digest)
+        .is_err());
+    s.env.mock_all_auths();
+    assert_eq!(s.client.get_successor(&original), None);
+    assert!(s.client.get_credential(&successor).is_none());
+    assert!(s.client.get_credential_by_token_id(&2).is_none());
+    assert!(s.client.verify_credential(&original, &original_digest, &2));
+}
+
+#[test]
+fn replacement_rejects_distinct_successor_and_revoked_original_preserving_state() {
+    let s = setup();
+    s.client.allow_hash_schema(&2);
+
+    // Caso A: Credencial original revocada directamente NO puede reemplazarse.
+    let revoked_orig = id(&s.env, 81);
+    let rejected_succ = id(&s.env, 82);
+    let reason = id(&s.env, 83);
+    s.client.issue_credential_v2(
+        &s.issuer,
+        &revoked_orig,
+        &s.issuer_id,
+        &id(&s.env, 2),
+        &id(&s.env, 3),
+        &101,
+        &id(&s.env, 84),
+        &id(&s.env, 85),
+    );
+    s.client
+        .revoke_credential(&s.revoker, &revoked_orig, &Some(reason.clone()));
+    assert_eq!(
+        s.client
+            .try_replace_credential(&s.issuer, &revoked_orig, &rejected_succ, &id(&s.env, 86)),
+        Err(Ok(ContractError::AlreadyRevoked)),
+    );
+    let preserved_revoked = s.client.get_credential(&revoked_orig).unwrap();
+    assert!(preserved_revoked.revoked);
+    assert_eq!(preserved_revoked.revoked_reason_hash, Some(reason));
+    assert_eq!(s.client.get_successor(&revoked_orig), None);
+    assert!(s.client.get_credential(&rejected_succ).is_none());
+    assert!(s.client.get_predecessor(&rejected_succ).is_none());
+    assert!(s.client.get_credential_by_token_id(&2).is_none());
+
+    // Caso B: Reemplazo válido A -> B, seguido de rechazos que preservan el estado.
+    let original = id(&s.env, 91);
+    let successor = id(&s.env, 92);
+    let distinct_successor = id(&s.env, 93);
+    let original_digest = id(&s.env, 94);
+    let successor_digest = id(&s.env, 95);
+    let distinct_digest = id(&s.env, 96);
+    let scope = id(&s.env, 97);
+
+    s.client.issue_credential_v2(
+        &s.issuer,
+        &original,
+        &s.issuer_id,
+        &id(&s.env, 2),
+        &id(&s.env, 3),
+        &101,
+        &scope,
+        &original_digest,
+    );
+
+    // Entradas inválidas (mismo ID o mismo digest) se rechazan sin mutar estado.
+    assert_eq!(
+        s.client
+            .try_replace_credential(&s.issuer, &original, &original, &successor_digest),
+        Err(Ok(ContractError::InvalidInput)),
     );
     assert_eq!(
         s.client
-            .try_replace_credential(&s.issuer, &original, &id(&s.env, 11), &digest),
+            .try_replace_credential(&s.issuer, &original, &successor, &original_digest),
+        Err(Ok(ContractError::InvalidInput)),
+    );
+    assert_eq!(s.client.get_successor(&original), None);
+    assert!(s.client.get_credential(&successor).is_none());
+
+    let b_token = s
+        .client
+        .replace_credential(&s.issuer, &original, &successor, &successor_digest);
+    assert_eq!(b_token, 3);
+
+    // Sucesor distinto para el mismo original se rechaza con AlreadyReplaced y preserva estado.
+    assert_eq!(
+        s.client.try_replace_credential(
+            &s.issuer,
+            &original,
+            &distinct_successor,
+            &distinct_digest
+        ),
         Err(Ok(ContractError::AlreadyReplaced)),
     );
+    assert_eq!(s.client.get_successor(&original), Some(successor.clone()));
+    assert_eq!(s.client.get_predecessor(&successor), Some(original.clone()));
+    assert!(s.client.get_credential(&distinct_successor).is_none());
+    assert!(s.client.get_predecessor(&distinct_successor).is_none());
+    assert!(s
+        .client
+        .get_credential_by_token_id(&(b_token + 1))
+        .is_none());
+    assert!(s
+        .client
+        .verify_credential(&successor, &successor_digest, &2));
+
+    // Una credencial ya reemplazada no puede revocarse después.
+    assert_eq!(
+        s.client.try_revoke_credential(&s.revoker, &original, &None),
+        Err(Ok(ContractError::AlreadyReplaced)),
+    );
+    assert!(!s.client.get_credential(&original).unwrap().revoked);
+
+    // Si el sucesor B se revoca, tampoco puede ser reemplazado después.
     s.client.revoke_credential(&s.revoker, &successor, &None);
     assert_eq!(
         s.client
-            .replace_credential(&s.issuer, &original, &successor, &digest),
-        token
-    );
-    assert!(s.client.get_credential(&successor).unwrap().revoked);
-    assert_eq!(
-        s.client
-            .try_replace_credential(&s.issuer, &successor, &id(&s.env, 12), &id(&s.env, 13)),
+            .try_replace_credential(&s.issuer, &successor, &id(&s.env, 98), &id(&s.env, 99)),
         Err(Ok(ContractError::AlreadyRevoked)),
     );
+    assert_eq!(s.client.get_successor(&successor), None);
+    assert!(s.client.get_credential(&id(&s.env, 98)).is_none());
 }

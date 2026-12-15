@@ -105,6 +105,19 @@ pub struct CredentialRevoked {
 
 #[contractevent]
 #[derive(Clone)]
+pub struct CredentialReplaced {
+    #[topic]
+    pub original_id: BytesN<32>,
+    #[topic]
+    pub successor_id: BytesN<32>,
+    pub successor_token_id: u64,
+    pub issuer_id: BytesN<32>,
+    pub replaced_by: Address,
+    pub replaced_ledger: u32,
+}
+
+#[contractevent]
+#[derive(Clone)]
 pub struct IssuerOperatorLinked {
     #[topic]
     pub issuer_id: BytesN<32>,
@@ -236,6 +249,7 @@ impl CulturalCredentialRegistry {
             let successor =
                 Self::get_credential(env.clone(), existing_id).ok_or(ContractError::NotFound)?;
             return if successor.metadata_hash == metadata_hash {
+                Self::extend_persistent(&env, &CredentialKey::Predecessor(successor_id));
                 Ok(successor.token_id)
             } else {
                 Err(ContractError::AlreadyExists)
@@ -244,9 +258,10 @@ impl CulturalCredentialRegistry {
 
         let scope_id = Self::get_v2_scope(env.clone(), original_id.clone())
             .ok_or(ContractError::InvalidInput)?;
+        let issuer_id = original.issuer_id.clone();
         let token_id = Self::issue_internal(
             env.clone(),
-            operator,
+            operator.clone(),
             successor_id.clone(),
             original.issuer_id,
             original.subject_id,
@@ -263,6 +278,17 @@ impl CulturalCredentialRegistry {
         env.storage().persistent().set(&reverse, &original_id);
         Self::extend_persistent(&env, &forward);
         Self::extend_persistent(&env, &reverse);
+
+        CredentialReplaced {
+            original_id,
+            successor_id,
+            successor_token_id: token_id,
+            issuer_id,
+            replaced_by: operator,
+            replaced_ledger: env.ledger().sequence(),
+        }
+        .publish(&env);
+
         Ok(token_id)
     }
 
@@ -519,7 +545,7 @@ impl CulturalCredentialRegistry {
     }
 
     /// Verificación pública completa: existe, coincide hash/esquema y no
-    /// está revocada.
+    /// está revocada ni reemplazada.
     pub fn verify_credential(
         env: Env,
         credential_id: BytesN<32>,
@@ -529,10 +555,14 @@ impl CulturalCredentialRegistry {
         match env
             .storage()
             .persistent()
-            .get::<_, CredentialRecord>(&CredentialKey::ById(credential_id))
+            .get::<_, CredentialRecord>(&CredentialKey::ById(credential_id.clone()))
         {
             Some(record) => {
                 !record.revoked
+                    && !env
+                        .storage()
+                        .persistent()
+                        .has(&CredentialKey::Successor(credential_id))
                     && record.metadata_hash == metadata_hash
                     && record.hash_schema == hash_schema
             }
