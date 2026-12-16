@@ -26,8 +26,8 @@ export const QRCodeBlock: React.FC<QRCodeBlockProps> = ({
       margin: 1.5,
       width: size * 2, // Generate higher resolution for scaling
       color: {
-        dark: '#1C1A17', // Soft black / graphite
-        light: '#FCFBF7', // Warm white / ivory
+        dark: '#171A2C', // Azul tinta oficial CulturaGO
+        light: '#F7F4ED', // Crema oficial CulturaGO
       },
     })
       .then((url) => setQrUrl(url))
@@ -51,7 +51,7 @@ export const QRCodeBlock: React.FC<QRCodeBlockProps> = ({
   };
 
   return (
-    <div className="flex flex-col items-center justify-center p-5 bg-[#FCFBF7] rounded-xl border border-stone-200/60 shadow-xs max-w-xs mx-auto">
+    <div className="flex flex-col items-center justify-center p-5 bg-[#F7F4ED] rounded-xl border border-[#171A2C]/10 shadow-xs max-w-xs mx-auto">
       {qrUrl ? (
         <div className="relative p-2 bg-white rounded-lg border border-stone-150 shadow-inner">
           {/* eslint-disable-next-line @next/next/no-img-element */}

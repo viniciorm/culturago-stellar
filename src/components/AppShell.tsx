@@ -8,7 +8,7 @@ interface AppShellProps {
 
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   return (
-    <div className="flex-1 flex flex-col bg-[#FCFBF7] text-[#1C1A17] min-h-screen">
+    <div className="flex-1 flex flex-col bg-[#F7F4ED] text-[#171A2C] min-h-screen">
       {children}
     </div>
   );

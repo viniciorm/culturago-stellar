@@ -32,13 +32,13 @@ export const Tabs: React.FC<TabsProps> = ({
               className={`
                 group inline-flex items-center py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap transition-all duration-200
                 ${isActive
-                  ? 'border-[#5C061E] text-[#5C061E] font-semibold'
-                  : 'border-transparent text-stone-500 hover:text-stone-700 hover:border-stone-300'
+                  ? 'border-[#5B3FD0] text-[#5B3FD0] font-semibold'
+                  : 'border-transparent text-stone-500 hover:text-[#171A2C] hover:border-stone-300'
                 }
               `}
             >
               {tab.icon && (
-                <span className={`mr-2 h-4 w-4 ${isActive ? 'text-[#5C061E]' : 'text-stone-400 group-hover:text-stone-500'}`}>
+                <span className={`mr-2 h-4 w-4 ${isActive ? 'text-[#5B3FD0]' : 'text-stone-400 group-hover:text-stone-500'}`}>
                   {tab.icon}
                 </span>
               )}
@@ -48,7 +48,7 @@ export const Tabs: React.FC<TabsProps> = ({
                   className={`
                     ml-2.5 py-0.5 px-2 rounded-full text-xs font-semibold
                     ${isActive
-                      ? 'bg-[#5C061E]/10 text-[#5C061E]'
+                      ? 'bg-[#5B3FD0]/10 text-[#5B3FD0]'
                       : 'bg-stone-100 text-stone-600 group-hover:bg-stone-200'
                     }
                   `}

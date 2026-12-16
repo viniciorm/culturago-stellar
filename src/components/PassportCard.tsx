@@ -2,6 +2,7 @@ import React from 'react';
 import { User } from 'lucide-react';
 import type { Entity, Person } from '@/domain/types/entities';
 import { VerificationBadge, StellarStatusBadge } from './ui/Badge';
+import { BrandIsotipo } from './BrandMark';
 
 interface PassportCardProps {
   entity: Entity;
@@ -27,30 +28,28 @@ export const PassportCard: React.FC<PassportCardProps> = ({
   };
 
   return (
-    <div className="relative overflow-hidden w-full max-w-md mx-auto bg-[#FCFBF7] border-2 border-[#C5A880]/60 rounded-2xl shadow-xl p-6 select-none">
+    <div className="relative overflow-hidden w-full max-w-md mx-auto bg-white border-2 border-[#5B3FD0]/25 rounded-2xl shadow-xl p-6 select-none">
       {/* Background delicate filigree effect */}
-      <div className="absolute top-0 right-0 -mt-16 -mr-16 w-48 h-48 rounded-full border border-[#C5A880]/20 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-56 h-56 rounded-full border border-[#C5A880]/15 pointer-events-none" />
+      <div className="absolute top-0 right-0 -mt-16 -mr-16 w-48 h-48 rounded-full border border-[#5B3FD0]/15 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-56 h-56 rounded-full border border-[#20B7A6]/15 pointer-events-none" />
 
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[#C5A880]/30 pb-4 mb-5">
+      <div className="flex items-center justify-between border-b border-[#171A2C]/10 pb-4 mb-5">
         <div className="flex flex-col">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#C5A880]">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#5B3FD0]">
             CULTURAGO
           </span>
-          <span className="font-serif text-xs font-semibold text-[#5C061E]">
+          <span className="font-sans text-xs font-bold tracking-wide text-[#171A2C]">
             PASAPORTE CULTURAL DIGITAL
           </span>
         </div>
-        <div className="w-8 h-8 rounded-full border border-[#C5A880]/40 flex items-center justify-center text-[#5C061E] bg-[#C5A880]/10 font-bold text-xs">
-          CG
-        </div>
+        <BrandIsotipo variant="sello" className="w-9 h-9 shrink-0" />
       </div>
 
       {/* Main Body */}
       <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
         {/* Photo Container */}
-        <div className="shrink-0 relative w-32 h-36 rounded-xl border border-stone-200 bg-[#FCFBF7] shadow-inner flex flex-col items-center justify-center overflow-hidden">
+        <div className="shrink-0 relative w-32 h-36 rounded-xl border border-[#171A2C]/12 bg-[#F7F4ED] shadow-inner flex flex-col items-center justify-center overflow-hidden">
           {person.photo_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -74,7 +73,7 @@ export const PassportCard: React.FC<PassportCardProps> = ({
             <span className="text-[9px] font-bold uppercase tracking-wider text-stone-400 block">
               Nombre Artístico
             </span>
-            <span className="text-base font-serif font-bold text-[#1C1A17] block leading-tight">
+            <span className="text-base font-sans font-bold text-[#171A2C] block leading-tight">
               {person.artistic_name}
             </span>
           </div>

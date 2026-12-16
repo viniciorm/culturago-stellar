@@ -51,11 +51,11 @@ export const Dialog: React.FC<DialogProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`relative w-full ${sizeClasses[size]} bg-[#FCFBF7] rounded-xl border border-stone-200/80 shadow-2xl overflow-hidden transition-all duration-300 animate-in fade-in zoom-in-95`}
+        className={`relative w-full ${sizeClasses[size]} bg-[#F7F4ED] rounded-xl border border-[#171A2C]/12 shadow-2xl overflow-hidden transition-all duration-300 animate-in fade-in zoom-in-95`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-stone-200/60 bg-stone-50/50">
-          <h3 className="text-base font-semibold text-[#1C1A17]">{title}</h3>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#171A2C]/10 bg-white/70">
+          <h3 className="text-base font-semibold text-[#171A2C]">{title}</h3>
           <button 
             onClick={onClose}
             className="p-1.5 text-stone-400 hover:text-stone-600 rounded-lg hover:bg-stone-100 transition-colors"
