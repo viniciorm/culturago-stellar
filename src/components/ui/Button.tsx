@@ -18,12 +18,12 @@ export const Button: React.FC<ButtonProps> = ({
   const baseStyles = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-95 disabled:opacity-50 disabled:pointer-events-none';
   
   const variants = {
-    primary: 'bg-[#5C061E] text-white hover:bg-[#4A0518] focus:ring-[#5C061E] shadow-sm',
-    secondary: 'bg-[#FCFBF7] text-[#1C1A17] border border-stone-200 hover:bg-stone-50 focus:ring-stone-500',
-    accent: 'bg-[#C5A880] text-white hover:bg-[#B3966E] focus:ring-[#C5A880] shadow-sm',
+    primary: 'bg-[#5B3FD0] text-white hover:bg-[#4B31B6] focus:ring-[#5B3FD0] shadow-sm',
+    secondary: 'bg-white text-[#171A2C] border border-[#171A2C]/15 hover:bg-[#F7F4ED] focus:ring-[#5B3FD0]',
+    accent: 'bg-[#171A2C] text-[#FAF9F6] hover:bg-[#242945] focus:ring-[#20B7A6] shadow-sm',
     danger: 'bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500 shadow-sm',
     success: 'bg-emerald-700 text-white hover:bg-emerald-800 focus:ring-emerald-600 shadow-sm',
-    ghost: 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 focus:ring-stone-400',
+    ghost: 'text-[#171A2C]/75 hover:bg-[#171A2C]/6 hover:text-[#171A2C] focus:ring-[#5B3FD0]/40',
   };
 
   const sizes = {

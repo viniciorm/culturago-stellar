@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface SelectOption {
   value: string;
@@ -20,7 +20,8 @@ export const Select: React.FC<SelectProps> = ({
   children,
   ...props
 }) => {
-  const selectId = id || `select-${Math.random().toString(36).substr(2, 9)}`;
+  const generatedId = useId();
+  const selectId = id || generatedId;
 
   return (
     <div className="w-full flex flex-col gap-1.5">
@@ -35,7 +36,7 @@ export const Select: React.FC<SelectProps> = ({
           className={`w-full px-3.5 py-2 pr-10 text-sm bg-white border rounded-lg outline-none appearance-none transition-all duration-200
             ${error 
               ? 'border-rose-400 focus:border-rose-500 focus:ring-1 focus:ring-rose-500' 
-              : 'border-stone-200 focus:border-[#5C061E] focus:ring-1 focus:ring-[#5C061E]'
+              : 'border-[#171A2C]/15 focus:border-[#5B3FD0] focus:ring-1 focus:ring-[#5B3FD0]'
             } 
             disabled:bg-stone-50 disabled:text-stone-400
             ${className}`}

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { ActorContext } from '../infrastructure/auth/actorContext';
 import { WalletStatus } from './WalletStatus';
+import { BrandIsotipo } from './BrandMark';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -45,14 +46,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, acto
   ];
 
   return (
-    <div className="min-h-screen flex bg-stone-100 text-[#1C1A17]">
+    <div className="min-h-screen flex bg-[#F7F4ED] text-[#171A2C]">
       {/* Sidebar for Desktop */}
-      <aside className="hidden lg:flex lg:shrink-0 lg:w-64 lg:flex-col border-r border-stone-200 bg-[#FCFBF7]">
-        <div className="flex items-center gap-3 px-6 h-16 border-b border-stone-200">
-          <div className="w-8 h-8 rounded-lg bg-[#5C061E] flex items-center justify-center text-[#C5A880] font-bold">
-            C
-          </div>
-          <span className="font-serif text-base tracking-wide font-bold text-[#5C061E]">
+      <aside className="hidden lg:flex lg:shrink-0 lg:w-64 lg:flex-col border-r border-[#171A2C]/10 bg-white/80">
+        <div className="flex items-center gap-3 px-6 h-16 border-b border-[#171A2C]/10">
+          <BrandIsotipo variant="app-icon" className="w-8 h-8 shrink-0" />
+          <span className="font-sans text-base tracking-tight font-bold text-[#171A2C]">
             Panel CulturaGO
           </span>
         </div>
@@ -67,8 +66,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, acto
                 className={`
                   flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150
                   ${isActive 
-                    ? 'bg-[#5C061E]/5 text-[#5C061E] border-l-4 border-[#5C061E]' 
-                    : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900'
+                    ? 'bg-[#5B3FD0]/10 text-[#5B3FD0] border-l-4 border-[#5B3FD0]' 
+                    : 'text-[#171A2C]/70 hover:bg-[#171A2C]/5 hover:text-[#171A2C]'
                   }
                 `}
               >
@@ -102,12 +101,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, acto
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Mobile Header */}
-        <header className="lg:hidden flex items-center justify-between px-6 h-16 bg-[#FCFBF7] border-b border-stone-200">
+        <header className="lg:hidden flex items-center justify-between px-6 h-16 bg-white/90 border-b border-[#171A2C]/10">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#5C061E] flex items-center justify-center text-[#C5A880] font-bold">
-              C
-            </div>
-            <span className="font-serif text-sm tracking-wide font-bold text-[#5C061E]">
+            <BrandIsotipo variant="app-icon" className="w-8 h-8 shrink-0" />
+            <span className="font-sans text-sm tracking-tight font-bold text-[#171A2C]">
               CulturaGO Admin
             </span>
           </div>
@@ -128,9 +125,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, acto
         {mobileOpen && (
           <div className="lg:hidden fixed inset-0 z-40 flex">
             <div className="fixed inset-0 bg-stone-900/40 backdrop-blur-xs" onClick={() => setMobileOpen(false)} />
-            <aside className="relative flex flex-col w-64 max-w-xs bg-[#FCFBF7] h-full shadow-xl">
-              <div className="flex items-center justify-between px-6 h-16 border-b border-stone-200">
-                <span className="font-serif text-base tracking-wide font-bold text-[#5C061E]">
+            <aside className="relative flex flex-col w-64 max-w-xs bg-[#F7F4ED] h-full shadow-xl">
+              <div className="flex items-center justify-between px-6 h-16 border-b border-[#171A2C]/10">
+                <span className="font-sans text-base tracking-tight font-bold text-[#171A2C]">
                   CulturaGO Admin
                 </span>
                 <button onClick={() => setMobileOpen(false)} className="text-stone-400 hover:text-stone-600">
@@ -148,8 +145,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, acto
                       className={`
                         flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors
                         ${isActive 
-                          ? 'bg-[#5C061E]/5 text-[#5C061E] border-l-4 border-[#5C061E]' 
-                          : 'text-stone-600 hover:bg-stone-50'
+                          ? 'bg-[#5B3FD0]/10 text-[#5B3FD0] border-l-4 border-[#5B3FD0]' 
+                          : 'text-[#171A2C]/70 hover:bg-[#171A2C]/5'
                         }
                       `}
                     >
