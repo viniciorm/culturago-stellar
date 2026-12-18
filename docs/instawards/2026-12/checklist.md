@@ -41,7 +41,7 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 
 | Semana | Submit deliverable | Submit video | Submit social proof |
 |---|---|---|---|
-| D1 | ☑ Changelog con evidencia listo ([`week-1.md`](week-1.md) · [PR #24](https://github.com/viniciorm/culturago-stellar/pull/24), envío en Passport coordinado por separado) | ☐ Demo pública ≤3 min (guion y tomas listos) | ☐ Post público en X (resultado y enlace listos) |
+| D1 · enviado el 16-12-2026 | ☑ [Changelog D1](week-1.md) | ☑ [Demo pública](https://drive.google.com/file/d/1XfdPb-Wu4o2kYtDWyweAyPNUmYrcmuZ0/view) | ☑ [Post en X](https://x.com/blakyto/status/2133311963354497056) |
 | D2 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
 | D3 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
 | D4 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
