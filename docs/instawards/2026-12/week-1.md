@@ -105,3 +105,7 @@ Integrar revocación y reemplazo con preajustes en el flujo de `/organizer`, per
 - **Lecturas RPC sin llaves de A, B y vínculos bidireccionales:** [`v21-d1-rpc-readback-a-and-b.json`](../../evidence/2026-12/v21-d1-rpc-readback-a-and-b.json)
 - **Regresión sin sesión de las tres credenciales de noviembre:** [`v21-d1-november-v2-regression.json`](../../evidence/2026-12/v21-d1-november-v2-regression.json) · [`v2-d4-credential-matrix.md`](../../evidence/v2-d4-credential-matrix.md)
 - **Carpeta Google Drive Week 1 (capturas y bitácora):** https://drive.google.com/drive/folders/1EC83REorwMGf1VLz7U4AaS-OwL9Xr-3o
+
+## Envío en Stellar Passport
+
+CulturaGO envió el changelog, el [video de la demo](https://drive.google.com/file/d/1XfdPb-Wu4o2kYtDWyweAyPNUmYrcmuZ0/view) y la [publicación en X](https://x.com/blakyto/status/2133311963354497056) el 16 de diciembre de 2026.
