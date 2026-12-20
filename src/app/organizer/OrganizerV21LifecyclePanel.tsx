@@ -12,10 +12,10 @@ import type {
 } from '@/infrastructure/credentials/v21/CredentialV21LifecycleService';
 import {
   endDemoOrganizerSessionAction,
-  issueSyntheticCredentialV21FromOrganizer,
-  replaceCredentialV21FromOrganizer,
-  revokeCredentialV21FromOrganizer,
   startDemoOrganizerSessionAction,
+  submitIssueV21UiAction,
+  submitReplaceV21UiAction,
+  submitRevokeV21UiAction,
   type OrganizerV21SessionSnapshot,
 } from './credential-v21-actions';
 
@@ -168,10 +168,14 @@ export default function OrganizerV21LifecyclePanel({
 
     startIssueTransition(async () => {
       try {
-        const res = await issueSyntheticCredentialV21FromOrganizer({
+        const res = await submitIssueV21UiAction({
           participationId: domParticipationId,
           participationMode: issueMode,
         });
+        if (!res.ok) {
+          setIssueError(res.message);
+          return;
+        }
         setSnapshot(res.snapshot);
         setIssueResult(res.result);
         setRawSelectedPublicId(res.result.credential.publicId);
@@ -227,11 +231,15 @@ export default function OrganizerV21LifecyclePanel({
 
       startLifecycleTransition(async () => {
         try {
-          const res = await replaceCredentialV21FromOrganizer({
+          const res = await submitReplaceV21UiAction({
             publicId: domSelectedPublicId,
             presetId: domPresetId,
             expectedOriginalDigest: expectedDigest,
           });
+          if (!res.ok) {
+            setLifecycleError(res.message);
+            return;
+          }
           setSnapshot(res.snapshot);
           setLifecycleResult(res.result);
           setRawSelectedPublicId(res.result.successor.publicId);
@@ -256,11 +264,15 @@ export default function OrganizerV21LifecyclePanel({
 
       startLifecycleTransition(async () => {
         try {
-          const res = await revokeCredentialV21FromOrganizer({
+          const res = await submitRevokeV21UiAction({
             publicId: domSelectedPublicId,
             reasonPresetId: domReasonId,
             expectedOriginalDigest: expectedDigest,
           });
+          if (!res.ok) {
+            setLifecycleError(res.message);
+            return;
+          }
           setSnapshot(res.snapshot);
           setLifecycleResult(res.result);
         } catch (err) {

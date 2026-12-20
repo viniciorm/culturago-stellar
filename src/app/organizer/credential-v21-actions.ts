@@ -167,3 +167,76 @@ export async function revokeCredentialV21FromOrganizer(input: {
   const snapshot = await getOrganizerV21SessionSnapshot();
   return { result, snapshot };
 }
+
+export type UiActionResponse<T> =
+  | { ok: true; result: T; snapshot: OrganizerV21SessionSnapshot }
+  | { ok: false; code: string; message: string };
+
+function toUiActionError(
+  err: unknown,
+  fallbackMessage: string
+): {
+  ok: false;
+  code: string;
+  message: string;
+} {
+  if (
+    err &&
+    typeof err === 'object' &&
+    'code' in err &&
+    typeof (err as { code?: unknown }).code === 'string' &&
+    err instanceof Error
+  ) {
+    return {
+      ok: false,
+      code: (err as { code: string }).code,
+      message: err.message,
+    };
+  }
+  return {
+    ok: false,
+    code: 'INTERNAL',
+    message: err instanceof Error ? err.message : fallbackMessage,
+  };
+}
+
+export async function submitIssueV21UiAction(input: {
+  participationId: string;
+  participationMode?: 'solo' | 'group';
+}): Promise<UiActionResponse<V21IssueOperationResult>> {
+  try {
+    const res = await issueSyntheticCredentialV21FromOrganizer(input);
+    return { ok: true, ...res };
+  } catch (err) {
+    return toUiActionError(
+      err,
+      'No fue posible emitir la credencial sintética V2.1.'
+    );
+  }
+}
+
+export async function submitReplaceV21UiAction(input: {
+  publicId: string;
+  presetId: string;
+  expectedOriginalDigest?: string;
+}): Promise<UiActionResponse<V21ReplaceOperationResult>> {
+  try {
+    const res = await replaceCredentialV21FromOrganizer(input);
+    return { ok: true, ...res };
+  } catch (err) {
+    return toUiActionError(err, 'No fue posible completar el reemplazo V2.1.');
+  }
+}
+
+export async function submitRevokeV21UiAction(input: {
+  publicId: string;
+  reasonPresetId: string;
+  expectedOriginalDigest?: string;
+}): Promise<UiActionResponse<V21RevokeOperationResult>> {
+  try {
+    const res = await revokeCredentialV21FromOrganizer(input);
+    return { ok: true, ...res };
+  } catch (err) {
+    return toUiActionError(err, 'No fue posible completar la revocación V2.1.');
+  }
+}

@@ -309,9 +309,19 @@ try {
 
   // Step 3a: Issue synthetic credential A1 (Kamila Nur)
   await page1.getByTestId('d2-issue-v21-submit').click();
-  await page1
-    .getByTestId('d2-issue-v21-result')
-    .waitFor({ state: 'visible', timeout: 120000 });
+  await page1.waitForFunction(
+    () =>
+      Boolean(
+        document.querySelector('[data-testid="d2-issue-v21-result"]') ||
+          document.querySelector('[data-testid="d2-issue-v21-error"]')
+      ),
+    null,
+    { timeout: 120000 }
+  );
+  if ((await page1.getByTestId('d2-issue-v21-error').count()) > 0) {
+    const errTxt = await page1.getByTestId('d2-issue-v21-error').textContent();
+    throw new Error(`UI reported issue A1 error: ${errTxt}`);
+  }
   const issueA1Text =
     (await page1.getByTestId('d2-issue-v21-result').textContent()) ?? '';
   const matchIdA1 = /cg2_[A-Za-z0-9_-]+/.exec(issueA1Text);
