@@ -422,9 +422,21 @@ export class CredentialV21LifecycleService {
          LIMIT 1
        ) active_cred ON true
        LEFT JOIN LATERAL (
+         SELECT COUNT(*)::int AS revoked_count
+         FROM credentials c_rev
+         WHERE c_rev.participation_id = p.id
+           AND c_rev.schema_version = 'culturago.credential.v2'
+           AND c_rev.status = 'revoked'
+       ) rev_stats ON true
+       LEFT JOIN LATERAL (
          SELECT so.phase
          FROM stellar_operations so
-         WHERE so.idempotency_key = 'issue_v21:' || p.id::text
+         WHERE so.idempotency_key = CASE
+           WHEN COALESCE(rev_stats.revoked_count, 0) = 0
+             THEN 'issue_v21:' || p.id::text
+           ELSE 'issue_v21:' || p.id::text || ':r' || rev_stats.revoked_count::text
+         END
+           AND so.phase != 'failed_terminal'
          LIMIT 1
        ) pending_op ON true
        WHERE p.state IN ('participation_confirmed', 'credential_issued')
@@ -747,7 +759,19 @@ export class CredentialV21LifecycleService {
     }
 
     const bundle = resolveV21GatewayBundle();
-    const idempotencyKey = `issue_v21:${part.id}`;
+    const revokedCountRes = await query<{ cnt: string }>(
+      `SELECT COUNT(*)::text AS cnt
+       FROM credentials
+       WHERE participation_id = $1
+         AND schema_version = 'culturago.credential.v2'
+         AND status = 'revoked'`,
+      [part.id]
+    );
+    const revokedCount = Number(revokedCountRes.rows[0]?.cnt ?? '0');
+    const idempotencyKey =
+      revokedCount > 0
+        ? `issue_v21:${part.id}:r${revokedCount}`
+        : `issue_v21:${part.id}`;
     const existingOp = await bundle.store.findByIdempotencyKey(idempotencyKey);
 
     // Check if already persisted and confirmed

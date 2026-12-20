@@ -242,6 +242,12 @@ mkdirSync(SCREENSHOT_DIR, { recursive: true });
 const browser = await launchChromium();
 const screenWalkthrough = [];
 
+async function takeFullShot(page, targetPath) {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(80);
+  await page.screenshot({ path: targetPath, fullPage: true });
+}
+
 try {
   // ==========================================================================
   // SESSION 1: Isolated Organizer Demo Walkthrough on DEV
@@ -262,7 +268,7 @@ try {
     SCREENSHOT_DIR,
     'v21-d2-paso-01-organizer-inicio-sesion-demo.png'
   );
-  await page1.screenshot({ path: shot1, fullPage: true });
+  await takeFullShot(page1, shot1);
   screenWalkthrough.push({
     step: 1,
     url: `${DEV_BASE_URL}/organizer`,
@@ -299,7 +305,7 @@ try {
     SCREENSHOT_DIR,
     'v21-d2-paso-02-sesion-1-aislada-y-cuotas.png'
   );
-  await page1.screenshot({ path: shot2, fullPage: true });
+  await takeFullShot(page1, shot2);
   screenWalkthrough.push({
     step: 2,
     url: `${DEV_BASE_URL}/organizer`,
@@ -324,7 +330,7 @@ try {
   }
   const issueA1Text =
     (await page1.getByTestId('d2-issue-v21-result').textContent()) ?? '';
-  const matchIdA1 = /cg2_[A-Za-z0-9_-]+/.exec(issueA1Text);
+  const matchIdA1 = /cg2_[A-Za-z0-9_-]{16}/.exec(issueA1Text);
   const matchTxA1 = /Tx Hash:\s*([0-9a-f]{64})/i.exec(issueA1Text);
   const matchLedgerA1 = /Ledger\s+(\d+)/i.exec(issueA1Text);
   const matchDigestA1 = /Digest verificado \(32\/32 B\):\s*([0-9a-f]{64})/i.exec(
@@ -348,7 +354,7 @@ try {
   );
   const issueA2Text =
     (await page1.getByTestId('d2-issue-v21-result').textContent()) ?? '';
-  const matchIdA2 = /cg2_[A-Za-z0-9_-]+/.exec(issueA2Text);
+  const matchIdA2 = /cg2_[A-Za-z0-9_-]{16}/.exec(issueA2Text);
   const matchTxA2 = /Tx Hash:\s*([0-9a-f]{64})/i.exec(issueA2Text);
   const matchLedgerA2 = /Ledger\s+(\d+)/i.exec(issueA2Text);
   const matchDigestA2 = /Digest verificado \(32\/32 B\):\s*([0-9a-f]{64})/i.exec(
@@ -364,7 +370,7 @@ try {
     SCREENSHOT_DIR,
     'v21-d2-paso-03-emision-sintetica-v21-confirmada.png'
   );
-  await page1.screenshot({ path: shot3, fullPage: true });
+  await takeFullShot(page1, shot3);
   screenWalkthrough.push({
     step: 3,
     url: `${DEV_BASE_URL}/organizer`,
@@ -398,7 +404,7 @@ try {
     SCREENSHOT_DIR,
     'v21-d2-paso-04-selector-y-preajuste-reemplazo.png'
   );
-  await page1.screenshot({ path: shot4, fullPage: true });
+  await takeFullShot(page1, shot4);
   screenWalkthrough.push({
     step: 4,
     url: `${DEV_BASE_URL}/organizer`,
@@ -422,7 +428,7 @@ try {
     await page1.getByTestId('d2-result-tx-hash').textContent()
   )?.trim();
   const matchReplaceHeader = new RegExp(
-    `${publicIdA1}\\s*→\\s*(cg2_[A-Za-z0-9_-]+)`
+    `${publicIdA1}\\s*→\\s*(cg2_[A-Za-z0-9_-]{16})`
   ).exec(replaceResultText);
   const matchLedgerReplace = /Ledger\s+(\d+)/i.exec(replaceResultText);
   assert(
@@ -450,7 +456,7 @@ try {
     SCREENSHOT_DIR,
     'v21-d2-paso-05-reemplazo-atomico-a1-a-b1-confirmado.png'
   );
-  await page1.screenshot({ path: shot5, fullPage: true });
+  await takeFullShot(page1, shot5);
   screenWalkthrough.push({
     step: 5,
     url: `${DEV_BASE_URL}/organizer`,
@@ -500,7 +506,7 @@ try {
     SCREENSHOT_DIR,
     'v21-d2-paso-06-revocacion-confirmada-y-tabla-linaje.png'
   );
-  await page1.screenshot({ path: shot6, fullPage: true });
+  await takeFullShot(page1, shot6);
   screenWalkthrough.push({
     step: 6,
     url: `${DEV_BASE_URL}/organizer`,
@@ -540,7 +546,7 @@ try {
     SCREENSHOT_DIR,
     'v21-d2-paso-07-sesion-2-aislamiento-propiedad.png'
   );
-  await page2.screenshot({ path: shot7, fullPage: true });
+  await takeFullShot(page2, shot7);
   screenWalkthrough.push({
     step: 7,
     url: `${DEV_BASE_URL}/organizer`,
