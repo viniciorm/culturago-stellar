@@ -728,4 +728,69 @@ describe('December 2026 · Week 2 (D2): /organizer V2.1 Workflow, Selector Integ
     expect(thirdSnapshot.quota.sessionUsed).toBe(0);
     expect(thirdSnapshot.quota.dailyUsed).toBe(3);
   });
+
+  it('6. Dual-Contract Background Worker Concurrency: reconciles V2.1 operations against persisted expected.contractId and never downgrades confirmed rows', async () => {
+    const session = await createTrackedDemoSession();
+    sessionCookieState.token = session.sessionToken;
+
+    const issued = await issueSyntheticCredentialV21FromOrganizer({
+      participationId: session.participationIds[0],
+      participationMode: 'solo',
+    });
+    expect(issued.result.phase).toBe('confirmed');
+
+    const storedOp = await pgOperationStore.get(issued.result.operationId);
+    expect(storedOp).not.toBeNull();
+    expect(storedOp?.intent.expected?.contractId).toBe(DECEMBER_V21_CONTRACT);
+    expect(storedOp?.state.phase).toBe('confirmed');
+
+    // 6a. Monotonic confirmation guard: stale worker attempting to overwrite confirmed -> failed_terminal must be ignored
+    const staleAttempt = structuredClone(storedOp!);
+    staleAttempt.state.phase = 'failed_terminal';
+    staleAttempt.state.errorCode = 'READBACK_MISMATCH';
+    await pgOperationStore.save(staleAttempt);
+
+    const afterStaleSave = await pgOperationStore.get(issued.result.operationId);
+    expect(afterStaleSave?.state.phase).toBe('confirmed');
+    expect(afterStaleSave?.state.errorCode).toBeNull();
+
+    // 6b. Dual-contract worker gateway (configured with NOVEMBER_V2_CONTRACT) reconciling an in-flight V2.1 operation
+    // must route readbacks to the persisted DECEMBER_V21_CONTRACT, not NOVEMBER_V2_CONTRACT
+    const originalReadback = transport.readback.bind(transport);
+    const readbackSpy = vi
+      .spyOn(transport, 'readback')
+      .mockImplementation(async (spec) => {
+        if (spec.contractId !== DECEMBER_V21_CONTRACT) {
+          return null;
+        }
+        return originalReadback(spec);
+      });
+
+    // Simulate an in-flight confirming state directly in DB to force worker gateway reconcile()
+    await query(
+      `UPDATE stellar_operations SET phase = 'confirming' WHERE id = $1`,
+      [issued.result.operationId]
+    );
+
+    const workerV2Gateway = new SorobanStellarGateway(
+      {
+        ...DEMO_CONFIG,
+        environment: 'testnet',
+        networkPassphrase: 'Test SDF Network ; September 2015',
+        credentialRegistryContractId: NOVEMBER_V2_CONTRACT,
+        explorerBase: 'https://stellar.expert/explorer/testnet',
+      },
+      transport,
+      pgOperationStore,
+      new MockSigner(DEDICATED_OPERATOR_ADDRESS)
+    );
+
+    const reconciledState = await workerV2Gateway.reconcile(
+      issued.result.operationId
+    );
+    expect(reconciledState.phase).toBe('confirmed');
+    expect(reconciledState.errorCode).toBeNull();
+    expect(readbackSpy).toHaveBeenCalled();
+    readbackSpy.mockRestore();
+  });
 });

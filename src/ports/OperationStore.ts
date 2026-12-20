@@ -26,6 +26,7 @@ export interface StoredOperation {
     signed: SignedTransactionPayload | null;
     /** Expected on-chain state for post-confirmation readback. */
     expected?: {
+      contractId?: string;
       metadataHash?: string;
       hashSchema?: number;
       revoked?: boolean;

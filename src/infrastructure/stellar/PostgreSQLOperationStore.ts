@@ -124,7 +124,7 @@ export class PostgreSQLOperationStore implements OperationStore {
   async save(record: StoredOperation): Promise<void> {
     await query(
       `UPDATE stellar_operations SET
-        phase = $2,
+        phase = $2::chain_phase,
         payload = $3,
         subject_key = $4,
         intent_fingerprint = $5,
@@ -138,7 +138,8 @@ export class PostgreSQLOperationStore implements OperationStore {
         next_retry_at = $13,
         claimed_until = NULL,
         claimed_by = NULL
-      WHERE id = $1`,
+      WHERE id = $1
+        AND (phase != 'confirmed' OR $2::chain_phase = 'confirmed')`,
       [
         record.state.operationId,
         record.state.phase,

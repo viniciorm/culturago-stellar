@@ -828,6 +828,7 @@ export class SorobanStellarGateway implements StellarGateway {
     });
 
     const expected: StoredOperation['intent']['expected'] = {
+      contractId: this.config.credentialRegistryContractId,
       credentialId: credentialIdHex,
       issuerId: issuerIdHex,
       subjectId: subjectIdHex,
@@ -1098,6 +1099,7 @@ export class SorobanStellarGateway implements StellarGateway {
     };
 
     const expected: StoredOperation['intent']['expected'] = {
+      contractId: this.config.credentialRegistryContractId,
       credentialId: successorIdHex,
       originalCredentialId: originalIdHex,
       successorCredentialId: successorIdHex,
@@ -1256,6 +1258,7 @@ export class SorobanStellarGateway implements StellarGateway {
     };
 
     const expected: StoredOperation['intent']['expected'] = {
+      contractId: this.config.credentialRegistryContractId,
       credentialId: credentialIdHex,
       revoked: true,
       revokedReasonHash: command.reasonHash,
@@ -1575,7 +1578,17 @@ export class SorobanStellarGateway implements StellarGateway {
     return op.state;
   }
 
+  private targetContractIdFor(op: StoredOperation): string {
+    if (op.intent.expected?.contractId) {
+      return op.intent.expected.contractId;
+    }
+    return op.intent.kind === 'register_entity'
+      ? this.config.entityRegistryContractId
+      : this.config.credentialRegistryContractId;
+  }
+
   private async readbackMatches(op: StoredOperation): Promise<boolean> {
+    const targetContractId = this.targetContractIdFor(op);
     const raw = await this.transport.readback(this.readbackSpecFor(op));
     if (raw === null) return false;
 
@@ -1594,7 +1607,7 @@ export class SorobanStellarGateway implements StellarGateway {
         if (!recordOk) return false;
         if (op.intent.expected.scopeId !== undefined) {
           const scopeRaw = await this.transport.readback({
-            contractId: this.config.credentialRegistryContractId,
+            contractId: targetContractId,
             method: 'get_v2_scope',
             args: [bytes32(op.intent.subjectKey)],
             actorAddress: op.intent.actorAddress,
@@ -1642,28 +1655,28 @@ export class SorobanStellarGateway implements StellarGateway {
 
         const [origRaw, forwardRaw, reverseRaw, scopeRaw] = await Promise.all([
           this.transport.readback({
-            contractId: this.config.credentialRegistryContractId,
+            contractId: targetContractId,
             method: 'get_credential',
             args: [bytes32(exp.originalCredentialId)],
             actorAddress: op.intent.actorAddress,
             feePayerAddress: this.config.feePayerAddress ?? undefined,
           }),
           this.transport.readback({
-            contractId: this.config.credentialRegistryContractId,
+            contractId: targetContractId,
             method: 'get_successor',
             args: [bytes32(exp.originalCredentialId)],
             actorAddress: op.intent.actorAddress,
             feePayerAddress: this.config.feePayerAddress ?? undefined,
           }),
           this.transport.readback({
-            contractId: this.config.credentialRegistryContractId,
+            contractId: targetContractId,
             method: 'get_predecessor',
             args: [bytes32(exp.successorCredentialId)],
             actorAddress: op.intent.actorAddress,
             feePayerAddress: this.config.feePayerAddress ?? undefined,
           }),
           this.transport.readback({
-            contractId: this.config.credentialRegistryContractId,
+            contractId: targetContractId,
             method: 'get_v2_scope',
             args: [bytes32(exp.successorCredentialId)],
             actorAddress: op.intent.actorAddress,
@@ -1717,10 +1730,7 @@ export class SorobanStellarGateway implements StellarGateway {
 
   private readbackSpecFor(op: StoredOperation): ContractCallSpec {
     // Rebuilt from the stored intent; args were validated at prepare time.
-    const contractId =
-      op.intent.kind === 'register_entity'
-        ? this.config.entityRegistryContractId
-        : this.config.credentialRegistryContractId;
+    const contractId = this.targetContractIdFor(op);
 
     if (op.intent.kind === 'register_entity') {
       const expected = op.intent.expected;
