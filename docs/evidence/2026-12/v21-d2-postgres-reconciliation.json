@@ -1,0 +1,155 @@
+{
+    "observedAt":  "2026-12-20T19:06:16Z",
+    "database":  "culturago_dev",
+    "deployedAppSha":  "b9c832ffa5dbf7ad11b4ac8d9ec9d6947975f345",
+    "demoSessions":  [
+                         {
+                             "session_id":  "4bf85bed-3a21-431c-a187-ebf835f465a5",
+                             "session_code":  "DEMO-52B86D",
+                             "issuer_entity_id":  "d1000001-0000-4000-8000-000000000001",
+                             "synthetic_event_id":  "31a63b40-fde5-4a60-a779-70da57c6462e",
+                             "write_count":  4,
+                             "configured_session_limit":  5,
+                             "created_at":  "2026-12-20T19:05:14.062783+00:00",
+                             "updated_at":  "2026-12-20T19:05:32.817126+00:00"
+                         },
+                         {
+                             "session_id":  "ba5c53c7-9d90-4656-bcd1-ff86ffc83aa9",
+                             "session_code":  "DEMO-995CFC",
+                             "issuer_entity_id":  "d1000001-0000-4000-8000-000000000001",
+                             "synthetic_event_id":  "451cb304-e71c-45ae-8c16-910a70029f24",
+                             "write_count":  0,
+                             "configured_session_limit":  5,
+                             "created_at":  "2026-12-20T19:05:40.700009+00:00",
+                             "updated_at":  "2026-12-20T19:05:40.700009+00:00"
+                         }
+                     ],
+    "credentials":  [
+                        {
+                            "id":  "e670c4cd-f762-4d73-bda9-08e344dc63d3",
+                            "public_id":  "cg2_-5piGh6w7-LrIjGr",
+                            "status":  "replaced",
+                            "registry_contract_id":  "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+                            "participation_id":  "8d399a9a-e5ce-4c59-be7b-acc95e417d3d",
+                            "demo_session_id":  "4bf85bed-3a21-431c-a187-ebf835f465a5",
+                            "session_code":  "DEMO-52B86D",
+                            "display_subtitle":  "Solista — Categoría inicial",
+                            "participation_mode":  "solo",
+                            "payload_digest":  "d5f56f298bfeb948cdf25288698f890a74c9b3f33d378e2c975cf9dcaab3b18b",
+                            "issued_ledger":  6353973,
+                            "replaced_by_credential_id":  "10a20a46-1cf0-4d4d-876e-371291eff039",
+                            "replaced_by_public_id":  "cg2_t92YVjjT6w6HK56U",
+                            "replaces_credential_id":  null,
+                            "replaces_public_id":  null,
+                            "replaced_ledger":  6353975,
+                            "replacement_preset_id":  "preset_solo_pro_category",
+                            "revoked_ledger":  null,
+                            "revoked_reason_hash":  null
+                        },
+                        {
+                            "id":  "4a3051e9-6fde-4939-9cb0-dda1f4e3cc44",
+                            "public_id":  "cg2_z19XOEQQXDwR-SRu",
+                            "status":  "issued",
+                            "registry_contract_id":  "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+                            "participation_id":  "df7f38e0-c92e-476e-8c3a-496fb1f46af0",
+                            "demo_session_id":  "4bf85bed-3a21-431c-a187-ebf835f465a5",
+                            "session_code":  "DEMO-52B86D",
+                            "display_subtitle":  "Solista — Categoría inicial",
+                            "participation_mode":  "solo",
+                            "payload_digest":  "5efb878d7328ee4165586ec40e9cab50ed7153b6d55052a04805f849e3182943",
+                            "issued_ledger":  6353974,
+                            "replaced_by_credential_id":  null,
+                            "replaced_by_public_id":  null,
+                            "replaces_credential_id":  null,
+                            "replaces_public_id":  null,
+                            "replaced_ledger":  null,
+                            "replacement_preset_id":  null,
+                            "revoked_ledger":  null,
+                            "revoked_reason_hash":  null
+                        },
+                        {
+                            "id":  "10a20a46-1cf0-4d4d-876e-371291eff039",
+                            "public_id":  "cg2_t92YVjjT6w6HK56U",
+                            "status":  "revoked",
+                            "registry_contract_id":  "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+                            "participation_id":  "8d399a9a-e5ce-4c59-be7b-acc95e417d3d",
+                            "demo_session_id":  "4bf85bed-3a21-431c-a187-ebf835f465a5",
+                            "session_code":  "DEMO-52B86D",
+                            "display_subtitle":  "Solista Profesional — Categoría corregida",
+                            "participation_mode":  "solo",
+                            "payload_digest":  "e0ade9da1b07ba2d775b31d41070237daebff644a323f7901b6b74499edbc949",
+                            "issued_ledger":  6353975,
+                            "replaced_by_credential_id":  null,
+                            "replaced_by_public_id":  null,
+                            "replaces_credential_id":  "e670c4cd-f762-4d73-bda9-08e344dc63d3",
+                            "replaces_public_id":  "cg2_-5piGh6w7-LrIjGr",
+                            "replaced_ledger":  null,
+                            "replacement_preset_id":  "preset_solo_pro_category",
+                            "revoked_ledger":  6353976,
+                            "revoked_reason_hash":  "ba21f45c3bbf06a97fa80ed528f0eb4c2b35292dc696caccbfc2400676865252"
+                        }
+                    ],
+    "stellarOperations":  [
+                              {
+                                  "id":  "f72cd158-a165-4c0d-ad87-b1780418689c",
+                                  "operation_type":  "issue_credential",
+                                  "phase":  "confirmed",
+                                  "error_code":  null,
+                                  "idempotency_key":  "issue_v21:8d399a9a-e5ce-4c59-be7b-acc95e417d3d",
+                                  "target_contract_id":  "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+                                  "tx_hash":  "76aa070aacfbab9281f41863628bcdabea48ee461a20327000c3dce80e900d56",
+                                  "ledger":  6353973,
+                                  "attempt_count":  0,
+                                  "created_at":  "2026-12-20T19:05:15.565277+00:00",
+                                  "updated_at":  "2026-12-20T19:05:21.976121+00:00"
+                              },
+                              {
+                                  "id":  "8e31a638-a47b-4570-89b4-7b7f40bd0f0d",
+                                  "operation_type":  "issue_credential",
+                                  "phase":  "confirmed",
+                                  "error_code":  null,
+                                  "idempotency_key":  "issue_v21:df7f38e0-c92e-476e-8c3a-496fb1f46af0",
+                                  "target_contract_id":  "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+                                  "tx_hash":  "1d56e3404531ae4e68532a0c3d15ae6b1aa22837c4d36444219051f6085b2e95",
+                                  "ledger":  6353974,
+                                  "attempt_count":  0,
+                                  "created_at":  "2026-12-20T19:05:22.473378+00:00",
+                                  "updated_at":  "2026-12-20T19:05:27.708812+00:00"
+                              },
+                              {
+                                  "id":  "37da4103-9c31-4514-a5fa-13f1b48e8f87",
+                                  "operation_type":  "replace_credential",
+                                  "phase":  "confirmed",
+                                  "error_code":  null,
+                                  "idempotency_key":  "replace_v21:cg2_-5piGh6w7-LrIjGr",
+                                  "target_contract_id":  "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+                                  "tx_hash":  "76f349a5f9bfd127052ebca17ae036e31fbf2a0ab415610bc0ac771c1cb2a19a",
+                                  "ledger":  6353975,
+                                  "attempt_count":  0,
+                                  "created_at":  "2026-12-20T19:05:28.723768+00:00",
+                                  "updated_at":  "2026-12-20T19:05:31.949081+00:00"
+                              },
+                              {
+                                  "id":  "e0183c44-0e5a-4fdf-b117-4d582ae009c0",
+                                  "operation_type":  "revoke_credential",
+                                  "phase":  "confirmed",
+                                  "error_code":  null,
+                                  "idempotency_key":  "revoke_v21:cg2_t92YVjjT6w6HK56U",
+                                  "target_contract_id":  "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+                                  "tx_hash":  "bb6545ad09e7cb876069ffc457e508fe15afbd0052134d520c83a8b7a10b4e22",
+                                  "ledger":  6353976,
+                                  "attempt_count":  0,
+                                  "created_at":  "2026-12-20T19:05:32.92427+00:00",
+                                  "updated_at":  "2026-12-20T19:05:37.235317+00:00"
+                              }
+                          ],
+    "dailyWriteQuotaWindow":  [
+                                  {
+                                      "actor_id":  "demo_daily_writes:2026-12-20",
+                                      "window_type":  "budget",
+                                      "count":  15,
+                                      "configured_daily_limit":  40,
+                                      "reset_at":  1797811200000
+                                  }
+                              ]
+}

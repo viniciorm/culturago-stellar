@@ -19,10 +19,10 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 
 ### D2 · Organizador, reconciliación y controles de demo · 39 h
 
-- [ ] Revocar y reemplazar con datos predefinidos desde el organizador.
-- [ ] Registrar antes de enviar y actualizar PostgreSQL tras confirmación y lectura concordante. Probar reintentos, una operación efectiva y un solo sucesor.
-- [ ] Aislar sesiones y datos sintéticos, usar firmante Testnet dedicado, serializar envíos y aplicar cuotas por sesión y por día.
-- [ ] Guardar recorrido, transacciones confirmadas y pruebas de propiedad y cuotas.
+- [x] Revocar y reemplazar con datos predefinidos desde el organizador (`https://dev.culturago.cl/organizer`, sincronización estricta entre selector visible, tarjeta de resumen, `FormData` y `expectedOriginalDigest`; reemplazo atómico `cg2_-5piGh6w7-LrIjGr` → `cg2_t92YVjjT6w6HK56U` en tx `76f349a5f9bfd127052ebca17ae036e31fbf2a0ab415610bc0ac771c1cb2a19a`, ledger `6353975`; revocación de `cg2_t92YVjjT6w6HK56U` en tx `bb6545ad09e7cb876069ffc457e508fe15afbd0052134d520c83a8b7a10b4e22`, ledger `6353976`).
+- [x] Registrar antes de enviar y actualizar PostgreSQL tras confirmación y lectura concordante. Probar reintentos, una operación efectiva y un solo sucesor (`stellar_operations` outbox-first con `expected.contractId`, índices únicos parciales `uq_credentials_replaces_single_successor` / `uq_credentials_replaced_by_single_target` y pruebas de interrupción en `tests/infrastructure/credential-v21-organizer-d2.test.tsx`).
+- [x] Aislar sesiones y datos sintéticos, usar firmante Testnet dedicado, serializar envíos y aplicar cuotas por sesión y por día (`demo_organizer_sessions`, firmante dedicado `GA5PR7FSYR3U4UQEMAFHBZ5VASPIXZLUKCGCURP6V3SGIJJLW2XB7NGL` distinto del admin, mutex FIFO + `pg_advisory_lock` y cuotas atómicas `5/sesión` y `40/día` verificadas en `tests/infrastructure/credential-v21-organizer-d2.test.tsx` y `tests/infrastructure/demo-controls-v21.test.ts`).
+- [x] Guardar recorrido, transacciones confirmadas y pruebas de propiedad y cuotas ([`week-2.md`](week-2.md), [`v21-d2-organizer-walkthrough.json`](../../evidence/2026-12/v21-d2-organizer-walkthrough.json), [`v21-d2-rpc-transactions.json`](../../evidence/2026-12/v21-d2-rpc-transactions.json), [`v21-d2-rpc-readbacks.json`](../../evidence/2026-12/v21-d2-rpc-readbacks.json), [`v21-d2-postgres-reconciliation.json`](../../evidence/2026-12/v21-d2-postgres-reconciliation.json) y carpeta Week 2 en Drive).
 
 ### D3 · QR público y verificación independiente · 24 h
 
@@ -42,7 +42,7 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 | Semana | Submit deliverable | Submit video | Submit social proof |
 |---|---|---|---|
 | D1 · enviado el 16-12-2026 | ☑ [Changelog D1](week-1.md) | ☑ [Demo pública](https://drive.google.com/file/d/1XfdPb-Wu4o2kYtDWyweAyPNUmYrcmuZ0/view) | ☑ [Post en X](https://x.com/blakyto/status/2133311963354497056) |
-| D2 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
+| D2 · cierre técnico 20-12-2026 | ☐ [Changelog D2 listo (pendiente envío en Passport)](week-2.md) | ☐ Demo pública ≤3 min (pendiente de grabación y envío; secuencia y DEV listos) | ☐ Post público en X (ES/EN, pendiente de publicación y envío) |
 | D3 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
 | D4 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
 
