@@ -5,7 +5,7 @@ import { domainError } from '../errors';
 export type CredentialFamily = 'participant' | 'guest' | 'staff';
 export type ParticipationMode = 'solo' | 'group' | 'not_applicable';
 export type EvidenceSourceType = 'participation' | 'relationship';
-export type CredentialStatus = 'draft' | 'issued' | 'revoked';
+export type CredentialStatus = 'draft' | 'issued' | 'revoked' | 'replaced';
 export type V2ContractFamilyCode = 101 | 102 | 103;
 
 export const V2_CONTRACT_HASH_SCHEMA = 2 as const;

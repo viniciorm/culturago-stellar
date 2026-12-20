@@ -57,7 +57,7 @@ export const SOW_PUBLIC_VERIFICATION_LABELS: Record<
 
 export interface PresentedCredentialFieldsV2 {
   publicId: string;
-  status: 'draft' | 'issued' | 'revoked';
+  status: 'draft' | 'issued' | 'revoked' | 'replaced';
   schemaVersion: 'culturago.credential.v2';
   credentialFamily: CredentialFamily;
   participationMode: ParticipationMode;
@@ -421,6 +421,7 @@ export async function verifyPresentedCredentialV2(
       const faulted = createReadOnlyPublicV2Gateway({
         rpcUrlOverride: 'http://127.0.0.1:1',
         timeoutInSeconds: 2,
+        contractIdOverride: options?.contractId ?? undefined,
       });
       gateway = faulted.gateway;
       resolvedContractId = faulted.contractId;
@@ -430,7 +431,9 @@ export async function verifyPresentedCredentialV2(
       const isUnitTestWithoutOverride =
         process.env.VITEST === 'true' &&
         process.env.CULTURAGO_TEST_LIVE_SOROBAN !== 'true';
-      const resolved = createReadOnlyPublicV2Gateway();
+      const resolved = createReadOnlyPublicV2Gateway({
+        contractIdOverride: options?.contractId ?? undefined,
+      });
       if (isUnitTestWithoutOverride && !options?.gateway) {
         // Note: createReadOnlyPublicV2Gateway returns injected test overrides above;
         // if a Vitest test has a confirmed DB operation WITHOUT injecting a mock gateway,

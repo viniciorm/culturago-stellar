@@ -8,6 +8,7 @@ import { PreparedTransactionPayload, SignedTransactionPayload } from './SignerPo
 export type OperationKind =
   | 'register_entity'
   | 'issue_credential'
+  | 'replace_credential'
   | 'revoke_credential'
   | 'link_wallet'
   | 'admin_provision';
@@ -29,6 +30,9 @@ export interface StoredOperation {
       hashSchema?: number;
       revoked?: boolean;
       credentialId?: string;
+      originalCredentialId?: string;
+      successorCredentialId?: string;
+      successorMetadataHash?: string;
       issuerId?: string;
       subjectId?: string;
       eventId?: string;
@@ -40,6 +44,8 @@ export interface StoredOperation {
       revokedReasonHash?: string | null;
       issuedLedger?: number;
     };
+    /** Durable application context recorded prior to submission for crash-safe DB reconciliation. */
+    context?: Record<string, unknown>;
   };
   /** Number of processing attempts for exponential backoff. */
   attemptCount?: number;

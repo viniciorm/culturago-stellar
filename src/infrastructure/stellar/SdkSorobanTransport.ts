@@ -386,6 +386,7 @@ export class SdkSorobanTransport implements SorobanTransport {
       '8': 'UNKNOWN_CREDENTIAL_TYPE',
       '9': 'ISSUER_OPERATOR_NOT_LINKED',
       '10': 'UNKNOWN_CREDENTIAL_TYPE',
+      '11': 'ALREADY_REPLACED',
     };
     const match = error.match(/#(\d+)\b/);
     if (match && known[match[1]]) {

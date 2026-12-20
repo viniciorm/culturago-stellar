@@ -52,6 +52,10 @@ function fromRow(row: StellarOperationsRow): StoredOperation {
       prepared: prepared === undefined ? null : prepared,
       signed: signed === undefined ? null : signed,
       expected: (payload.expected as StoredOperation['intent']['expected']) ?? undefined,
+      context:
+        payload.context && typeof payload.context === 'object' && !Array.isArray(payload.context)
+          ? (payload.context as Record<string, unknown>)
+          : undefined,
     },
     attemptCount: row.attempt_count ?? 0,
     nextRetryAt: row.next_retry_at ? new Date(row.next_retry_at) : null,
@@ -66,6 +70,7 @@ function toPayload(record: StoredOperation): unknown {
     prepared: record.intent.prepared,
     signed: record.intent.signed,
     expected: record.intent.expected,
+    ...(record.intent.context !== undefined ? { context: record.intent.context } : {}),
   };
 }
 

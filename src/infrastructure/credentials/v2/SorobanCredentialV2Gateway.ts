@@ -241,12 +241,13 @@ export function getPublicCredentialV2ReadGatewayOverrideForTests(): {
 export function createReadOnlyPublicV2Gateway(options?: {
   rpcUrlOverride?: string;
   timeoutInSeconds?: number;
+  contractIdOverride?: string;
 }): {
   gateway: StellarGateway;
   contractId: string;
   environment: 'testnet' | 'mainnet' | 'demo';
 } {
-  if (!options?.rpcUrlOverride) {
+  if (!options?.rpcUrlOverride && !options?.contractIdOverride) {
     if (testPublicReadGatewayOverride) {
       return {
         ...testPublicReadGatewayOverride,
@@ -269,10 +270,12 @@ export function createReadOnlyPublicV2Gateway(options?: {
       'Stellar network is not configured in demo mode'
     );
   }
+  const targetContractId =
+    options?.contractIdOverride?.trim() || publicConfig.credentialRegistryContractId;
   if (
     !publicConfig.stellarNetworkPassphrase ||
     !publicConfig.stellarRpcUrl ||
-    !publicConfig.credentialRegistryContractId
+    !targetContractId
   ) {
     throw domainError(
       'STELLAR_UNAVAILABLE',
@@ -285,9 +288,8 @@ export function createReadOnlyPublicV2Gateway(options?: {
     networkPassphrase: publicConfig.stellarNetworkPassphrase,
     rpcUrl: options?.rpcUrlOverride ?? publicConfig.stellarRpcUrl,
     entityRegistryContractId:
-      publicConfig.entityRegistryContractId ??
-      publicConfig.credentialRegistryContractId,
-    credentialRegistryContractId: publicConfig.credentialRegistryContractId,
+      publicConfig.entityRegistryContractId ?? targetContractId,
+    credentialRegistryContractId: targetContractId,
     explorerBase: publicConfig.stellarExplorerBase,
     smartWalletWasmAllowlist: [],
     feePayerAddress: null,
@@ -308,7 +310,7 @@ export function createReadOnlyPublicV2Gateway(options?: {
 
   return {
     gateway,
-    contractId: publicConfig.credentialRegistryContractId,
+    contractId: targetContractId,
     environment: publicConfig.environment,
   };
 }

@@ -17,12 +17,12 @@ describe('DEV Seed & Migration Setup Conformance', () => {
   const seedMjs = readFileSync(seedMjsPath, 'utf8');
   const setupScript = readFileSync(setupScriptPath, 'utf8');
 
-  it('1. verifies seed targets exclusively valid columns in 0001-0014 schema without obsolete/invented columns', () => {
+  it('1. verifies seed targets exclusively valid columns in 0001-0015 schema without obsolete/invented columns', () => {
     // Collect all migration SQL contents
     const migrationFiles = readdirSync(migrationsDir)
       .filter((f) => f.endsWith('.sql'))
       .sort();
-    expect(migrationFiles.length).toBe(14);
+    expect(migrationFiles.length).toBe(15);
     const combinedMigrations = migrationFiles
       .map((f) => readFileSync(join(migrationsDir, f), 'utf8'))
       .join('\n');

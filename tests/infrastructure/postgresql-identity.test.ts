@@ -8,17 +8,35 @@ const describeIfPg = dbUrl ? describe : describe.skip;
 
 describeIfPg('PostgreSQLIdentityStore integration', () => {
   let store: PostgreSQLIdentityStore;
+  const testAccountIds = [
+    '00000000-0000-0000-0000-000000000001',
+    '00000000-0000-0000-0000-000000000002',
+  ];
+
+  async function cleanOwnFixtures() {
+    await query('DELETE FROM auth_challenges WHERE id = $1 OR account_id = ANY($2::uuid[])', [
+      '10000000-0000-0000-0000-000000000001',
+      testAccountIds,
+    ]);
+    await query('DELETE FROM passkey_credentials WHERE account_id = ANY($1::uuid[])', [
+      testAccountIds,
+    ]);
+    await query('DELETE FROM sessions WHERE account_id = ANY($1::uuid[])', [
+      testAccountIds,
+    ]);
+    await query('DELETE FROM account_roles WHERE account_id = ANY($1::uuid[])', [
+      testAccountIds,
+    ]);
+    await query('DELETE FROM accounts WHERE id = ANY($1::uuid[])', [testAccountIds]);
+  }
 
   beforeAll(async () => {
     store = new PostgreSQLIdentityStore();
-    // Ensure a clean auth test surface.
-    await query('DELETE FROM passkey_credentials WHERE display_name LIKE \'test-%\'');
-    await query('DELETE FROM sessions WHERE account_id IN (SELECT id FROM accounts WHERE person_entity_id IS NULL)');
-    await query('DELETE FROM account_roles WHERE account_id IN (SELECT id FROM accounts WHERE person_entity_id IS NULL)');
-    await query('DELETE FROM accounts WHERE person_entity_id IS NULL');
+    await cleanOwnFixtures();
   });
 
   afterAll(async () => {
+    await cleanOwnFixtures();
     await closePool();
   });
 

@@ -69,6 +69,8 @@ export class InMemoryChainTransport implements SorobanTransport {
   private entityVersions = new Map<string, Map<number, { metadataHash: string; hashSchema: number }>>();
   private credentials = new Map<string, ChainCredential>();
   private v2Scopes = new Map<string, string>();
+  private successors = new Map<string, string>();
+  private predecessors = new Map<string, string>();
   private tokenCounter = 0;
   private businessKeys = new Map<string, string>();
   private pending = new Map<string, { status: 'PENDING' | 'SUCCESS' | 'FAILED'; ledger: number }>();
@@ -85,6 +87,10 @@ export class InMemoryChainTransport implements SorobanTransport {
     active: false,
     value: null,
   };
+  /** Test hook: artificial submit delay in ms and concurrency tracking for serialization tests. */
+  public artificialSubmitDelayMs = 0;
+  public activeSubmits = 0;
+  public maxConcurrentSubmits = 0;
   /** Counters for verifying retry/reconciliation behavior without duplicate submissions. */
   public submitCallCount = 0;
   public pollCallCount = 0;
@@ -128,22 +134,33 @@ export class InMemoryChainTransport implements SorobanTransport {
 
   async submit(signedXdr: string): Promise<{ txHash: string }> {
     this.submitCallCount += 1;
-    const { spec, signature } = this.decodeEnvelope(signedXdr);
-    if (!signature) {
-      throw domainError('INVALID_INPUT', 'submitted payload is not signed');
+    this.activeSubmits += 1;
+    if (this.activeSubmits > this.maxConcurrentSubmits) {
+      this.maxConcurrentSubmits = this.activeSubmits;
     }
-    const txHash = createHash('sha256').update(signedXdr).digest('hex');
-    const error = this.validate(spec);
-    const ledger = ++this.ledger;
-    if (error) {
-      this.pending.set(txHash, { status: 'FAILED', ledger });
-    } else {
-      this.apply(spec);
-      const status = this.nextSubmissionStaysPending ? 'PENDING' : 'SUCCESS';
-      this.nextSubmissionStaysPending = false;
-      this.pending.set(txHash, { status, ledger });
+    try {
+      if (this.artificialSubmitDelayMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, this.artificialSubmitDelayMs));
+      }
+      const { spec, signature } = this.decodeEnvelope(signedXdr);
+      if (!signature) {
+        throw domainError('INVALID_INPUT', 'submitted payload is not signed');
+      }
+      const txHash = createHash('sha256').update(signedXdr).digest('hex');
+      const error = this.validate(spec);
+      const ledger = ++this.ledger;
+      if (error) {
+        this.pending.set(txHash, { status: 'FAILED', ledger });
+      } else {
+        this.apply(spec);
+        const status = this.nextSubmissionStaysPending ? 'PENDING' : 'SUCCESS';
+        this.nextSubmissionStaysPending = false;
+        this.pending.set(txHash, { status, ledger });
+      }
+      return { txHash };
+    } finally {
+      this.activeSubmits -= 1;
     }
-    return { txHash };
   }
 
   async pollTransaction(txHash: string): Promise<TransactionStatusResult> {
@@ -232,6 +249,18 @@ export class InMemoryChainTransport implements SorobanTransport {
       return Buffer.from(scope, 'hex');
     }
 
+    if (spec.method === 'get_successor') {
+      const succ = this.successors.get(key);
+      if (!succ) return null;
+      return Buffer.from(succ, 'hex');
+    }
+
+    if (spec.method === 'get_predecessor') {
+      const pred = this.predecessors.get(key);
+      if (!pred) return null;
+      return Buffer.from(pred, 'hex');
+    }
+
     if (spec.method === 'verify_credential') {
       const credentialId = hexOf(spec.args[0]);
       const metadataHash = hexOf(spec.args[1]);
@@ -240,6 +269,7 @@ export class InMemoryChainTransport implements SorobanTransport {
       if (!record) return false;
       return (
         !record.revoked &&
+        !this.successors.has(credentialId) &&
         record.metadataHash === metadataHash &&
         record.hashSchema === hashSchema
       );
@@ -350,11 +380,39 @@ export class InMemoryChainTransport implements SorobanTransport {
         if (this.credentials.has(credentialId)) return 'ALREADY_EXISTS';
         return null;
       }
+      case 'replace_credential': {
+        const originalId = hexOf(spec.args[1]);
+        const successorId = hexOf(spec.args[2]);
+        const metadataHash = hexOf(spec.args[3]);
+        const original = this.credentials.get(originalId);
+        if (!original) return 'NOT_FOUND';
+        if (
+          original.credentialType !== 101 ||
+          original.hashSchema !== 2 ||
+          originalId === successorId ||
+          original.metadataHash === metadataHash
+        ) {
+          return 'INVALID_INPUT';
+        }
+        if (original.revoked) return 'VERSION_CONFLICT';
+        const existingSuccessorId = this.successors.get(originalId);
+        if (existingSuccessorId) {
+          if (existingSuccessorId !== successorId) return 'ALREADY_REPLACED';
+          const existingSuccessor = this.credentials.get(existingSuccessorId);
+          if (!existingSuccessor) return 'NOT_FOUND';
+          return existingSuccessor.metadataHash === metadataHash ? null : 'ALREADY_EXISTS';
+        }
+        const scopeId = this.v2Scopes.get(originalId);
+        if (!scopeId) return 'INVALID_INPUT';
+        if (this.credentials.has(successorId)) return 'ALREADY_EXISTS';
+        return null;
+      }
       case 'revoke_credential': {
         const credentialId = hexOf(spec.args[1]);
         const reasonHex = optHexOf(spec.args[2]);
         const record = this.credentials.get(credentialId);
         if (!record) return 'NOT_FOUND';
+        if (this.successors.has(credentialId)) return 'ALREADY_REPLACED';
         if (record.revoked) {
           if (record.revokedReasonHash !== reasonHex) return 'ALREADY_EXISTS';
           return null;
@@ -442,6 +500,44 @@ export class InMemoryChainTransport implements SorobanTransport {
           issuedLedger: this.ledger,
           issuedBy: (spec.args[0] as { kind: 'address'; address: string }).address,
         });
+        return;
+      }
+      case 'replace_credential': {
+        const operator = (spec.args[0] as { kind: 'address'; address: string }).address;
+        const originalId = hexOf(spec.args[1]);
+        const successorId = hexOf(spec.args[2]);
+        const metadataHash = hexOf(spec.args[3]);
+        if (this.successors.get(originalId) === successorId && this.credentials.has(successorId)) {
+          return; // idempotent replay
+        }
+        const original = this.credentials.get(originalId);
+        const scopeId = this.v2Scopes.get(originalId);
+        if (!original || !scopeId) return;
+        const bk = computeV2BusinessKeyHex({
+          subjectIdHex: original.subjectId,
+          eventIdHex: original.eventId,
+          familyCode: original.credentialType as V2ContractFamilyCode,
+          scopeIdHex: scopeId,
+        });
+        this.businessKeys.set(bk, successorId);
+        this.v2Scopes.set(successorId, scopeId);
+        this.credentials.set(successorId, {
+          credentialId: successorId,
+          tokenId: ++this.tokenCounter,
+          issuerId: original.issuerId,
+          subjectId: original.subjectId,
+          eventId: original.eventId,
+          credentialType: original.credentialType,
+          metadataHash,
+          hashSchema: original.hashSchema,
+          revoked: false,
+          revokedReasonHash: null,
+          revokedLedger: null,
+          issuedLedger: this.ledger,
+          issuedBy: operator,
+        });
+        this.successors.set(originalId, successorId);
+        this.predecessors.set(successorId, originalId);
         return;
       }
       case 'revoke_credential': {

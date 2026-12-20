@@ -70,7 +70,7 @@ export interface CredentialV2Record {
   displaySubtitle: string;
   canonicalPayload: CanonicalPayloadV2;
   payloadDigest: string;
-  status: 'draft' | 'issued' | 'revoked';
+  status: 'draft' | 'issued' | 'revoked' | 'replaced';
   issuedAt: string;
   issuedLedger?: number | null;
   revokedAt: string | null;
@@ -84,7 +84,7 @@ export type PublicCredentialStellarView = PublicCredentialStellarVerificationV2;
 export interface PublicCredentialView {
   id: string;
   publicId: string;
-  status: 'draft' | 'issued' | 'revoked';
+  status: 'draft' | 'issued' | 'revoked' | 'replaced';
   schemaVersion: 'culturago.credential.v2';
   credentialFamily: CredentialFamily;
   participationMode: ParticipationMode;
@@ -551,7 +551,7 @@ export class CredentialV2Service {
       display_subtitle: string;
       canonical_payload: CanonicalPayloadV2;
       payload_digest: string;
-      status: 'draft' | 'issued' | 'revoked';
+      status: 'draft' | 'issued' | 'revoked' | 'replaced';
       issued_at: string;
       issued_ledger: number | null;
       revoked_at: string | null;
@@ -566,6 +566,7 @@ export class CredentialV2Service {
          AND participation_id = $4
          AND schema_version = 'culturago.credential.v2'
          AND status != 'revoked'
+         AND replaced_at IS NULL
        ORDER BY created_at DESC
        LIMIT 1`,
       [
@@ -647,7 +648,7 @@ export class CredentialV2Service {
     const credRes = await query<{
       id: string;
       public_id: string;
-      status: 'draft' | 'issued' | 'revoked';
+      status: 'draft' | 'issued' | 'revoked' | 'replaced';
       schema_version: 'culturago.credential.v2';
       credential_family: CredentialFamily;
       participation_mode: ParticipationMode;
@@ -659,6 +660,7 @@ export class CredentialV2Service {
       issued_at: string;
       issued_ledger: number | null;
       revoked_at: string | null;
+      registry_contract_id: string | null;
       issuer_id: string;
       issuer_name: string;
       issuer_kind: string;
@@ -690,6 +692,7 @@ export class CredentialV2Service {
         c.issued_at,
         c.issued_ledger,
         c.revoked_at,
+        c.registry_contract_id,
         iss.id AS issuer_id,
         iss.display_name AS issuer_name,
         iss.kind AS issuer_kind,
@@ -754,7 +757,7 @@ export class CredentialV2Service {
       `SELECT phase, tx_hash, ledger, payload
        FROM stellar_operations
        WHERE idempotency_key = $1
-          OR (subject_key = $2 AND operation_type = 'issue_credential')
+          OR (subject_key = $2 AND operation_type IN ('issue_credential', 'replace_credential'))
        ORDER BY
          CASE phase WHEN 'confirmed' THEN 0 ELSE 1 END,
          created_at DESC
@@ -892,7 +895,10 @@ export class CredentialV2Service {
 
     const { stellar } = await verifyPresentedCredentialV2(
       baseView,
-      historicalOperation
+      historicalOperation,
+      row.registry_contract_id
+        ? { contractId: row.registry_contract_id }
+        : undefined
     );
 
     return {
