@@ -13,16 +13,29 @@ interface Props {
 }
 
 export default function IssueCredentialV2Form({ participations, disabled }: Props) {
+  const selectableParticipations = participations.filter(
+    (p) => !(p.existingV2PublicId && p.existingV2StellarConfirmed)
+  );
   const availableParticipations = participations.filter((p) => !p.existingV2PublicId);
   const [isPending, startTransition] = useTransition();
-  const [selectedParticipationId, setSelectedParticipationId] = useState<string>(
-    availableParticipations[0]?.participationId ?? participations[0]?.participationId ?? ''
+  const [rawSelectedParticipationId, setSelectedParticipationId] = useState<string>(
+    availableParticipations[0]?.participationId ??
+      selectableParticipations[0]?.participationId ??
+      participations[0]?.participationId ??
+      ''
   );
+  const selectedParticipationId = selectableParticipations.some(
+    (p) => p.participationId === rawSelectedParticipationId
+  )
+    ? rawSelectedParticipationId
+    : (availableParticipations[0]?.participationId ??
+        selectableParticipations[0]?.participationId ??
+        '');
   const [participationMode, setParticipationMode] = useState<'solo' | 'group'>('solo');
   const [result, setResult] = useState<IssueParticipantV2OrganizerResult | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const selectedOption = participations.find(
+  const selectedOption = selectableParticipations.find(
     (p) => p.participationId === selectedParticipationId
   );
 
@@ -31,7 +44,20 @@ export default function IssueCredentialV2Form({ participations, disabled }: Prop
     setErrorMessage(null);
     setResult(null);
 
-    if (!selectedOption) {
+    const formData = new FormData(e.currentTarget);
+    const domParticipationId = String(formData.get('participationId') ?? '').trim();
+    const selectEl = e.currentTarget.elements.namedItem(
+      'participationId'
+    ) as HTMLSelectElement | null;
+    const selectDomValue = selectEl?.value?.trim() ?? '';
+
+    if (
+      !selectedOption ||
+      !domParticipationId ||
+      domParticipationId !== selectedParticipationId ||
+      selectDomValue !== selectedParticipationId ||
+      domParticipationId !== selectedOption.participationId
+    ) {
       setErrorMessage('Seleccioná una participación confirmada válida.');
       return;
     }

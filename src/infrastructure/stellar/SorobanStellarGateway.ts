@@ -19,13 +19,16 @@ import {
   SorobanTransport,
 } from '../../ports/SorobanTransport';
 import {
+  ChainReplacementVerificationV21,
   ChainVerification,
   ChainVerificationV2,
   IssueCredentialCommand,
   IssueCredentialV2Command,
   OperationState,
   RegisterEntityCommand,
+  ReplaceCredentialV21Command,
   RevokeCredentialCommand,
+  RevokeCredentialV2Command,
   StellarGateway,
 } from '../../ports/StellarGateway';
 import { StellarNetworkConfig } from './networkConfig';
@@ -153,8 +156,16 @@ export class SorobanStellarGateway implements StellarGateway {
     return this.runFullPipelineV2(command);
   }
 
+  async replaceCredentialV21(command: ReplaceCredentialV21Command): Promise<OperationState> {
+    return this.runFullPipelineReplaceV21(command);
+  }
+
   async revokeCredential(command: RevokeCredentialCommand): Promise<OperationState> {
     return this.runFullPipeline(command, 'revoke_credential');
+  }
+
+  async revokeCredentialV2(command: RevokeCredentialV2Command): Promise<OperationState> {
+    return this.runFullPipelineRevokeV2(command);
   }
 
   // ---------- interactive two-phase flow ----------
@@ -546,6 +557,103 @@ export class SorobanStellarGateway implements StellarGateway {
       schemaMatches,
       digestMatches,
       revokedLedger,
+      revokedReasonHash: toHexString(record.revoked_reason_hash),
+    };
+  }
+
+  async verifyReplacementV21(query: {
+    originalPublicId: string;
+    successorPublicId: string;
+    originalPayloadDigest: string;
+    successorPayloadDigest: string;
+    participationId: string;
+    issuerEntityId?: string;
+    subjectEntityId?: string;
+    eventEntityId?: string;
+    actorAddress?: string;
+  }): Promise<ChainReplacementVerificationV21> {
+    const actorAddress =
+      query.actorAddress?.trim() ||
+      this.config.feePayerAddress ||
+      process.env.STELLAR_TESTNET_OPERATOR_ADDRESS?.trim() ||
+      process.env.STELLAR_TESTNET_ADMIN_ADDRESS?.trim() ||
+      query.originalPublicId;
+
+    const [original, successor] = await Promise.all([
+      this.verifyCredentialV2({
+        publicId: query.originalPublicId,
+        payloadDigest: query.originalPayloadDigest,
+        participationId: query.participationId,
+        familyCode: 101,
+        issuerEntityId: query.issuerEntityId,
+        subjectEntityId: query.subjectEntityId,
+        eventEntityId: query.eventEntityId,
+        actorAddress,
+      }),
+      this.verifyCredentialV2({
+        publicId: query.successorPublicId,
+        payloadDigest: query.successorPayloadDigest,
+        participationId: query.participationId,
+        familyCode: 101,
+        issuerEntityId: query.issuerEntityId,
+        subjectEntityId: query.subjectEntityId,
+        eventEntityId: query.eventEntityId,
+        actorAddress,
+      }),
+    ]);
+
+    const originalIdHex = computeV2CredentialIdHex(query.originalPublicId);
+    const successorIdHex = computeV2CredentialIdHex(query.successorPublicId);
+
+    const [forwardRaw, reverseRaw] = await Promise.all([
+      this.transport.readback({
+        contractId: this.config.credentialRegistryContractId,
+        method: 'get_successor',
+        args: [bytes32(originalIdHex)],
+        actorAddress,
+      }),
+      this.transport.readback({
+        contractId: this.config.credentialRegistryContractId,
+        method: 'get_predecessor',
+        args: [bytes32(successorIdHex)],
+        actorAddress,
+      }),
+    ]);
+
+    const forwardHex = toHexString(forwardRaw);
+    const reverseHex = toHexString(reverseRaw);
+
+    const forwardLinkMatches = Boolean(
+      forwardHex && compareDigests32ByteForByte(successorIdHex, forwardHex)
+    );
+    const reverseLinkMatches = Boolean(
+      reverseHex && compareDigests32ByteForByte(originalIdHex, reverseHex)
+    );
+
+    const originalWithLinks: ChainVerificationV2 = {
+      ...original,
+      successorIdHex: forwardHex,
+    };
+    const successorWithLinks: ChainVerificationV2 = {
+      ...successor,
+      predecessorIdHex: reverseHex,
+    };
+
+    return {
+      matches: Boolean(
+        original.exists &&
+          !original.revoked &&
+          original.matches &&
+          successor.exists &&
+          !successor.revoked &&
+          successor.matches &&
+          forwardLinkMatches &&
+          reverseLinkMatches
+      ),
+      original: originalWithLinks,
+      successor: successorWithLinks,
+      forwardLinkMatches,
+      reverseLinkMatches,
     };
   }
 
@@ -720,6 +828,7 @@ export class SorobanStellarGateway implements StellarGateway {
     });
 
     const expected: StoredOperation['intent']['expected'] = {
+      contractId: this.config.credentialRegistryContractId,
       credentialId: credentialIdHex,
       issuerId: issuerIdHex,
       subjectId: subjectIdHex,
@@ -751,6 +860,7 @@ export class SorobanStellarGateway implements StellarGateway {
           prepared: null,
           signed: null,
           expected,
+          context: command.context,
         },
       });
       return state;
@@ -784,6 +894,7 @@ export class SorobanStellarGateway implements StellarGateway {
             prepared: null,
             signed: null,
             expected,
+            context: command.context,
           },
         });
         return state2;
@@ -821,6 +932,7 @@ export class SorobanStellarGateway implements StellarGateway {
         prepared,
         signed: null,
         expected,
+        context: command.context,
       },
     });
     return state;
@@ -831,12 +943,429 @@ export class SorobanStellarGateway implements StellarGateway {
   }
 
   private async fingerprintOfV2Command(command: IssueCredentialV2Command): Promise<string> {
-    const commandWithoutId = { ...command } as { idempotencyKey?: unknown };
+    const commandWithoutId = { ...command } as { idempotencyKey?: unknown; context?: unknown };
     delete commandWithoutId.idempotencyKey;
+    delete commandWithoutId.context;
     return this.canonicalHash.hashDocument('culturago.fingerprint.v1', {
       kind: 'issue_credential_v2',
       command: commandWithoutId,
     });
+  }
+
+  private async reconcileOrSignExisting(
+    existing: StoredOperation,
+    expectedFingerprint: string
+  ): Promise<OperationState> {
+    if (existing.intent.fingerprint !== expectedFingerprint) {
+      throw domainError(
+        'ALREADY_EXISTS',
+        'idempotency key reused with a different payload'
+      );
+    }
+
+    if (existing.state.phase === 'confirmed' || existing.state.phase === 'failed_terminal') {
+      return existing.state;
+    }
+
+    if (
+      existing.state.txHash &&
+      (existing.state.phase === 'submitted' ||
+        existing.state.phase === 'confirming' ||
+        existing.state.phase === 'unknown' ||
+        existing.state.phase === 'restoring' ||
+        existing.state.phase === 'failed_retryable')
+    ) {
+      const prevTxHash = existing.state.txHash;
+      const pollStatus = await this.transport.pollTransaction(prevTxHash);
+      this.log.info('v21_retry_check_existing_tx', {
+        operationId: existing.state.operationId,
+        txHash: prevTxHash,
+        status: pollStatus.status,
+      });
+
+      if (pollStatus.status === 'SUCCESS') {
+        if (pollStatus.ledger === null || pollStatus.ledger === undefined) {
+          this.markUnknown(existing);
+          existing.state.errorCode = 'MISSING_LEDGER';
+          await this.store.save(existing);
+          return existing.state;
+        }
+        existing.state.ledger = pollStatus.ledger;
+        const ok = await this.readbackMatches(existing);
+        existing.state.phase = ok ? 'confirmed' : 'failed_terminal';
+        existing.state.errorCode = ok ? null : 'READBACK_MISMATCH';
+        await this.store.save(existing);
+        return existing.state;
+      }
+
+      if (pollStatus.status === 'FAILED') {
+        existing.state.phase = 'failed_terminal';
+        existing.state.errorCode = pollStatus.contractError ?? 'CONTRACT_FAILED';
+        existing.nextRetryAt = null;
+        await this.store.save(existing);
+        return existing.state;
+      }
+
+      if (pollStatus.status === 'PENDING') {
+        this.markUnknown(existing);
+        await this.store.save(existing);
+        return existing.state;
+      }
+
+      // NOT_FOUND: check on-chain readback before re-submitting
+      const alreadyOnChain = await this.readbackMatches(existing);
+      if (alreadyOnChain) {
+        existing.state.phase = 'confirmed';
+        existing.state.errorCode = null;
+        await this.store.save(existing);
+        return existing.state;
+      }
+
+      if (existing.intent.signed) {
+        const { txHash } = await this.transport.submit(existing.intent.signed.signedXdr);
+        existing.state.txHash = txHash;
+        existing.state.phase = 'submitted';
+        await this.store.save(existing);
+        return this.pollAndConfirm(existing);
+      }
+    }
+
+    if (existing.state.phase === 'signed' && existing.intent.signed) {
+      return this.submitSigned(
+        existing.state.operationId,
+        existing.intent.signed.signedXdr,
+        existing.intent.signed.signerAddress
+      );
+    }
+
+    if (existing.state.phase === 'awaiting_signature') {
+      if (!this.signer) {
+        throw domainError('UNAUTHORIZED', 'no signer configured');
+      }
+      const payload = await this.getPreparedPayload(existing.state.operationId);
+      const signed = await this.signer.sign(payload);
+      return this.submitSigned(
+        existing.state.operationId,
+        signed.signedXdr,
+        signed.signerAddress
+      );
+    }
+
+    return existing.state;
+  }
+
+  private async runFullPipelineReplaceV21(
+    command: ReplaceCredentialV21Command
+  ): Promise<OperationState> {
+    if (!this.signer) {
+      throw domainError('UNAUTHORIZED', 'no signer configured for V2.1 replacement');
+    }
+    assertHex32(command.originalPayloadDigest, 'originalPayloadDigest');
+    assertHex32(command.successorPayloadDigest, 'successorPayloadDigest');
+
+    const idempotencyKey =
+      command.idempotencyKey?.trim() || `replace_v21:${command.originalPublicId}`;
+    const commandForFp = { ...command } as { idempotencyKey?: unknown; context?: unknown };
+    delete commandForFp.idempotencyKey;
+    delete commandForFp.context;
+    const fingerprint = await this.canonicalHash.hashDocument('culturago.fingerprint.v1', {
+      kind: 'replace_credential_v21',
+      command: commandForFp,
+    });
+
+    const existing = await this.store.findByIdempotencyKey(idempotencyKey);
+    if (existing) {
+      return this.reconcileOrSignExisting(existing, fingerprint);
+    }
+
+    const originalIdHex = computeV2CredentialIdHex(command.originalPublicId);
+    const successorIdHex = computeV2CredentialIdHex(command.successorPublicId);
+    const issuerIdHex = computeV2EntityIdHex(command.issuerEntityId);
+    const subjectIdHex = computeV2EntityIdHex(command.subjectEntityId);
+    const eventIdHex = computeV2EntityIdHex(command.eventEntityId);
+    const scopeIdHex = computeV2ScopeIdHex(command.familyCode, command.participationId);
+
+    const contractCall: ContractCallSpec = {
+      contractId: this.config.credentialRegistryContractId,
+      method: 'replace_credential',
+      args: [
+        addr(command.actorAddress),
+        bytes32(originalIdHex),
+        bytes32(successorIdHex),
+        bytes32(command.successorPayloadDigest),
+      ],
+      actorAddress: command.actorAddress,
+      feePayerAddress: this.config.feePayerAddress ?? undefined,
+    };
+
+    const expected: StoredOperation['intent']['expected'] = {
+      contractId: this.config.credentialRegistryContractId,
+      credentialId: successorIdHex,
+      originalCredentialId: originalIdHex,
+      successorCredentialId: successorIdHex,
+      metadataHash: command.originalPayloadDigest,
+      successorMetadataHash: command.successorPayloadDigest,
+      issuerId: issuerIdHex,
+      subjectId: subjectIdHex,
+      eventId: eventIdHex,
+      credentialType: command.familyCode,
+      scopeId: scopeIdHex,
+      hashSchema: V2_CONTRACT_HASH_SCHEMA,
+      issuedBy: command.actorAddress,
+      revoked: false,
+    };
+
+    const sim = await this.transport.simulate(contractCall);
+    const operationId = this.newId();
+
+    if (sim.contractError) {
+      const state: OperationState = {
+        operationId,
+        idempotencyKey,
+        phase: 'failed_terminal',
+        txHash: null,
+        ledger: null,
+        errorCode: sim.contractError,
+      };
+      await this.store.create({
+        state,
+        intent: {
+          kind: 'replace_credential',
+          actorAddress: command.actorAddress,
+          fingerprint,
+          subjectKey: successorIdHex,
+          prepared: null,
+          signed: null,
+          expected,
+          context: command.context,
+        },
+      });
+      return state;
+    }
+
+    let unsignedXdr = sim.preparedXdr;
+    let preparedAtLedger = sim.latestLedger;
+    let phase: OperationState['phase'] = sim.needsRestore ? 'restoring' : 'awaiting_signature';
+
+    if (sim.needsRestore && this.config.feePayerSecret) {
+      const signedRestore = this.signWithFeePayer(unsignedXdr);
+      const { txHash } = await this.transport.submit(signedRestore);
+      await this.waitForSuccess(txHash);
+      const sim2 = await this.transport.simulate(contractCall);
+      if (sim2.contractError) {
+        const state2: OperationState = {
+          operationId,
+          idempotencyKey,
+          phase: 'failed_terminal',
+          txHash,
+          ledger: null,
+          errorCode: sim2.contractError,
+        };
+        await this.store.create({
+          state: state2,
+          intent: {
+            kind: 'replace_credential',
+            actorAddress: command.actorAddress,
+            fingerprint,
+            subjectKey: successorIdHex,
+            prepared: null,
+            signed: null,
+            expected,
+            context: command.context,
+          },
+        });
+        return state2;
+      }
+      if (sim2.needsRestore) {
+        throw domainError('INVALID_STATE_TRANSITION', 'restore did not clear TTL requirement');
+      }
+      unsignedXdr = sim2.preparedXdr;
+      preparedAtLedger = sim2.latestLedger;
+      phase = 'awaiting_signature';
+    }
+
+    const prepared = {
+      operationId,
+      networkPassphrase: this.config.networkPassphrase,
+      unsignedXdr,
+      preparedAtLedger,
+      intentFingerprint: fingerprint,
+    };
+    const preparedState: OperationState = {
+      operationId,
+      idempotencyKey,
+      phase,
+      txHash: null,
+      ledger: null,
+      errorCode: null,
+    };
+    await this.store.create({
+      state: preparedState,
+      intent: {
+        kind: 'replace_credential',
+        actorAddress: command.actorAddress,
+        fingerprint,
+        subjectKey: successorIdHex,
+        prepared,
+        signed: null,
+        expected,
+        context: command.context,
+      },
+    });
+
+    if (preparedState.phase !== 'awaiting_signature') return preparedState;
+    const payload = await this.getPreparedPayload(preparedState.operationId);
+    const signed = await this.signer.sign(payload);
+    return this.submitSigned(preparedState.operationId, signed.signedXdr, signed.signerAddress);
+  }
+
+  private async runFullPipelineRevokeV2(
+    command: RevokeCredentialV2Command
+  ): Promise<OperationState> {
+    if (!this.signer) {
+      throw domainError('UNAUTHORIZED', 'no signer configured for V2/V2.1 revocation');
+    }
+    if (command.reasonHash !== null) {
+      assertHex32(command.reasonHash, 'reasonHash');
+    }
+
+    const idempotencyKey =
+      command.idempotencyKey?.trim() || `revoke_v21:${command.publicId}`;
+    const commandForFp = { ...command } as { idempotencyKey?: unknown; context?: unknown };
+    delete commandForFp.idempotencyKey;
+    delete commandForFp.context;
+    const fingerprint = await this.canonicalHash.hashDocument('culturago.fingerprint.v1', {
+      kind: 'revoke_credential_v2',
+      command: commandForFp,
+    });
+
+    const existing = await this.store.findByIdempotencyKey(idempotencyKey);
+    if (existing) {
+      return this.reconcileOrSignExisting(existing, fingerprint);
+    }
+
+    const credentialIdHex = computeV2CredentialIdHex(command.publicId);
+    const contractCall: ContractCallSpec = {
+      contractId: this.config.credentialRegistryContractId,
+      method: 'revoke_credential',
+      args: [
+        addr(command.actorAddress),
+        bytes32(credentialIdHex),
+        { kind: 'optional_bytes32', hex: command.reasonHash },
+      ],
+      actorAddress: command.actorAddress,
+      feePayerAddress: this.config.feePayerAddress ?? undefined,
+    };
+
+    const expected: StoredOperation['intent']['expected'] = {
+      contractId: this.config.credentialRegistryContractId,
+      credentialId: credentialIdHex,
+      revoked: true,
+      revokedReasonHash: command.reasonHash,
+    };
+
+    const sim = await this.transport.simulate(contractCall);
+    const operationId = this.newId();
+
+    if (sim.contractError) {
+      const state: OperationState = {
+        operationId,
+        idempotencyKey,
+        phase: 'failed_terminal',
+        txHash: null,
+        ledger: null,
+        errorCode: sim.contractError,
+      };
+      await this.store.create({
+        state,
+        intent: {
+          kind: 'revoke_credential',
+          actorAddress: command.actorAddress,
+          fingerprint,
+          subjectKey: credentialIdHex,
+          prepared: null,
+          signed: null,
+          expected,
+          context: command.context,
+        },
+      });
+      return state;
+    }
+
+    let unsignedXdr = sim.preparedXdr;
+    let preparedAtLedger = sim.latestLedger;
+    let phase: OperationState['phase'] = sim.needsRestore ? 'restoring' : 'awaiting_signature';
+
+    if (sim.needsRestore && this.config.feePayerSecret) {
+      const signedRestore = this.signWithFeePayer(unsignedXdr);
+      const { txHash } = await this.transport.submit(signedRestore);
+      await this.waitForSuccess(txHash);
+      const sim2 = await this.transport.simulate(contractCall);
+      if (sim2.contractError) {
+        const state2: OperationState = {
+          operationId,
+          idempotencyKey,
+          phase: 'failed_terminal',
+          txHash,
+          ledger: null,
+          errorCode: sim2.contractError,
+        };
+        await this.store.create({
+          state: state2,
+          intent: {
+            kind: 'revoke_credential',
+            actorAddress: command.actorAddress,
+            fingerprint,
+            subjectKey: credentialIdHex,
+            prepared: null,
+            signed: null,
+            expected,
+            context: command.context,
+          },
+        });
+        return state2;
+      }
+      if (sim2.needsRestore) {
+        throw domainError('INVALID_STATE_TRANSITION', 'restore did not clear TTL requirement');
+      }
+      unsignedXdr = sim2.preparedXdr;
+      preparedAtLedger = sim2.latestLedger;
+      phase = 'awaiting_signature';
+    }
+
+    const prepared = {
+      operationId,
+      networkPassphrase: this.config.networkPassphrase,
+      unsignedXdr,
+      preparedAtLedger,
+      intentFingerprint: fingerprint,
+    };
+    const preparedState: OperationState = {
+      operationId,
+      idempotencyKey,
+      phase,
+      txHash: null,
+      ledger: null,
+      errorCode: null,
+    };
+    await this.store.create({
+      state: preparedState,
+      intent: {
+        kind: 'revoke_credential',
+        actorAddress: command.actorAddress,
+        fingerprint,
+        subjectKey: credentialIdHex,
+        prepared,
+        signed: null,
+        expected,
+        context: command.context,
+      },
+    });
+
+    if (preparedState.phase !== 'awaiting_signature') return preparedState;
+    const payload = await this.getPreparedPayload(preparedState.operationId);
+    const signed = await this.signer.sign(payload);
+    return this.submitSigned(preparedState.operationId, signed.signedXdr, signed.signerAddress);
   }
 
   private async runFullPipeline(
@@ -1049,7 +1578,17 @@ export class SorobanStellarGateway implements StellarGateway {
     return op.state;
   }
 
+  private targetContractIdFor(op: StoredOperation): string {
+    if (op.intent.expected?.contractId) {
+      return op.intent.expected.contractId;
+    }
+    return op.intent.kind === 'register_entity'
+      ? this.config.entityRegistryContractId
+      : this.config.credentialRegistryContractId;
+  }
+
   private async readbackMatches(op: StoredOperation): Promise<boolean> {
+    const targetContractId = this.targetContractIdFor(op);
     const raw = await this.transport.readback(this.readbackSpecFor(op));
     if (raw === null) return false;
 
@@ -1068,7 +1607,7 @@ export class SorobanStellarGateway implements StellarGateway {
         if (!recordOk) return false;
         if (op.intent.expected.scopeId !== undefined) {
           const scopeRaw = await this.transport.readback({
-            contractId: this.config.credentialRegistryContractId,
+            contractId: targetContractId,
             method: 'get_v2_scope',
             args: [bytes32(op.intent.subjectKey)],
             actorAddress: op.intent.actorAddress,
@@ -1078,6 +1617,98 @@ export class SorobanStellarGateway implements StellarGateway {
             scopeRaw === null ||
             !compareDigests32ByteForByte(
               op.intent.expected.scopeId,
+              scopeRaw as string | Buffer | Uint8Array
+            )
+          ) {
+            return false;
+          }
+        }
+        return true;
+      }
+      case 'replace_credential': {
+        const exp = op.intent.expected;
+        if (
+          !exp ||
+          !exp.originalCredentialId ||
+          !exp.successorCredentialId ||
+          !exp.successorMetadataHash
+        ) {
+          return false;
+        }
+        const successorOk = credentialRecordMatches(
+          raw,
+          {
+            credentialId: exp.successorCredentialId,
+            issuerId: exp.issuerId,
+            subjectId: exp.subjectId,
+            eventId: exp.eventId,
+            credentialType: exp.credentialType,
+            metadataHash: exp.successorMetadataHash,
+            hashSchema: exp.hashSchema,
+            issuedBy: exp.issuedBy,
+            revoked: false,
+          },
+          op.state.ledger,
+          'issue_credential'
+        );
+        if (!successorOk) return false;
+
+        const [origRaw, forwardRaw, reverseRaw, scopeRaw] = await Promise.all([
+          this.transport.readback({
+            contractId: targetContractId,
+            method: 'get_credential',
+            args: [bytes32(exp.originalCredentialId)],
+            actorAddress: op.intent.actorAddress,
+            feePayerAddress: this.config.feePayerAddress ?? undefined,
+          }),
+          this.transport.readback({
+            contractId: targetContractId,
+            method: 'get_successor',
+            args: [bytes32(exp.originalCredentialId)],
+            actorAddress: op.intent.actorAddress,
+            feePayerAddress: this.config.feePayerAddress ?? undefined,
+          }),
+          this.transport.readback({
+            contractId: targetContractId,
+            method: 'get_predecessor',
+            args: [bytes32(exp.successorCredentialId)],
+            actorAddress: op.intent.actorAddress,
+            feePayerAddress: this.config.feePayerAddress ?? undefined,
+          }),
+          this.transport.readback({
+            contractId: targetContractId,
+            method: 'get_v2_scope',
+            args: [bytes32(exp.successorCredentialId)],
+            actorAddress: op.intent.actorAddress,
+            feePayerAddress: this.config.feePayerAddress ?? undefined,
+          }),
+        ]);
+
+        if (!origRaw || typeof origRaw !== 'object') return false;
+        const origRecord = origRaw as Record<string, unknown>;
+        if (toBool(origRecord.revoked) !== false) return false;
+        if (
+          exp.metadataHash &&
+          !compareDigests32ByteForByte(
+            exp.metadataHash,
+            origRecord.metadata_hash as string | Buffer | Uint8Array | null | undefined
+          )
+        ) {
+          return false;
+        }
+        const forwardHex = toHexString(forwardRaw);
+        const reverseHex = toHexString(reverseRaw);
+        if (!forwardHex || !compareDigests32ByteForByte(exp.successorCredentialId, forwardHex)) {
+          return false;
+        }
+        if (!reverseHex || !compareDigests32ByteForByte(exp.originalCredentialId, reverseHex)) {
+          return false;
+        }
+        if (exp.scopeId !== undefined) {
+          if (
+            scopeRaw === null ||
+            !compareDigests32ByteForByte(
+              exp.scopeId,
               scopeRaw as string | Buffer | Uint8Array
             )
           ) {
@@ -1099,10 +1730,7 @@ export class SorobanStellarGateway implements StellarGateway {
 
   private readbackSpecFor(op: StoredOperation): ContractCallSpec {
     // Rebuilt from the stored intent; args were validated at prepare time.
-    const contractId =
-      op.intent.kind === 'register_entity'
-        ? this.config.entityRegistryContractId
-        : this.config.credentialRegistryContractId;
+    const contractId = this.targetContractIdFor(op);
 
     if (op.intent.kind === 'register_entity') {
       const expected = op.intent.expected;

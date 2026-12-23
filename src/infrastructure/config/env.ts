@@ -8,6 +8,7 @@ export interface CulturaGoConfig {
   stellarRpcUrl: string | null;
   entityRegistryContractId: string | null;
   credentialRegistryContractId: string | null;
+  credentialRegistryV21ContractId?: string | null;
   stellarExplorerBase: string | null;
 }
 
@@ -73,6 +74,7 @@ export function getPublicConfig(): CulturaGoConfig {
     stellarRpcUrl: read('NEXT_PUBLIC_STELLAR_RPC_URL'),
     entityRegistryContractId: read('NEXT_PUBLIC_ENTITY_REGISTRY_CONTRACT_ID'),
     credentialRegistryContractId: read('NEXT_PUBLIC_CREDENTIAL_REGISTRY_CONTRACT_ID'),
+    credentialRegistryV21ContractId: read('NEXT_PUBLIC_CREDENTIAL_REGISTRY_V21_CONTRACT_ID'),
     stellarExplorerBase: read('NEXT_PUBLIC_STELLAR_EXPLORER_BASE'),
   };
 
@@ -82,6 +84,7 @@ export function getPublicConfig(): CulturaGoConfig {
       'stellarRpcUrl',
       'entityRegistryContractId',
       'credentialRegistryContractId',
+      'credentialRegistryV21ContractId',
       'stellarExplorerBase',
     ] as const;
     for (const key of stellarKeys) {

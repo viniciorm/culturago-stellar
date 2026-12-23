@@ -52,6 +52,10 @@ function fromRow(row: StellarOperationsRow): StoredOperation {
       prepared: prepared === undefined ? null : prepared,
       signed: signed === undefined ? null : signed,
       expected: (payload.expected as StoredOperation['intent']['expected']) ?? undefined,
+      context:
+        payload.context && typeof payload.context === 'object' && !Array.isArray(payload.context)
+          ? (payload.context as Record<string, unknown>)
+          : undefined,
     },
     attemptCount: row.attempt_count ?? 0,
     nextRetryAt: row.next_retry_at ? new Date(row.next_retry_at) : null,
@@ -66,6 +70,7 @@ function toPayload(record: StoredOperation): unknown {
     prepared: record.intent.prepared,
     signed: record.intent.signed,
     expected: record.intent.expected,
+    ...(record.intent.context !== undefined ? { context: record.intent.context } : {}),
   };
 }
 
@@ -119,7 +124,7 @@ export class PostgreSQLOperationStore implements OperationStore {
   async save(record: StoredOperation): Promise<void> {
     await query(
       `UPDATE stellar_operations SET
-        phase = $2,
+        phase = $2::chain_phase,
         payload = $3,
         subject_key = $4,
         intent_fingerprint = $5,
@@ -133,7 +138,8 @@ export class PostgreSQLOperationStore implements OperationStore {
         next_retry_at = $13,
         claimed_until = NULL,
         claimed_by = NULL
-      WHERE id = $1`,
+      WHERE id = $1
+        AND (phase != 'confirmed' OR $2::chain_phase = 'confirmed')`,
       [
         record.state.operationId,
         record.state.phase,

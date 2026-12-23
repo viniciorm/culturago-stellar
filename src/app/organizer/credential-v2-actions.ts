@@ -194,10 +194,12 @@ export async function listConfirmedParticipationsForOperator(): Promise<
        WHERE c.participation_id = p.id
          AND c.schema_version = 'culturago.credential.v2'
          AND c.status != 'revoked'
+         AND c.replaced_at IS NULL
        ORDER BY c.issued_at DESC NULLS LAST
        LIMIT 1
      ) existing_cred ON true
      WHERE p.state = 'participation_confirmed'
+       AND p.demo_session_id IS NULL
        AND ev.organizer_entity_id IS NOT NULL
        AND ev.organizer_entity_id = ANY($1::uuid[])
        AND se.active = true

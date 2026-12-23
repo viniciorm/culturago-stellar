@@ -64,6 +64,8 @@ export interface IssueCredentialV2Command {
   participationId: string | null;
   /** 32-byte lowercase hex canonical payload_digest (SHA-256 of CULTURAGO\0culturago.credential.v2\0 || canonicalJson). */
   payloadDigest: string;
+  /** Optional durable context persisted in `stellar_operations` prior to network submission. */
+  context?: Record<string, unknown>;
 }
 
 export interface RevokeCredentialCommand {
@@ -72,6 +74,40 @@ export interface RevokeCredentialCommand {
   actorAddress: string;
   credentialId: string;
   reasonHash: string | null;
+}
+
+export interface RevokeCredentialV2Command {
+  idempotencyKey: string;
+  /** On-chain address of the revoker operator, linked to the credential's issuer. */
+  actorAddress: string;
+  /** V2/V2.1 public_id (`cg2_...`), hashed with domain `culturago.credential.v2.id\0`. */
+  publicId: string;
+  /** Optional 32-byte lowercase hex digest of the predefined revocation reason. */
+  reasonHash: string | null;
+  /** Durable context recorded in `stellar_operations` prior to network submission. */
+  context?: Record<string, unknown>;
+}
+
+export interface ReplaceCredentialV21Command {
+  idempotencyKey: string;
+  /** On-chain address of the issuing operator, linked to `issuerEntityId`. */
+  actorAddress: string;
+  /** Original V2.1 public_id (`cg2_...`) being replaced. */
+  originalPublicId: string;
+  /** Pre-assigned successor V2.1 public_id (`cg2_...`). */
+  successorPublicId: string;
+  issuerEntityId: string;
+  subjectEntityId: string;
+  eventEntityId: string;
+  /** V2.1 atomic replacement strictly targets participant (`101`). */
+  familyCode: 101;
+  participationId: string;
+  /** 32-byte lowercase hex digest of the original credential. */
+  originalPayloadDigest: string;
+  /** 32-byte lowercase hex digest of the corrected successor credential. */
+  successorPayloadDigest: string;
+  /** Durable replacement plan recorded in `stellar_operations` prior to submission. */
+  context?: Record<string, unknown>;
 }
 
 export interface ChainVerification {
@@ -97,6 +133,17 @@ export interface ChainVerificationV2 extends ChainVerification {
   schemaMatches?: boolean;
   digestMatches?: boolean;
   revokedLedger?: number | null;
+  revokedReasonHash?: string | null;
+  successorIdHex?: string | null;
+  predecessorIdHex?: string | null;
+}
+
+export interface ChainReplacementVerificationV21 {
+  matches: boolean;
+  original: ChainVerificationV2;
+  successor: ChainVerificationV2;
+  forwardLinkMatches: boolean;
+  reverseLinkMatches: boolean;
 }
 
 /**
@@ -111,7 +158,9 @@ export interface StellarGateway {
   registerEntity(command: RegisterEntityCommand): Promise<OperationState>;
   issueCredential(command: IssueCredentialCommand): Promise<OperationState>;
   issueCredentialV2(command: IssueCredentialV2Command): Promise<OperationState>;
+  replaceCredentialV21?(command: ReplaceCredentialV21Command): Promise<OperationState>;
   revokeCredential(command: RevokeCredentialCommand): Promise<OperationState>;
+  revokeCredentialV2?(command: RevokeCredentialV2Command): Promise<OperationState>;
 
   /** Interactive flow: build intent, simulate, detect restore, prepare. */
   prepareRegisterEntity(command: RegisterEntityCommand): Promise<OperationState>;
@@ -141,6 +190,17 @@ export interface StellarGateway {
     eventEntityId?: string;
     actorAddress?: string;
   }): Promise<ChainVerificationV2>;
+  verifyReplacementV21?(query: {
+    originalPublicId: string;
+    successorPublicId: string;
+    originalPayloadDigest: string;
+    successorPayloadDigest: string;
+    participationId: string;
+    issuerEntityId?: string;
+    subjectEntityId?: string;
+    eventEntityId?: string;
+    actorAddress?: string;
+  }): Promise<ChainReplacementVerificationV21>;
   /**
    * Reconciler: poll + readback for an existing operation that is
    * submitted, confirming, unknown or restoring. Idempotent.

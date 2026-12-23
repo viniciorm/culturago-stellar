@@ -158,7 +158,7 @@ until docker exec culturago-postgres-dev pg_isready -U culturago_dev_app -d cult
 done
 echo "✓ culturago-postgres-dev listo."
 
-echo "=== [6/8] Aplicando Migraciones 0001 -> 0014 en PostgreSQL DEV ==="
+echo "=== [6/8] Aplicando Migraciones 0001 -> 0015 en PostgreSQL DEV ==="
 docker exec -i culturago-postgres-dev psql -v ON_ERROR_STOP=1 -U culturago_dev_app -d culturago_dev -c "
 CREATE TABLE IF NOT EXISTS schema_migrations (
     filename VARCHAR(255) PRIMARY KEY,
