@@ -554,7 +554,8 @@ try {
     qrArtifacts,
     novemberV2Compatibility: novemberChecks,
     screenshots,
-    screenshotDir: SCREENSHOT_DIR,
+    driveWeek3FolderUrl:
+      'https://drive.google.com/drive/folders/10xHPNSae6T8RAwp8lBcvFeNcLd4-VTac',
   };
 
   const masterJson = JSON.stringify(masterEvidence, null, 2);
