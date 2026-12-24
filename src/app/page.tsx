@@ -7,6 +7,7 @@ import { Search, Award, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
 import { PublicLayout } from '../components/PublicLayout';
 import { BrandIsotipo } from '../components/BrandMark';
 import { getPublicEntities } from './actions';
+import { resolvePublicValidatorTarget } from '@/domain/credentials/publicValidator';
 import type { Entity } from '@/domain/types/entities';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -54,8 +55,9 @@ export default function HomePage() {
 
   const handleVerifySubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!verifyCode) return;
-    router.push(`/credencial/${verifyCode.trim()}`);
+    const target = resolvePublicValidatorTarget(verifyCode);
+    if (!target) return;
+    router.push(target);
   };
 
   return (
@@ -126,16 +128,22 @@ export default function HomePage() {
               Verificar Código de Credencial
             </h3>
             <p className="text-xs text-[#171A2C]/65 mt-1 mb-4">
-              Ingresa el código único de la credencial para constatar su autenticidad y anclaje Stellar.
+              Ingresa un código V2 / V2.1 (<span className="font-mono">cg2_...</span>), la URL del QR o un código V1 para consultar su vigencia e integridad en Stellar sin iniciar sesión.
             </p>
           </div>
           <form onSubmit={handleVerifySubmit} className="flex gap-2">
             <Input
-              placeholder="Ej. CRED-FDVC26-DCR-DEMO"
+              data-testid="public-validator-input"
+              placeholder="Ej. cg2_-5piGh6w7-LrIjGr o URL del QR"
               value={verifyCode}
               onChange={(e) => setVerifyCode(e.target.value)}
             />
-            <Button type="submit" variant="accent" className="h-9.5 shrink-0">
+            <Button
+              type="submit"
+              data-testid="public-validator-submit"
+              variant="accent"
+              className="h-9.5 shrink-0"
+            >
               Validar
             </Button>
           </form>

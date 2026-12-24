@@ -6,6 +6,7 @@ import { ArrowLeft, CheckCircle2, XCircle, Clock, Database } from 'lucide-react'
 import { PublicLayout } from '../../../components/PublicLayout';
 import { StellarVerificationLinks } from '../../../components/StellarVerificationLinks';
 import { getPublicCredentialByCode, verifyCredentialOnChainByCode } from '../../actions';
+import { isV2OrV21PublicId } from '@/domain/credentials/publicValidator';
 import type { PopulatedCredential } from '@/domain/types/entities';
 import type { CredentialVerificationResult } from '../../actions';
 import { QRCodeBlock } from '../../../components/ui/QRCodeBlock';
@@ -22,6 +23,11 @@ export default function CredentialValidationPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    if (credentialCode && isV2OrV21PublicId(credentialCode)) {
+      router.replace(`/credentials/${encodeURIComponent(credentialCode.trim())}`);
+      return;
+    }
+
     async function loadCredentialData() {
       try {
         const data = await getPublicCredentialByCode(credentialCode);
@@ -40,7 +46,7 @@ export default function CredentialValidationPage() {
     if (credentialCode) {
       loadCredentialData();
     }
-  }, [credentialCode]);
+  }, [credentialCode, router]);
 
   if (isLoading) {
     return (

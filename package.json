@@ -15,6 +15,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "migrate": "node database/migrate.mjs",
+    "verify:stellar": "node scripts/verify-credential-stellar-cli.mjs",
     "contracts:test": "cargo test --workspace --manifest-path contracts/Cargo.toml",
     "contracts:lint": "cargo fmt --all --check --manifest-path contracts/Cargo.toml && cargo clippy --workspace --all-targets --manifest-path contracts/Cargo.toml",
     "contracts:build": "stellar contract build --manifest-path contracts/Cargo.toml"

@@ -247,17 +247,22 @@ export function createReadOnlyPublicV2Gateway(options?: {
   contractId: string;
   environment: 'testnet' | 'mainnet' | 'demo';
 } {
-  if (!options?.rpcUrlOverride && !options?.contractIdOverride) {
+  if (!options?.rpcUrlOverride) {
     if (testPublicReadGatewayOverride) {
       return {
-        ...testPublicReadGatewayOverride,
+        gateway: testPublicReadGatewayOverride.gateway,
+        contractId:
+          options?.contractIdOverride?.trim() ||
+          testPublicReadGatewayOverride.contractId,
         environment: 'testnet',
       };
     }
     if (testGatewayOverride) {
       return {
         gateway: testGatewayOverride.getStellarGateway(),
-        contractId: testGatewayOverride.getContractId(),
+        contractId:
+          options?.contractIdOverride?.trim() ||
+          testGatewayOverride.getContractId(),
         environment: 'testnet',
       };
     }
