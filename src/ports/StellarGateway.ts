@@ -181,14 +181,16 @@ export interface StellarGateway {
     hashSchema: number;
   }): Promise<ChainVerification>;
   verifyCredentialV2(query: {
-    publicId: string;
-    payloadDigest: string;
+    publicId?: string;
+    credentialIdHexOverride?: string;
+    payloadDigest?: string | null;
     participationId?: string | null;
     familyCode?: V2ContractFamilyCode;
     issuerEntityId?: string;
     subjectEntityId?: string;
     eventEntityId?: string;
     actorAddress?: string;
+    includeV21Lineage?: boolean;
   }): Promise<ChainVerificationV2>;
   verifyReplacementV21?(query: {
     originalPublicId: string;

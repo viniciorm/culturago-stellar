@@ -8,9 +8,9 @@ export async function GET(
 ) {
   const { publicId } = await params;
   const service = new CredentialV2Service();
-  const credential = await service.getCredentialByPublicId(publicId);
+  const exists = await service.credentialExistsByPublicId(publicId);
 
-  if (!credential) {
+  if (!exists) {
     return NextResponse.json({ error: 'not_found', message: `Credential '${publicId}' not found` }, { status: 404 });
   }
 

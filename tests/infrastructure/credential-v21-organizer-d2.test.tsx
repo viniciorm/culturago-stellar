@@ -178,9 +178,10 @@ describe('December 2026 · Week 2 (D2): /organizer V2.1 Workflow, Selector Integ
     if (createdDemoSessionIds.length > 0) {
       await query(
         `DELETE FROM stellar_operations
-         WHERE idempotency_key LIKE 'issue_v21:%'
-            OR idempotency_key LIKE 'replace_v21:%'
-            OR idempotency_key LIKE 'revoke_v21:%'`
+         WHERE (payload->'context'->'issuancePlan'->>'demoSessionId') = ANY($1::text[])
+            OR (payload->'context'->'replacementPlan'->>'demoSessionId') = ANY($1::text[])
+            OR (payload->'context'->'revocationPlan'->>'demoSessionId') = ANY($1::text[])`,
+        [createdDemoSessionIds]
       );
       await query(
         `UPDATE credentials
