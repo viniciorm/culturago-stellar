@@ -108,9 +108,12 @@ export function currentUtcDayKey(nowMs: number = Date.now()): {
     0,
     0
   );
+  const scope = process.env.CULTURAGO_DEMO_DAILY_QUOTA_SCOPE?.trim();
   return {
     utcDay,
-    dailyActorKey: `demo_daily_writes:${utcDay}`,
+    dailyActorKey: scope
+      ? `demo_daily_writes:${scope}:${utcDay}`
+      : `demo_daily_writes:${utcDay}`,
     resetAtMs: nextUtcMidnight,
   };
 }

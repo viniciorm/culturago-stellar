@@ -142,6 +142,7 @@ describe('December 2026 · Week 3 (D3): Public QR, V2/V2.1 Lifecycle & Lineage V
     process.env.CULTURAGO_DEMO_SESSIONS_ENABLED = 'true';
     process.env.CULTURAGO_DEMO_SESSION_WRITE_LIMIT = '10';
     process.env.CULTURAGO_DEMO_DAILY_WRITE_LIMIT = '50';
+    process.env.CULTURAGO_DEMO_DAILY_QUOTA_SCOPE = 'd3-public-suite';
 
     const { dailyActorKey } = currentUtcDayKey();
     await query(
@@ -335,14 +336,19 @@ describe('December 2026 · Week 3 (D3): Public QR, V2/V2.1 Lifecycle & Lineage V
     setCredentialV2GatewayOverrideForTests(null);
     setPublicCredentialV2ReadGatewayOverrideForTests(null);
     setCredentialV21GatewayBundleForTests(null);
+    delete process.env.CULTURAGO_DEMO_DAILY_QUOTA_SCOPE;
 
     if (dbGuardVerified) {
+      await query(
+        `DELETE FROM rate_budget_windows WHERE actor_id LIKE 'demo_daily_writes:d3-public-suite:%'`
+      );
       if (createdDemoSessionIds.length > 0) {
         await query(
           `DELETE FROM stellar_operations
-           WHERE idempotency_key LIKE 'issue_v21:%'
-              OR idempotency_key LIKE 'replace_v21:%'
-              OR idempotency_key LIKE 'revoke_v21:%'`
+           WHERE (payload->'context'->'issuancePlan'->>'demoSessionId') = ANY($1::text[])
+              OR (payload->'context'->'replacementPlan'->>'demoSessionId') = ANY($1::text[])
+              OR (payload->'context'->'revocationPlan'->>'demoSessionId') = ANY($1::text[])`,
+          [createdDemoSessionIds]
         );
         const demoCreds = await query<{ id: string; public_id: string }>(
           `SELECT id, public_id FROM credentials WHERE demo_session_id = ANY($1::uuid[])`,
