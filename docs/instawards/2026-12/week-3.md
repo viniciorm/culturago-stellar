@@ -124,6 +124,8 @@ Habilitar entradas visibles de demostración autoservicio en inicio y `/organize
 
 ## Enlaces y evidencia
 
+- **Pull Request D3 (PR #28):** https://github.com/viniciorm/culturago-stellar/pull/28
+- **CI de la rama D3 (GitHub Actions):** https://github.com/viniciorm/culturago-stellar/actions/workflows/ci.yml?query=branch%3Afeat%2Finstawards-dec-d3-public-verification
 - **Entorno DEV desplegado (validador y fichas públicas):** https://dev.culturago.cl/verify
 - **Checklist del sprint:** [`checklist.md`](checklist.md)
 - **Guía ejecutable de verificación independiente (CLI + RPC + recálculo de huella):** [`independent-verification-guide.md`](independent-verification-guide.md)
