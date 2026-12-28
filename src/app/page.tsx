@@ -3,10 +3,21 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Search, Award, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
+import {
+  Search,
+  Award,
+  ShieldCheck,
+  ArrowRight,
+  Sparkles,
+  FlaskConical,
+  QrCode,
+  GitCompareArrows,
+} from 'lucide-react';
 import { PublicLayout } from '../components/PublicLayout';
 import { BrandIsotipo } from '../components/BrandMark';
 import { getPublicEntities } from './actions';
+import { startDemoOrganizerSessionAction } from './organizer/credential-v21-actions';
+import { isSelfServiceDemoEntryVisible } from '@/domain/credentials/demoEntry';
 import { resolvePublicValidatorTarget } from '@/domain/credentials/publicValidator';
 import type { Entity } from '@/domain/types/entities';
 import { Button } from '../components/ui/Button';
@@ -18,6 +29,7 @@ export default function HomePage() {
   const [verifyCode, setVerifyCode] = useState('');
   const [entities, setEntities] = useState<Entity[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const showSelfServiceDemo = isSelfServiceDemoEntryVisible();
 
   useEffect(() => {
     async function loadEntities() {
@@ -80,11 +92,23 @@ export default function HomePage() {
           CulturaGO es la plataforma de acreditación verificable para artistas, academias, profesoras y proveedores de la cultura. Conectando identidades artísticas con validación blockchain transparente.
         </p>
 
-        <div className="pt-4 flex flex-wrap justify-center gap-4">
+        <div className="pt-4 flex flex-wrap justify-center gap-3 sm:gap-4">
+          {showSelfServiceDemo && (
+            <Link href="/organizer" data-testid="hero-self-service-demo-cta">
+              <Button variant="primary" size="lg">
+                <FlaskConical className="w-4 h-4 mr-2 shrink-0" />
+                Probar Demo Testnet (Sin invitación)
+                <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
+              </Button>
+            </Link>
+          )}
           <Link href="/evento/fdvc-2026">
-            <Button variant="primary" size="lg">
+            <Button
+              variant={showSelfServiceDemo ? 'secondary' : 'primary'}
+              size="lg"
+            >
               Ver Festival FDVC 2026
-              <ArrowRight className="w-4 h-4 ml-2" />
+              {!showSelfServiceDemo && <ArrowRight className="w-4 h-4 ml-2" />}
             </Button>
           </Link>
           <a href="#verify-section">
@@ -94,6 +118,113 @@ export default function HomePage() {
           </a>
         </div>
       </section>
+
+      {/* Self-Service Stellar Testnet Demo Entry Card (Evaluator Discovery) */}
+      {showSelfServiceDemo && (
+        <section
+          aria-labelledby="self-service-demo-heading"
+          data-testid="home-self-service-demo-card"
+          className="max-w-4xl mx-auto pb-6"
+        >
+          <div className="bg-white border-2 border-[#5B3FD0]/25 rounded-2xl overflow-hidden shadow-md relative">
+            <div className="h-1.5 bg-linear-to-r from-[#5B3FD0] via-[#E65378] to-[#20B7A6]" />
+
+            <div className="p-5 sm:p-8 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                <div className="space-y-2">
+                  <div className="inline-flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#5B3FD0]/10 border border-[#5B3FD0]/25 text-xs font-semibold text-[#5B3FD0]">
+                      <FlaskConical className="w-3.5 h-3.5 shrink-0" />
+                      Demo Autoservicio · Stellar Testnet V2.1
+                    </span>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#20B7A6]/12 border border-[#20B7A6]/30 text-[11px] font-semibold text-[#117A6E]">
+                      Sin invitación · Sin passkey · Sesión aislada
+                    </span>
+                  </div>
+
+                  <h2
+                    id="self-service-demo-heading"
+                    className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[#171A2C]"
+                  >
+                    ¿Evaluando CulturaGO? Empieza aquí el recorrido en Stellar Testnet
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#171A2C]/75 max-w-2xl leading-relaxed">
+                    Cualquier evaluador puede iniciar su propia sesión sintética aislada sin código de invitación, passkey ni asistencia del equipo, firmar operaciones reales sobre Soroban V2.1 y comprobar el resultado escaneando o abriendo el QR original sin iniciar sesión.
+                  </p>
+                </div>
+
+                <div className="hidden sm:flex w-11 h-11 rounded-xl bg-[#F7F4ED] border border-[#171A2C]/10 items-center justify-center shrink-0">
+                  <BrandIsotipo variant="color" className="w-6 h-6" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-left">
+                <div className="rounded-xl bg-[#F7F4ED]/80 border border-[#171A2C]/10 p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5B3FD0]">
+                    <QrCode className="w-4 h-4 shrink-0" />
+                    Paso 1 · Emitir A
+                  </div>
+                  <p className="text-xs text-[#171A2C]/80 leading-relaxed">
+                    Inicia tu sesión de demo, emite una credencial sintética <strong>A</strong> en Testnet y guarda o descarga su código QR original en ese momento.
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#F7F4ED]/80 border border-[#171A2C]/10 p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E65378]">
+                    <GitCompareArrows className="w-4 h-4 shrink-0" />
+                    Paso 2 · Reemplazar y revocar
+                  </div>
+                  <p className="text-xs text-[#171A2C]/80 leading-relaxed">
+                    Desde el panel, reemplaza atómicamente <strong>A → B</strong> con un preajuste cerrado y luego revoca la sucesora <strong>B</strong> en Soroban.
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#F7F4ED]/80 border border-[#171A2C]/10 p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#148F81]">
+                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    Paso 3 · Abrir QR sin sesión
+                  </div>
+                  <p className="text-xs text-[#171A2C]/80 leading-relaxed">
+                    Abre el QR original guardado de <strong>A</strong> en ventana privada u otro navegador: verás <strong>A reemplazada</strong> y <strong>B revocada</strong> desde Stellar.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <form action={startDemoOrganizerSessionAction}>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="md"
+                    data-testid="home-start-demo-session-button"
+                  >
+                    Iniciar sesión de demo ahora
+                    <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
+                  </Button>
+                </form>
+
+                <Link
+                  href="/organizer"
+                  data-testid="home-open-organizer-demo-link"
+                >
+                  <Button type="button" variant="secondary" size="md">
+                    Abrir entrada en /organizer
+                  </Button>
+                </Link>
+
+                <Link
+                  href="/verify"
+                  data-testid="home-open-validator-link"
+                >
+                  <Button type="button" variant="ghost" size="md">
+                    Ir al validador público QR (/verify)
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Quick Search & Verification Section */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto py-8">

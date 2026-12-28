@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   startAuthentication,
@@ -8,6 +9,7 @@ import {
   type PublicKeyCredentialRequestOptionsJSON,
   type PublicKeyCredentialCreationOptionsJSON,
 } from '@simplewebauthn/browser';
+import { isSelfServiceDemoEntryVisible } from '@/domain/credentials/demoEntry';
 import type { CulturaGoEnvironment } from '@/infrastructure/config/env';
 
 function hasError(value: unknown): value is { error: string } {
@@ -131,10 +133,32 @@ export default function LoginClient({ env }: LoginClientProps) {
     }
   }
 
+  const showSelfServiceDemo = isSelfServiceDemoEntryVisible();
+
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#FCFBF7] text-[#1C1A17] p-4">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#F7F4ED] text-[#171A2C] p-4">
       <div className="max-w-md w-full space-y-6">
-        <h2 className="font-serif text-2xl font-bold text-center">Acceder con passkey</h2>
+        {showSelfServiceDemo && (
+          <div
+            data-testid="login-self-service-demo-callout"
+            className="rounded-xl bg-white border-2 border-[#5B3FD0]/25 p-4 space-y-2 shadow-xs"
+          >
+            <div className="text-xs font-bold uppercase tracking-wider text-[#5B3FD0]">
+              Demo Autoservicio en Stellar Testnet
+            </div>
+            <p className="text-xs text-[#171A2C]/80 leading-relaxed">
+              ¿Estás evaluando la demo V2.1? No necesitas código de invitación ni passkey: puedes iniciar una sesión sintética aislada directamente en el panel del organizador.
+            </p>
+            <Link
+              href="/organizer"
+              className="inline-flex items-center text-xs font-semibold text-[#5B3FD0] hover:text-[#4B31B6] underline"
+            >
+              Ir a /organizer (Iniciar demo sin invitación ni passkey) →
+            </Link>
+          </div>
+        )}
+
+        <h2 className="font-sans text-2xl font-bold text-center">Acceder con passkey</h2>
         <p className="text-sm text-stone-500 text-center">
           {env === 'testnet'
             ? 'Entorno Testnet: inicio de sesión con WebAuthn.'

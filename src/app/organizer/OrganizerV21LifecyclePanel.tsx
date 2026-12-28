@@ -124,6 +124,86 @@ export default function OrganizerV21LifecyclePanel({
   const [lifecycleResult, setLifecycleResult] =
     useState<LifecycleConfirmedResult | null>(null);
 
+  // --- Server-side Cross-Session Ownership & Lifecycle Probe (Evaluator Verification) ---
+  const [probeTargetPublicId, setProbeTargetPublicId] = useState<string>('');
+  const [isProbingServer, startProbeTransition] = useTransition();
+  const [probeServerOutcome, setProbeServerOutcome] = useState<{
+    attemptedOperation: 'replace' | 'revoke';
+    targetPublicId: string;
+    ok: boolean;
+    code: string;
+    message: string;
+    quotaText: string;
+  } | null>(null);
+
+  const handleServerIsolationProbe = (operation: 'replace' | 'revoke') => {
+    const targetId = probeTargetPublicId.trim();
+    if (!targetId) return;
+    setProbeServerOutcome(null);
+
+    startProbeTransition(async () => {
+      if (operation === 'replace') {
+        const res = await submitReplaceV21UiAction({
+          publicId: targetId,
+          presetId: V21_REPLACEMENT_PRESETS[0].id,
+        });
+        if (!res.ok) {
+          const nextQuota = res.quota ?? snapshot.quota;
+          if (res.quota) {
+            setSnapshot((prev) => ({ ...prev, quota: res.quota! }));
+          }
+          setProbeServerOutcome({
+            attemptedOperation: 'replace',
+            targetPublicId: targetId,
+            ok: false,
+            code: res.code,
+            message: res.message,
+            quotaText: `${nextQuota.sessionUsed} / ${nextQuota.sessionLimit} usadas (${nextQuota.sessionRemaining} restantes)`,
+          });
+          return;
+        }
+        setSnapshot(res.snapshot);
+        setProbeServerOutcome({
+          attemptedOperation: 'replace',
+          targetPublicId: targetId,
+          ok: true,
+          code: 'CONFIRMED',
+          message: `Operación permitida en tu propia sesión (${res.result.original.publicId} → ${res.result.successor.publicId})`,
+          quotaText: `${res.snapshot.quota.sessionUsed} / ${res.snapshot.quota.sessionLimit} usadas (${res.snapshot.quota.sessionRemaining} restantes)`,
+        });
+      } else {
+        const res = await submitRevokeV21UiAction({
+          publicId: targetId,
+          reasonPresetId: V21_REVOCATION_PRESETS[0].id,
+        });
+        if (!res.ok) {
+          const nextQuota = res.quota ?? snapshot.quota;
+          if (res.quota) {
+            setSnapshot((prev) => ({ ...prev, quota: res.quota! }));
+          }
+          setProbeServerOutcome({
+            attemptedOperation: 'revoke',
+            targetPublicId: targetId,
+            ok: false,
+            code: res.code,
+            message: res.message,
+            quotaText: `${nextQuota.sessionUsed} / ${nextQuota.sessionLimit} usadas (${nextQuota.sessionRemaining} restantes)`,
+          });
+          return;
+        }
+        setSnapshot(res.snapshot);
+        setProbeServerOutcome({
+          attemptedOperation: 'revoke',
+          targetPublicId: targetId,
+          ok: true,
+          code: 'CONFIRMED',
+          message: `Operación permitida en tu propia sesión (${res.result.credential.publicId} revocada)`,
+          quotaText: `${res.snapshot.quota.sessionUsed} / ${res.snapshot.quota.sessionLimit} usadas (${res.snapshot.quota.sessionRemaining} restantes)`,
+        });
+      }
+    });
+  };
+
   const handleSelectCredentialChange = (nextPublicId: string) => {
     setRawSelectedPublicId(nextPublicId);
     setLifecycleError(null);
@@ -166,13 +246,16 @@ export default function OrganizerV21LifecyclePanel({
       return;
     }
 
-    startIssueTransition(async () => {
+        startIssueTransition(async () => {
       try {
         const res = await submitIssueV21UiAction({
           participationId: domParticipationId,
           participationMode: issueMode,
         });
         if (!res.ok) {
+          if (res.quota) {
+            setSnapshot((prev) => ({ ...prev, quota: res.quota! }));
+          }
           setIssueError(res.message);
           return;
         }
@@ -237,6 +320,9 @@ export default function OrganizerV21LifecyclePanel({
             expectedOriginalDigest: expectedDigest,
           });
           if (!res.ok) {
+            if (res.quota) {
+              setSnapshot((prev) => ({ ...prev, quota: res.quota! }));
+            }
             setLifecycleError(res.message);
             return;
           }
@@ -270,6 +356,9 @@ export default function OrganizerV21LifecyclePanel({
             expectedOriginalDigest: expectedDigest,
           });
           if (!res.ok) {
+            if (res.quota) {
+              setSnapshot((prev) => ({ ...prev, quota: res.quota! }));
+            }
             setLifecycleError(res.message);
             return;
           }
@@ -293,11 +382,11 @@ export default function OrganizerV21LifecyclePanel({
     quota.dailyRemaining <= 0;
 
   return (
-    <div className="space-y-6" data-testid="d2-organizer-v21-panel">
+    <div className="space-y-6 text-slate-100" data-testid="d2-organizer-v21-panel">
       {/* Demo Controls & Quotas Header */}
       <section
         data-testid="d2-demo-controls-banner"
-        className="bg-slate-900 border border-slate-700 rounded-lg p-5 space-y-3"
+        className="bg-[#171A2C] border border-slate-700 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm"
       >
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
@@ -544,7 +633,7 @@ export default function OrganizerV21LifecyclePanel({
         {issueResult && (
           <div
             data-testid="d2-issue-v21-result"
-            className="p-4 rounded bg-slate-950 border border-emerald-800/70 text-xs space-y-1.5"
+            className="p-4 rounded-xl bg-slate-950 border border-emerald-800/70 text-xs space-y-3"
           >
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="font-semibold text-emerald-300">
@@ -554,28 +643,95 @@ export default function OrganizerV21LifecyclePanel({
                 Confirmada en Stellar · Ledger {issueResult.ledger}
               </span>
             </div>
-            <div className="text-slate-300">
-              Subtítulo: <span className="text-slate-100">{issueResult.credential.displaySubtitle}</span> · Digest verificado (32/32 B):{' '}
-              <code className="font-mono text-slate-400">{issueResult.credential.payloadDigest}</code>
-            </div>
-            {issueResult.txHash && (
-              <div className="text-slate-400 break-all">
-                Tx Hash: <code className="font-mono text-slate-200">{issueResult.txHash}</code>
-                {issueResult.explorerUrl && (
-                  <>
-                    {' · '}
+
+            <div className="flex flex-col sm:flex-row items-start gap-4">
+              <div className="bg-white p-2 rounded-lg border border-slate-700 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/api/credentials/${encodeURIComponent(issueResult.credential.publicId)}/qr`}
+                  alt={`QR original de ${issueResult.credential.publicId}`}
+                  data-testid="d4-issued-qr-image"
+                  className="w-24 h-24"
+                />
+              </div>
+
+              <div className="space-y-2 min-w-0 flex-1">
+                <div className="text-slate-300 break-all">
+                  Subtítulo:{' '}
+                  <span className="text-slate-100">
+                    {issueResult.credential.displaySubtitle}
+                  </span>{' '}
+                  · Digest verificado (32/32 B):{' '}
+                  <code className="font-mono text-slate-400">
+                    {issueResult.credential.payloadDigest}
+                  </code>
+                </div>
+
+                {issueResult.txHash && (
+                  <div className="text-slate-400 break-all">
+                    Tx Hash:{' '}
+                    <code className="font-mono text-slate-200">
+                      {issueResult.txHash}
+                    </code>
+                    {issueResult.explorerUrl && (
+                      <>
+                        {' · '}
+                        <a
+                          href={issueResult.explorerUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-emerald-300 underline"
+                        >
+                          Ver en Stellar Expert
+                        </a>
+                      </>
+                    )}
+                  </div>
+                )}
+
+                <div className="p-2.5 rounded-lg bg-indigo-950/50 border border-indigo-800/70 space-y-1.5">
+                  <div className="font-semibold text-indigo-200">
+                    Guarda ahora el QR original antes de reemplazar o revocar:
+                  </div>
+                  <div className="text-slate-300 break-all">
+                    Destino público sin sesión:{' '}
+                    <code
+                      data-testid="d4-issued-qr-target-url"
+                      className="font-mono text-white"
+                    >
+                      /credentials/{issueResult.credential.publicId}
+                    </code>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
                     <a
-                      href={issueResult.explorerUrl}
+                      href={`/api/credentials/${encodeURIComponent(issueResult.credential.publicId)}/qr?format=png`}
+                      download={`qr-original-${issueResult.credential.publicId}.png`}
+                      data-testid="d4-download-issued-qr-png"
+                      className="px-2.5 py-1 rounded bg-indigo-700 hover:bg-indigo-600 text-white font-medium"
+                    >
+                      Descargar QR original (PNG)
+                    </a>
+                    <a
+                      href={`/api/credentials/${encodeURIComponent(issueResult.credential.publicId)}/qr`}
+                      download={`qr-original-${issueResult.credential.publicId}.svg`}
+                      data-testid="d4-download-issued-qr-svg"
+                      className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100"
+                    >
+                      Descargar QR (SVG)
+                    </a>
+                    <a
+                      href={`/credentials/${encodeURIComponent(issueResult.credential.publicId)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-emerald-300 underline"
+                      data-testid="d4-open-issued-qr-url"
+                      className="px-2.5 py-1 rounded bg-emerald-900/70 hover:bg-emerald-800 border border-emerald-700 text-emerald-100 font-medium"
                     >
-                      Ver en Stellar Expert
+                      Abrir ficha pública del QR ↗
                     </a>
-                  </>
-                )}
+                  </div>
+                </div>
               </div>
-            )}
+            </div>
           </div>
         )}
       </section>
@@ -1020,25 +1176,28 @@ export default function OrganizerV21LifecyclePanel({
                 data-testid="d2-session-credentials-table"
                 className="w-full text-left text-xs border-collapse"
               >
-                <thead>
+                  <thead>
                   <tr className="border-b border-slate-800 text-slate-400">
                     <th className="py-2 pr-3">ID Público</th>
                     <th className="py-2 pr-3">Presentación</th>
                     <th className="py-2 pr-3">Categoría / Subtítulo</th>
                     <th className="py-2 pr-3">Estado</th>
                     <th className="py-2 pr-3">Vínculos V2.1</th>
-                    <th className="py-2">Ledger</th>
+                    <th className="py-2 pr-3">Ledger</th>
+                    <th className="py-2">QR / Ficha pública</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/70">
                   {snapshot.credentials.map((cred) => (
                     <tr key={cred.publicId} className="text-slate-200">
-                      <td className="py-2 pr-3 font-mono">{cred.publicId}</td>
+                      <td className="py-2 pr-3 font-mono whitespace-nowrap">
+                        {cred.publicId}
+                      </td>
                       <td className="py-2 pr-3">
                         {cred.presentationCode ?? 'SINT'} · {cred.subjectDisplayName}
                       </td>
                       <td className="py-2 pr-3">{cred.displaySubtitle}</td>
-                      <td className="py-2 pr-3">
+                      <td className="py-2 pr-3 whitespace-nowrap">
                         {cred.status === 'issued' && (
                           <span className="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-emerald-200">
                             Activa (issued)
@@ -1055,19 +1214,36 @@ export default function OrganizerV21LifecyclePanel({
                           </span>
                         )}
                       </td>
-                      <td className="py-2 pr-3 font-mono text-slate-400">
+                      <td className="py-2 pr-3 font-mono text-slate-400 whitespace-nowrap">
                         {cred.replacedByPublicId
                           ? `→ ${cred.replacedByPublicId}`
                           : cred.replacesPublicId
                             ? `← ${cred.replacesPublicId}`
                             : '—'}
                       </td>
-                      <td className="py-2 font-mono text-slate-300">
+                      <td className="py-2 pr-3 font-mono text-slate-300 whitespace-nowrap">
                         {cred.status === 'revoked'
                           ? cred.revokedLedger ?? cred.issuedLedger ?? '—'
                           : cred.status === 'replaced'
                             ? cred.replacedLedger ?? cred.issuedLedger ?? '—'
                             : cred.issuedLedger ?? '—'}
+                      </td>
+                      <td className="py-2 whitespace-nowrap space-x-2">
+                        <a
+                          href={`/credentials/${encodeURIComponent(cred.publicId)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-indigo-300 hover:text-indigo-200 underline"
+                        >
+                          Ficha ↗
+                        </a>
+                        <a
+                          href={`/api/credentials/${encodeURIComponent(cred.publicId)}/qr?format=png`}
+                          download={`qr-${cred.publicId}.png`}
+                          className="text-emerald-300 hover:text-emerald-200 underline"
+                        >
+                          QR PNG
+                        </a>
                       </td>
                     </tr>
                   ))}
@@ -1077,6 +1253,98 @@ export default function OrganizerV21LifecyclePanel({
           )}
         </div>
       </section>
+
+      {/* Step C (Evaluator Security Check): Server-Side Session Ownership & State Isolation Probe */}
+      {demoSession && (
+        <section className="bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6">
+          <details data-testid="d4-isolation-verifier-details" className="group">
+            <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-200">
+              <span>
+                Verificación en servidor de aislamiento entre sesiones y preservación de cuota ({demoSession.sessionCode})
+              </span>
+              <span className="text-xs font-normal text-indigo-300 group-open:hidden">
+                Desplegar prueba ▾
+              </span>
+              <span className="text-xs font-normal text-slate-400 hidden group-open:inline">
+                Ocultar ▴
+              </span>
+            </summary>
+
+            <div className="mt-3 pt-3 border-t border-slate-800 space-y-3 text-xs">
+              <p className="text-slate-400 leading-relaxed">
+                Pegá el <code className="font-mono text-slate-200">cg2_...</code> de una credencial emitida en otra sesión sintética (ya sea reemplazada, revocada o activa de control) para comprobar que el servidor rechaza la operación con <code className="font-mono text-amber-300">UNAUTHORIZED</code> sin consumir cuota ni alterar su estado en PostgreSQL o Soroban, distinguiéndolo de <code className="font-mono text-rose-300">INVALID_STATE_TRANSITION</code> sobre una credencial ya revocada de esta misma sesión.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  data-testid="d4-isolation-target-public-id"
+                  value={probeTargetPublicId}
+                  onChange={(e) => setProbeTargetPublicId(e.target.value)}
+                  placeholder="Ej. cg2_... de otra sesión demo"
+                  disabled={isProbingServer}
+                  className="flex-1 bg-slate-950 border border-slate-700 rounded px-3 py-2 text-xs sm:text-sm text-slate-100 font-mono"
+                />
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    data-testid="d4-isolation-probe-replace"
+                    disabled={isProbingServer || !probeTargetPublicId.trim()}
+                    onClick={() => handleServerIsolationProbe('replace')}
+                    className="px-3 py-2 rounded bg-indigo-800 hover:bg-indigo-700 text-white font-medium disabled:opacity-50"
+                  >
+                    Probar reemplazo en servidor
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="d4-isolation-probe-revoke"
+                    disabled={isProbingServer || !probeTargetPublicId.trim()}
+                    onClick={() => handleServerIsolationProbe('revoke')}
+                    className="px-3 py-2 rounded bg-rose-800 hover:bg-rose-700 text-white font-medium disabled:opacity-50"
+                  >
+                    Probar revocación en servidor
+                  </button>
+                </div>
+              </div>
+
+              {probeServerOutcome && (
+                <div
+                  role="status"
+                  data-testid="d4-isolation-probe-result"
+                  data-probe-code={probeServerOutcome.code}
+                  className={`p-3 rounded-lg border space-y-1 ${
+                    probeServerOutcome.ok
+                      ? 'bg-emerald-950/60 border-emerald-700 text-emerald-100'
+                      : 'bg-amber-950/60 border-amber-700 text-amber-100'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 flex-wrap font-semibold">
+                    <span>
+                      Respuesta del servidor ({probeServerOutcome.attemptedOperation} sobre{' '}
+                      <code className="font-mono">{probeServerOutcome.targetPublicId}</code>):
+                    </span>
+                    <code
+                      data-testid="d4-isolation-probe-code"
+                      className="px-2 py-0.5 rounded bg-slate-950 border border-amber-600/70 font-mono text-amber-200"
+                    >
+                      {probeServerOutcome.code}
+                    </code>
+                  </div>
+                  <div data-testid="d4-isolation-probe-message">
+                    {probeServerOutcome.message}
+                  </div>
+                  <div className="text-slate-300">
+                    Cuota actual de esta sesión tras la respuesta:{' '}
+                    <strong data-testid="d4-isolation-probe-quota" className="text-white">
+                      {probeServerOutcome.quotaText}
+                    </strong>
+                  </div>
+                </div>
+              )}
+            </div>
+          </details>
+        </section>
+      )}
     </div>
   );
 }

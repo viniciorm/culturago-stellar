@@ -170,16 +170,30 @@ export async function revokeCredentialV21FromOrganizer(input: {
 
 export type UiActionResponse<T> =
   | { ok: true; result: T; snapshot: OrganizerV21SessionSnapshot }
-  | { ok: false; code: string; message: string };
+  | {
+      ok: false;
+      code: string;
+      message: string;
+      quota?: DemoWriteQuotaStatus;
+    };
 
-function toUiActionError(
+async function toUiActionError(
   err: unknown,
   fallbackMessage: string
-): {
+): Promise<{
   ok: false;
   code: string;
   message: string;
-} {
+  quota?: DemoWriteQuotaStatus;
+}> {
+  let quota: DemoWriteQuotaStatus | undefined;
+  try {
+    const demoSession = await getCurrentDemoOrganizerSession();
+    quota = await getDemoWriteQuotaStatus(demoSession?.sessionId ?? null);
+  } catch {
+    quota = undefined;
+  }
+
   if (
     err &&
     typeof err === 'object' &&
@@ -191,12 +205,14 @@ function toUiActionError(
       ok: false,
       code: (err as { code: string }).code,
       message: err.message,
+      ...(quota ? { quota } : {}),
     };
   }
   return {
     ok: false,
     code: 'INTERNAL',
     message: err instanceof Error ? err.message : fallbackMessage,
+    ...(quota ? { quota } : {}),
   };
 }
 
@@ -208,7 +224,7 @@ export async function submitIssueV21UiAction(input: {
     const res = await issueSyntheticCredentialV21FromOrganizer(input);
     return { ok: true, ...res };
   } catch (err) {
-    return toUiActionError(
+    return await toUiActionError(
       err,
       'No fue posible emitir la credencial sintética V2.1.'
     );
@@ -224,7 +240,10 @@ export async function submitReplaceV21UiAction(input: {
     const res = await replaceCredentialV21FromOrganizer(input);
     return { ok: true, ...res };
   } catch (err) {
-    return toUiActionError(err, 'No fue posible completar el reemplazo V2.1.');
+    return await toUiActionError(
+      err,
+      'No fue posible completar el reemplazo V2.1.'
+    );
   }
 }
 
@@ -237,6 +256,9 @@ export async function submitRevokeV21UiAction(input: {
     const res = await revokeCredentialV21FromOrganizer(input);
     return { ok: true, ...res };
   } catch (err) {
-    return toUiActionError(err, 'No fue posible completar la revocación V2.1.');
+    return await toUiActionError(
+      err,
+      'No fue posible completar la revocación V2.1.'
+    );
   }
 }
