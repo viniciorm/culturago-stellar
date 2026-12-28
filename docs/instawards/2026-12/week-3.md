@@ -143,4 +143,4 @@ Habilitar entradas visibles de demostración autoservicio en inicio y `/organize
 
 ## Envío a Stellar Passport
 
-El 28 de diciembre de 2026, CulturaGO confirmó que envió el changelog, el [video de la demo](https://drive.google.com/file/d/1TxYPb_UaDjGYPtAhXnp1zYq1GFwp38o2/view) y la publicación bilingüe en X. Queda por archivar aquí la URL de la publicación.
+El 28 de diciembre de 2026, CulturaGO confirmó que envió el changelog, el [video de la demo](https://drive.google.com/file/d/1TxYPb_UaDjGYPtAhXnp1zYq1GFwp38o2/view) y la [publicación bilingüe en X](https://x.com/blakyto/status/2137661772152582156).
