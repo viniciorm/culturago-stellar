@@ -140,3 +140,7 @@ Habilitar entradas visibles de demostración autoservicio en inicio y `/organize
 - **Submit deliverable (Changelog D3 con evidencia):** Documento [`week-3.md`](week-3.md), guía independiente y respaldos listos en repositorio y Google Drive; **pendiente de envío manual en Stellar Passport** tras fusión del PR.
 - **Submit video (Demo pública ≤ 3 min):** Fichas públicas, QR y secuencia de grabación listos en `https://dev.culturago.cl`; **pendiente de grabación, subtítulos EN y envío en Stellar Passport**.
 - **Submit social proof (Post bilingüe ES/EN en X):** **Pendiente de publicación en X y envío en Stellar Passport**.
+
+## Envío a Stellar Passport
+
+El 28 de diciembre de 2026, CulturaGO confirmó que envió el changelog, el [video de la demo](https://drive.google.com/file/d/1TxYPb_UaDjGYPtAhXnp1zYq1GFwp38o2/view) y la [publicación bilingüe en X](https://x.com/blakyto/status/2137661772152582156).

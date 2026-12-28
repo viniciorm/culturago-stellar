@@ -43,7 +43,7 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 |---|---|---|---|
 | D1 · enviado el 16-12-2026 | ☑ [Changelog D1](week-1.md) | ☑ [Demo pública](https://drive.google.com/file/d/1XfdPb-Wu4o2kYtDWyweAyPNUmYrcmuZ0/view) | ☑ [Post en X](https://x.com/blakyto/status/2133311963354497056) |
 | D2 · cierre técnico 20-12-2026 | ☐ [Changelog D2 listo (pendiente envío en Passport)](week-2.md) | ☐ [Demo pública publicada en Drive (pendiente envío en Passport)](https://drive.google.com/file/d/1lC3mO6yUzKhxzT4VC0bHRZStzFbUPy0v/view) | ☐ Post público en X (ES/EN, pendiente de publicación y envío) |
-| D3 · cierre técnico 24-12-2026 | ☐ [Changelog D3 listo (pendiente envío en Passport)](week-3.md) | ☐ Demo pública ≤3 min (pendiente de grabación y envío; QR y DEV listos) | ☐ Post público en X (ES/EN, pendiente de publicación y envío) |
+| D3 · envío confirmado por CulturaGO | ☑ [Changelog D3](week-3.md) | ☑ [Video D3](https://drive.google.com/file/d/1TxYPb_UaDjGYPtAhXnp1zYq1GFwp38o2/view) | ☑ [Post bilingüe en X](https://x.com/blakyto/status/2137661772152582156) |
 | D4 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
 
 Por semana: guardar PR, SHA, CI, bitácora, capturas y evidencia aplicable. Demo
