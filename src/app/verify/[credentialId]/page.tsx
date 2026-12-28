@@ -1,4 +1,6 @@
+import { redirect } from 'next/navigation';
 import { verifyCredentialOnChain } from '@/app/actions';
+import { isV2OrV21PublicId } from '@/domain/credentials/publicValidator';
 
 interface PageProps {
   params: Promise<{ credentialId: string }>;
@@ -6,6 +8,10 @@ interface PageProps {
 
 export default async function VerifyPage({ params }: PageProps) {
   const { credentialId } = await params;
+
+  if (isV2OrV21PublicId(credentialId)) {
+    redirect(`/credentials/${encodeURIComponent(credentialId.trim())}`);
+  }
 
   let result;
   let error = null;

@@ -26,9 +26,9 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 
 ### D3 · QR público y verificación independiente · 24 h
 
-- [ ] Abrir V2 y V2.1 sin sesión. Mostrar activo, revocado y reemplazado, incluido el vínculo y estado confirmado del sucesor.
-- [ ] Publicar ejemplos y CLI de lectura o guía RPC que reproduzca estados, vínculos y comparación de huellas.
-- [ ] Probar y documentar el aviso de RPC no disponible.
+- [x] Abrir V2 y V2.1 sin sesión. Mostrar activo, revocado y reemplazado, incluido el vínculo y estado confirmado del sucesor (`https://dev.culturago.cl/verify` y destinos QR sin sesión `0` cookies: `A2` [`cg2_z19XOEQQXDwR-SRu`](https://dev.culturago.cl/credentials/cg2_z19XOEQQXDwR-SRu) `Activa`; `B1` [`cg2_t92YVjjT6w6HK56U`](https://dev.culturago.cl/credentials/cg2_t92YVjjT6w6HK56U) `Revocada` en ledger `6353976` con `Huella íntegra 32/32 B`; `A1` [`cg2_-5piGh6w7-LrIjGr`](https://dev.culturago.cl/credentials/cg2_-5piGh6w7-LrIjGr) `Reemplazada` en ledger `6353975` con enlace a `B1` y estado `Revocada` de `B1` confirmado por lectura propia en Soroban; 3 credenciales V2 de noviembre intactas sobre `CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6`).
+- [x] Publicar ejemplos y CLI de lectura o guía RPC que reproduzca estados, vínculos y comparación de huellas (`pnpm verify:stellar` / [`scripts/verify-credential-stellar-cli.mjs`](../../../scripts/verify-credential-stellar-cli.mjs), [`independent-verification-guide.md`](independent-verification-guide.md), [`v21-d3-canonical-payloads.json`](../../evidence/2026-12/v21-d3-canonical-payloads.json), [`v21-d3-rpc-readbacks-and-digests.json`](../../evidence/2026-12/v21-d3-rpc-readbacks-and-digests.json) y códigos QR SVG/PNG en [`docs/evidence/2026-12/qr/`](../../evidence/2026-12/qr/)).
+- [x] Probar y documentar el aviso de RPC no disponible (indisponibilidad primaria `?demo=unavailable` y fallo parcial de lectura de sucesora `?demo=successor-unavailable` preservando el reemplazo confirmado de `A1`, cubiertos con pruebas reproducibles en `tests/infrastructure/credential-v21-public-d3.test.tsx`, `tests/domain/public-validator.test.ts` y [`v21-d3-public-qr-verification.json`](../../evidence/2026-12/v21-d3-public-qr-verification.json)).
 
 ### D4 · Demo autoservicio y release · 30 h
 
@@ -42,8 +42,8 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 | Semana | Submit deliverable | Submit video | Submit social proof |
 |---|---|---|---|
 | D1 · enviado el 16-12-2026 | ☑ [Changelog D1](week-1.md) | ☑ [Demo pública](https://drive.google.com/file/d/1XfdPb-Wu4o2kYtDWyweAyPNUmYrcmuZ0/view) | ☑ [Post en X](https://x.com/blakyto/status/2133311963354497056) |
-| D2 · cierre técnico 20-12-2026 | ☐ [Changelog D2 listo (pendiente envío en Passport)](week-2.md) | ☐ Demo pública ≤3 min (pendiente de grabación y envío; secuencia y DEV listos) | ☐ Post público en X (ES/EN, pendiente de publicación y envío) |
-| D3 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
+| D2 · cierre técnico 20-12-2026 | ☐ [Changelog D2 listo (pendiente envío en Passport)](week-2.md) | ☐ [Demo pública publicada en Drive (pendiente envío en Passport)](https://drive.google.com/file/d/1lC3mO6yUzKhxzT4VC0bHRZStzFbUPy0v/view) | ☐ Post público en X (ES/EN, pendiente de publicación y envío) |
+| D3 · cierre técnico 24-12-2026 | ☐ [Changelog D3 listo (pendiente envío en Passport)](week-3.md) | ☐ Demo pública ≤3 min (pendiente de grabación y envío; QR y DEV listos) | ☐ Post público en X (ES/EN, pendiente de publicación y envío) |
 | D4 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
 
 Por semana: guardar PR, SHA, CI, bitácora, capturas y evidencia aplicable. Demo

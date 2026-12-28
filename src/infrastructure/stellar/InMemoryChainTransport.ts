@@ -82,6 +82,8 @@ export class InMemoryChainTransport implements SorobanTransport {
   public nextReadbackCorruptMetadataHash: string | null = null;
   /** Test hook: throw an error on the next readback call (simulates RPC outage). */
   public nextReadbackError: Error | null = null;
+  /** Test hook: throw an error whenever readback targets a specific 32-byte credentialIdHex (e.g. successor B1 readback failure after A1 succeeds). */
+  public readbackErrorsByCredentialHex = new Map<string, Error>();
   /** Test hook: return a custom raw payload on the next readback call (simulates malformed response). */
   public nextReadbackRawOverride: { active: boolean; value: unknown } = {
     active: false,
@@ -190,6 +192,11 @@ export class InMemoryChainTransport implements SorobanTransport {
     const first = spec.args.find((a) => a.kind === 'bytes32');
     const key = first && first.kind === 'bytes32' ? first.hex : null;
     if (!key) return null;
+
+    const targetedErr = this.readbackErrorsByCredentialHex.get(key);
+    if (targetedErr) {
+      throw targetedErr;
+    }
 
     if (spec.method === 'get_entity') {
       const head = this.entities.get(key);

@@ -78,7 +78,14 @@ export function buildCredentialV2Pdf(
     : cred.subject.displayName;
 
   const isRevoked = cred.status === 'revoked' || Boolean(cred.stellar?.revokedOnChain);
-  const isStellarConfirmed = Boolean(!isRevoked && cred.stellar?.confirmed && cred.stellar?.ledger != null);
+  const isReplaced =
+    cred.status === 'replaced' || cred.stellar?.lifecycleState === 'replaced';
+  const isStellarConfirmed = Boolean(
+    !isRevoked &&
+      !isReplaced &&
+      cred.stellar?.confirmed &&
+      cred.stellar?.ledger != null
+  );
 
   const blocks: PdfTextBlock[] = [
     { text: '========================================================', size: 10, y: 760 },
@@ -109,12 +116,18 @@ export function buildCredentialV2Pdf(
     {
       text: `ESTADO ACTUAL: ${
         isRevoked
-          ? 'REVOCADA (REGISTRO LOCAL)'
-          : cred.status === 'draft'
-            ? 'BORRADOR — SIN CONFIRMACIÓN STELLAR'
-            : isStellarConfirmed
-              ? `CONFIRMADA EN STELLAR (LEDGER ${cred.stellar!.ledger})`
-              : 'REGISTRO LOCAL — SIN CONFIRMACIÓN STELLAR'
+          ? cred.stellar?.revokedOnChain && cred.stellar?.revokedLedger != null
+            ? `REVOCADA EN STELLAR (LEDGER ${cred.stellar.revokedLedger})`
+            : 'REVOCADA (NO VIGENTE)'
+          : isReplaced
+            ? cred.stellar?.successor?.publicId
+              ? `REEMPLAZADA EN STELLAR POR ${cred.stellar.successor.publicId}`
+              : 'REEMPLAZADA EN STELLAR (NO VIGENTE)'
+            : cred.status === 'draft'
+              ? 'BORRADOR — SIN CONFIRMACIÓN STELLAR'
+              : isStellarConfirmed
+                ? `ACTIVA — CONFIRMADA EN STELLAR (LEDGER ${cred.stellar!.ledger})`
+                : 'REGISTRO LOCAL — SIN CONFIRMACIÓN STELLAR'
       }`,
       size: 11,
       y: 415,

@@ -16,6 +16,8 @@ import {
 } from '../../../domain/credentials/v2';
 import {
   HistoricalIssuanceOperationAuditRef,
+  LinkedPredecessorRefV21,
+  LinkedSuccessorSnapshotV21,
   PublicCredentialStellarVerificationV2,
   verifyPresentedCredentialV2,
 } from './publicVerification';
@@ -97,6 +99,18 @@ export interface PublicCredentialView {
   issuedAt: string;
   issuedLedger?: number | null;
   revokedAt?: string | null;
+  revokedLedger?: number | null;
+  revokedReasonHash?: string | null;
+  replacedAt?: string | null;
+  replacedLedger?: number | null;
+  replacementPresetId?: string | null;
+  replacedByPublicId?: string | null;
+  replacesPublicId?: string | null;
+  registryContractId?: string | null;
+  replaceTxHash?: string | null;
+  revokeTxHash?: string | null;
+  linkedSuccessor?: LinkedSuccessorSnapshotV21 | null;
+  linkedPredecessor?: LinkedPredecessorRefV21 | null;
   payloadDigest: string;
   canonicalPayload: CanonicalPayloadV2;
   historicalOperation?: HistoricalIssuanceOperationAuditRef | null;
@@ -641,10 +655,34 @@ export class CredentialV2Service {
   }
 
   /**
-   * Retrieves a credential by its public_id for public verification.
-   * Returns null if not found.
+   * Lightweight existence check for QR endpoint without blocking on Soroban RPC.
    */
-  async getCredentialByPublicId(publicId: string): Promise<PublicCredentialView | null> {
+  async credentialExistsByPublicId(publicId: string): Promise<boolean> {
+    const res = await query<{ id: string }>(
+      `SELECT id
+       FROM credentials
+       WHERE public_id = $1
+         AND schema_version = 'culturago.credential.v2'
+       LIMIT 1`,
+      [publicId]
+    );
+    return res.rows.length > 0;
+  }
+
+  /**
+   * Loads the presented fields and historical Stellar operation references for a
+   * credential without performing live Soroban RPC readbacks (used both as the
+   * base snapshot for public verification and for resolving a single-hop V2.1
+   * successor snapshot without recursion).
+   */
+  private async loadCredentialSnapshotByPublicId(
+    publicId: string,
+    options?: { includeLinkedLineage?: boolean }
+  ): Promise<{
+    baseView: Omit<PublicCredentialView, 'canonicalPayload' | 'historicalOperation' | 'stellar'>;
+    storedPayload: CanonicalPayloadV2;
+    historicalOperation: HistoricalIssuanceOperationAuditRef | null;
+  } | null> {
     const credRes = await query<{
       id: string;
       public_id: string;
@@ -655,12 +693,21 @@ export class CredentialV2Service {
       participation_id: string | null;
       display_label: string;
       display_subtitle: string;
-      canonical_payload: CanonicalPayloadV2;
+      canonical_payload: CanonicalPayloadV2 | string;
       payload_digest: string;
       issued_at: string;
       issued_ledger: number | null;
       revoked_at: string | null;
+      revoked_ledger: number | null;
+      revoked_reason_hash: string | null;
+      replaced_at: string | null;
+      replaced_ledger: number | null;
+      replacement_preset_id: string | null;
       registry_contract_id: string | null;
+      replaced_by_public_id: string | null;
+      replaces_public_id: string | null;
+      pred_replaced_ledger: number | null;
+      pred_replacement_preset_id: string | null;
       issuer_id: string;
       issuer_name: string;
       issuer_kind: string;
@@ -692,7 +739,16 @@ export class CredentialV2Service {
         c.issued_at,
         c.issued_ledger,
         c.revoked_at,
+        c.revoked_ledger,
+        c.revoked_reason_hash,
+        c.replaced_at,
+        c.replaced_ledger,
+        c.replacement_preset_id,
         c.registry_contract_id,
+        succ.public_id AS replaced_by_public_id,
+        pred.public_id AS replaces_public_id,
+        pred.replaced_ledger AS pred_replaced_ledger,
+        pred.replacement_preset_id AS pred_replacement_preset_id,
         iss.id AS issuer_id,
         iss.display_name AS issuer_name,
         iss.kind AS issuer_kind,
@@ -709,6 +765,8 @@ export class CredentialV2Service {
         ev.end_date::text AS event_end_date,
         ev.location AS event_location
       FROM credentials c
+      LEFT JOIN credentials succ ON succ.id = c.replaced_by_credential_id
+      LEFT JOIN credentials pred ON pred.id = c.replaces_credential_id
       JOIN entities iss ON iss.id = c.issuer_entity_id
       JOIN entities sub ON sub.id = c.subject_entity_id
       LEFT JOIN people p ON p.entity_id = sub.id
@@ -744,43 +802,104 @@ export class CredentialV2Service {
 
     const credentialIdHex = computeV2CredentialIdHex(row.public_id);
 
-    const opRes = await query<{
-      phase: string;
-      tx_hash: string | null;
-      ledger: number | null;
-      payload: {
-        expected?: {
-          metadataHash?: string;
-        };
-      } | null;
-    }>(
-      `SELECT phase, tx_hash, ledger, payload
-       FROM stellar_operations
-       WHERE idempotency_key = $1
-          OR (subject_key = $2 AND operation_type IN ('issue_credential', 'replace_credential'))
-       ORDER BY
-         CASE phase WHEN 'confirmed' THEN 0 ELSE 1 END,
-         created_at DESC
-       LIMIT 1`,
-      [`issue_v2:${row.public_id}`, credentialIdHex]
-    );
+    const [opRes, replaceOpRes, revokeOpRes] = await Promise.all([
+      query<{
+        phase: string;
+        tx_hash: string | null;
+        ledger: number | null;
+        operation_type: string;
+        payload: {
+          expected?: {
+            metadataHash?: string;
+            successorMetadataHash?: string;
+          };
+        } | null;
+      }>(
+        `SELECT phase, tx_hash, ledger, operation_type::text AS operation_type, payload
+         FROM stellar_operations
+         WHERE idempotency_key = $1
+            OR (subject_key = $2 AND operation_type IN ('issue_credential', 'replace_credential'))
+         ORDER BY
+           CASE phase WHEN 'confirmed' THEN 0 ELSE 1 END,
+           created_at DESC
+         LIMIT 1`,
+        [`issue_v2:${row.public_id}`, credentialIdHex]
+      ),
+      query<{
+        phase: string;
+        tx_hash: string | null;
+        ledger: number | null;
+        payload: {
+          context?: {
+            replacementPlan?: {
+              successorCredentialUuid?: string;
+              successorPublicId: string;
+              presetId: string;
+              displayLabel: string;
+              displaySubtitle: string;
+              participationMode: ParticipationMode;
+              presentationCode: string | null;
+              organizationName: string;
+              roles: string[];
+              evidenceRole: string;
+              successorIssuedAt: string;
+              successorCanonicalPayload: CanonicalPayloadV2;
+              successorPayloadDigest: string;
+              registryContractId: string;
+            };
+          };
+        } | null;
+      }>(
+        `SELECT phase, tx_hash, ledger, payload
+         FROM stellar_operations
+         WHERE idempotency_key = $1
+         ORDER BY created_at DESC
+         LIMIT 1`,
+        [`replace_v21:${row.public_id}`]
+      ),
+      query<{
+        phase: string;
+        tx_hash: string | null;
+        ledger: number | null;
+      }>(
+        `SELECT phase, tx_hash, ledger
+         FROM stellar_operations
+         WHERE idempotency_key = $1
+            OR (subject_key = $2 AND operation_type = 'revoke_credential')
+         ORDER BY
+           CASE phase WHEN 'confirmed' THEN 0 ELSE 1 END,
+           created_at DESC
+         LIMIT 1`,
+        [`revoke_v21:${row.public_id}`, credentialIdHex]
+      ),
+    ]);
 
     const opRow = opRes.rows[0] ?? null;
+    const replaceOpRow = replaceOpRes.rows[0] ?? null;
+    const revokeOpRow = revokeOpRes.rows[0] ?? null;
+
     const historicalOperation: HistoricalIssuanceOperationAuditRef | null = opRow
       ? {
           phase: opRow.phase,
           txHash: opRow.tx_hash,
           ledger: opRow.ledger,
-          expectedDigest: opRow.payload?.expected?.metadataHash ?? null,
+          expectedDigest:
+            opRow.operation_type === 'replace_credential'
+              ? (opRow.payload?.expected?.successorMetadataHash ??
+                opRow.payload?.expected?.metadataHash ??
+                null)
+              : (opRow.payload?.expected?.metadataHash ?? null),
         }
       : null;
 
-    // Normalize issued_at: preserve the exact ISO format from canonical_payload when it represents
-    // the identical instant as credentials.issued_at; otherwise reflect credentials.issued_at.
-    const rowIssuedIso =
-      (row.issued_at as unknown) instanceof Date
-        ? ((row.issued_at as unknown) as Date).toISOString()
-        : String(row.issued_at ?? '');
+    const toIsoOrNull = (val: unknown): string | null =>
+      val == null
+        ? null
+        : val instanceof Date
+          ? val.toISOString()
+          : String(val);
+
+    const rowIssuedIso = toIsoOrNull(row.issued_at) ?? '';
     const payloadIssuedIso = storedPayload?.issued_at ?? rowIssuedIso;
     const resolvedIssuedAt =
       payloadIssuedIso &&
@@ -790,17 +909,9 @@ export class CredentialV2Service {
         ? payloadIssuedIso
         : rowIssuedIso || payloadIssuedIso;
 
-    const resolvedRevokedAt =
-      row.revoked_at == null
-        ? null
-        : (row.revoked_at as unknown) instanceof Date
-          ? ((row.revoked_at as unknown) as Date).toISOString()
-          : String(row.revoked_at);
+    const resolvedRevokedAt = toIsoOrNull(row.revoked_at);
+    const resolvedReplacedAt = toIsoOrNull(row.replaced_at);
 
-    // Single source for covered fields: use canonical_payload for entity/event/claim snapshots
-    // so unrelated directory edits in `entities` / `people` / `events` never silently diverge
-    // from the attested credential, while still reflecting direct edits on `credentials` columns
-    // or `credential_evidence` rows. Non-covered `notes` and `id` are attached explicitly.
     const canonicalIssuer = storedPayload?.issuer;
     const canonicalSubject = storedPayload?.subject;
     const canonicalEvent = storedPayload?.event;
@@ -822,6 +933,99 @@ export class CredentialV2Service {
             evidenceRole: ev.evidence_role,
             notes: null,
           }));
+
+    let linkedSuccessor: LinkedSuccessorSnapshotV21 | null = null;
+    let linkedPredecessor: LinkedPredecessorRefV21 | null = null;
+
+    if (options?.includeLinkedLineage) {
+      if (row.replaced_by_public_id) {
+        const succSnap = await this.loadCredentialSnapshotByPublicId(
+          row.replaced_by_public_id,
+          { includeLinkedLineage: false }
+        );
+        if (succSnap) {
+          linkedSuccessor = {
+            ...succSnap.baseView,
+            revokeTxHash: succSnap.baseView.revokeTxHash ?? null,
+          };
+        }
+      } else if (
+        replaceOpRow?.phase === 'confirmed' &&
+        replaceOpRow.payload?.context?.replacementPlan
+      ) {
+        const plan = replaceOpRow.payload.context.replacementPlan;
+        const planPayload = plan.successorCanonicalPayload;
+        linkedSuccessor = {
+          publicId: plan.successorPublicId,
+          status: 'issued',
+          schemaVersion: 'culturago.credential.v2',
+          credentialFamily: 'participant',
+          participationMode: plan.participationMode,
+          participationId: row.participation_id,
+          displayLabel: plan.displayLabel,
+          displaySubtitle: plan.displaySubtitle,
+          presentationCode: plan.presentationCode,
+          organizationName: plan.organizationName,
+          roles: [...plan.roles],
+          issuedAt: plan.successorIssuedAt,
+          issuedLedger: replaceOpRow.ledger,
+          registryContractId: plan.registryContractId,
+          payloadDigest: plan.successorPayloadDigest,
+          issuer: {
+            id: planPayload.issuer.id,
+            displayName: planPayload.issuer.display_name,
+            kind: planPayload.issuer.kind,
+            ...(planPayload.issuer.slug ? { slug: planPayload.issuer.slug } : {}),
+          },
+          subject: {
+            id: planPayload.subject.id,
+            displayName: planPayload.subject.display_name,
+            kind: planPayload.subject.kind,
+            artisticName: planPayload.subject.artistic_name ?? null,
+            ...(planPayload.subject.slug
+              ? { slug: planPayload.subject.slug }
+              : {}),
+          },
+          event: {
+            id: planPayload.event.id,
+            name: planPayload.event.name,
+            year: planPayload.event.year ?? null,
+            startDate: planPayload.event.start_date ?? null,
+            endDate: planPayload.event.end_date ?? null,
+            location: planPayload.event.location ?? null,
+          },
+          evidences: planPayload.claim.evidences.map((ev, idx) => ({
+            id: `plan-ev-${idx}`,
+            sourceType: ev.source_type,
+            sourceId: ev.source_id,
+            evidenceRole: ev.evidence_role,
+            notes: null,
+          })),
+        };
+      }
+
+      if (row.replaces_public_id) {
+        const predRepOp = await query<{ tx_hash: string | null }>(
+          `SELECT tx_hash
+           FROM stellar_operations
+           WHERE idempotency_key = $1 AND phase = 'confirmed'
+           LIMIT 1`,
+          [`replace_v21:${row.replaces_public_id}`]
+        );
+        linkedPredecessor = {
+          publicId: row.replaces_public_id,
+          replacedLedger: row.pred_replaced_ledger ?? row.issued_ledger ?? null,
+          replacementPresetId:
+            row.pred_replacement_preset_id ?? row.replacement_preset_id ?? null,
+          replaceTxHash: predRepOp.rows[0]?.tx_hash ?? null,
+        };
+      }
+    }
+
+    const replaceTxHash =
+      replaceOpRow?.phase === 'confirmed' ? replaceOpRow.tx_hash : null;
+    const revokeTxHash =
+      revokeOpRow?.phase === 'confirmed' ? revokeOpRow.tx_hash : null;
 
     const baseView = {
       id: row.id,
@@ -845,6 +1049,21 @@ export class CredentialV2Service {
       issuedAt: resolvedIssuedAt,
       issuedLedger: row.issued_ledger,
       revokedAt: resolvedRevokedAt,
+      revokedLedger: row.revoked_ledger,
+      revokedReasonHash: row.revoked_reason_hash,
+      replacedAt: resolvedReplacedAt,
+      replacedLedger:
+        row.replaced_ledger ??
+        (replaceOpRow?.phase === 'confirmed' ? replaceOpRow.ledger : null),
+      replacementPresetId: row.replacement_preset_id,
+      replacedByPublicId:
+        row.replaced_by_public_id ?? linkedSuccessor?.publicId ?? null,
+      replacesPublicId: row.replaces_public_id,
+      registryContractId: row.registry_contract_id,
+      replaceTxHash,
+      revokeTxHash,
+      linkedSuccessor,
+      linkedPredecessor,
       payloadDigest: row.payload_digest,
       issuer: {
         id: canonicalIssuer?.id ?? row.issuer_id,
@@ -893,17 +1112,49 @@ export class CredentialV2Service {
       evidences: evidencesView,
     };
 
+    return {
+      baseView,
+      storedPayload,
+      historicalOperation,
+    };
+  }
+
+  /**
+   * Retrieves a credential by its public_id for public verification.
+   * Returns null if not found.
+   */
+  async getCredentialByPublicId(
+    publicId: string,
+    options?: { skipStellarReadback?: boolean }
+  ): Promise<PublicCredentialView | null> {
+    const snapshot = await this.loadCredentialSnapshotByPublicId(publicId, {
+      includeLinkedLineage: true,
+    });
+    if (!snapshot) {
+      return null;
+    }
+
+    const { baseView, storedPayload, historicalOperation } = snapshot;
+
+    if (options?.skipStellarReadback) {
+      return {
+        ...baseView,
+        canonicalPayload: storedPayload,
+        historicalOperation,
+      };
+    }
+
     const { stellar } = await verifyPresentedCredentialV2(
       baseView,
       historicalOperation,
-      row.registry_contract_id
-        ? { contractId: row.registry_contract_id }
+      baseView.registryContractId
+        ? { contractId: baseView.registryContractId }
         : undefined
     );
 
     return {
       ...baseView,
-      issuedLedger: stellar.confirmed ? stellar.ledger : row.issued_ledger,
+      issuedLedger: stellar.ledger ?? baseView.issuedLedger,
       canonicalPayload: storedPayload,
       historicalOperation,
       stellar,

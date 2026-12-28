@@ -1,0 +1,201 @@
+{
+  "sprint": "Instawards December 2026",
+  "milestone": "Week 3 / D3 — Public QR and Independent Stellar Verification",
+  "observedAt": "2026-12-24T01:41:29.628Z",
+  "devBaseUrl": "https://dev.culturago.cl",
+  "sessionlessPrivateContextVerified": true,
+  "cookieCountDuringWalkthrough": 0,
+  "contracts": {
+    "v21ContractId": "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+    "preservedNovemberV2ContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6"
+  },
+  "publicValidatorUrls": {
+    "homeValidator": "https://dev.culturago.cl/#verify-section",
+    "dedicatedValidator": "https://dev.culturago.cl/verify"
+  },
+  "d2ToD3ReferenceCases": {
+    "A2_active": {
+      "publicId": "cg2_z19XOEQQXDwR-SRu",
+      "publicUrl": "https://dev.culturago.cl/credentials/cg2_z19XOEQQXDwR-SRu",
+      "qrSvgUrl": "https://dev.culturago.cl/api/credentials/cg2_z19XOEQQXDwR-SRu/qr",
+      "qrPngUrl": "https://dev.culturago.cl/api/credentials/cg2_z19XOEQQXDwR-SRu/qr?format=png",
+      "verifyJsonUrl": "https://dev.culturago.cl/api/verify/cg2_z19XOEQQXDwR-SRu",
+      "issuedTxHash": "1d56e3404531ae4e68532a0c3d15ae6b1aa22837c4d36444219051f6085b2e95",
+      "issuedLedger": 6353974,
+      "visibleLifecycle": "Activa",
+      "visibleIntegrity": "Huella íntegra (coincide 32/32 bytes)",
+      "digestHex": "5efb878d7328ee4165586ec40e9cab50ed7153b6d55052a04805f849e3182943"
+    },
+    "A1_replaced_to_B1_revoked": {
+      "publicId": "cg2_-5piGh6w7-LrIjGr",
+      "publicUrl": "https://dev.culturago.cl/credentials/cg2_-5piGh6w7-LrIjGr",
+      "qrSvgUrl": "https://dev.culturago.cl/api/credentials/cg2_-5piGh6w7-LrIjGr/qr",
+      "qrPngUrl": "https://dev.culturago.cl/api/credentials/cg2_-5piGh6w7-LrIjGr/qr?format=png",
+      "verifyJsonUrl": "https://dev.culturago.cl/api/verify/cg2_-5piGh6w7-LrIjGr",
+      "issuedTxHash": "76aa070aacfbab9281f41863628bcdabea48ee461a20327000c3dce80e900d56",
+      "issuedLedger": 6353973,
+      "replaceTxHash": "76f349a5f9bfd127052ebca17ae036e31fbf2a0ab415610bc0ac771c1cb2a19a",
+      "replacedLedger": 6353975,
+      "visibleLifecycle": "Reemplazada",
+      "visibleIntegrity": "Huella íntegra (coincide 32/32 bytes)",
+      "digestHex": "d5f56f298bfeb948cdf25288698f890a74c9b3f33d378e2c975cf9dcaab3b18b",
+      "linkedSuccessorPublicId": "cg2_t92YVjjT6w6HK56U",
+      "linkedSuccessorUrl": "https://dev.culturago.cl/credentials/cg2_t92YVjjT6w6HK56U",
+      "linkedSuccessorConfirmedState": "Revocada"
+    },
+    "B1_revoked": {
+      "publicId": "cg2_t92YVjjT6w6HK56U",
+      "publicUrl": "https://dev.culturago.cl/credentials/cg2_t92YVjjT6w6HK56U",
+      "qrSvgUrl": "https://dev.culturago.cl/api/credentials/cg2_t92YVjjT6w6HK56U/qr",
+      "qrPngUrl": "https://dev.culturago.cl/api/credentials/cg2_t92YVjjT6w6HK56U/qr?format=png",
+      "verifyJsonUrl": "https://dev.culturago.cl/api/verify/cg2_t92YVjjT6w6HK56U",
+      "issuedLedger": 6353975,
+      "revokeTxHash": "bb6545ad09e7cb876069ffc457e508fe15afbd0052134d520c83a8b7a10b4e22",
+      "revokedLedger": 6353976,
+      "visibleLifecycle": "Revocada",
+      "visibleIntegrity": "Huella íntegra (coincide 32/32 bytes)",
+      "digestHex": "e0ade9da1b07ba2d775b31d41070237daebff644a323f7901b6b74499edbc949",
+      "linkedPredecessorPublicId": "cg2_-5piGh6w7-LrIjGr"
+    }
+  },
+  "unavailabilityChecks": {
+    "primaryStellarUnavailableUrl": "https://dev.culturago.cl/credentials/cg2_z19XOEQQXDwR-SRu?demo=unavailable",
+    "primaryVisibleAlert": "No se pudo confirmar el estado en Stellar en este momento",
+    "partialSuccessorUnavailableUrl": "https://dev.culturago.cl/credentials/cg2_-5piGh6w7-LrIjGr?demo=successor-unavailable",
+    "partialPreservedOriginalLifecycle": "Reemplazada",
+    "partialSuccessorVisibleState": "Estado pendiente de verificación (Stellar no disponible)"
+  },
+  "qrArtifacts": [
+    {
+      "label": "a1-reemplazada",
+      "publicId": "cg2_-5piGh6w7-LrIjGr",
+      "encodedDestinationUrl": "https://dev.culturago.cl/credentials/cg2_-5piGh6w7-LrIjGr",
+      "qrSvgUrl": "https://dev.culturago.cl/api/credentials/cg2_-5piGh6w7-LrIjGr/qr",
+      "qrPngUrl": "https://dev.culturago.cl/api/credentials/cg2_-5piGh6w7-LrIjGr/qr?format=png",
+      "svgExactMatrixMatch": true,
+      "pngBytes": 2488,
+      "pngSha256": "02adcec2540ba224210eb8d60fdf21423573fa0b9b3092188fb7a4ecbb8ab516",
+      "savedFiles": [
+        "docs/evidence/2026-12/qr/qr-a1-reemplazada-cg2_-5piGh6w7-LrIjGr.svg",
+        "docs/evidence/2026-12/qr/qr-a1-reemplazada-cg2_-5piGh6w7-LrIjGr.png"
+      ]
+    },
+    {
+      "label": "b1-revocada",
+      "publicId": "cg2_t92YVjjT6w6HK56U",
+      "encodedDestinationUrl": "https://dev.culturago.cl/credentials/cg2_t92YVjjT6w6HK56U",
+      "qrSvgUrl": "https://dev.culturago.cl/api/credentials/cg2_t92YVjjT6w6HK56U/qr",
+      "qrPngUrl": "https://dev.culturago.cl/api/credentials/cg2_t92YVjjT6w6HK56U/qr?format=png",
+      "svgExactMatrixMatch": true,
+      "pngBytes": 2388,
+      "pngSha256": "9a79907e7a188c9dd1f7552f3425235c0e08d2489e2e9d260b35adba1b0ca396",
+      "savedFiles": [
+        "docs/evidence/2026-12/qr/qr-b1-revocada-cg2_t92YVjjT6w6HK56U.svg",
+        "docs/evidence/2026-12/qr/qr-b1-revocada-cg2_t92YVjjT6w6HK56U.png"
+      ]
+    },
+    {
+      "label": "a2-activa",
+      "publicId": "cg2_z19XOEQQXDwR-SRu",
+      "encodedDestinationUrl": "https://dev.culturago.cl/credentials/cg2_z19XOEQQXDwR-SRu",
+      "qrSvgUrl": "https://dev.culturago.cl/api/credentials/cg2_z19XOEQQXDwR-SRu/qr",
+      "qrPngUrl": "https://dev.culturago.cl/api/credentials/cg2_z19XOEQQXDwR-SRu/qr?format=png",
+      "svgExactMatrixMatch": true,
+      "pngBytes": 2443,
+      "pngSha256": "a9ea012f85e4e26fb456a6c4682479cfdf723a4aaee4a964c899a83f685bd70f",
+      "savedFiles": [
+        "docs/evidence/2026-12/qr/qr-a2-activa-cg2_z19XOEQQXDwR-SRu.svg",
+        "docs/evidence/2026-12/qr/qr-a2-activa-cg2_z19XOEQQXDwR-SRu.png"
+      ]
+    }
+  ],
+  "novemberV2Compatibility": [
+    {
+      "publicId": "cg2_5bjYVuqiWWw0JEWP",
+      "url": "https://dev.culturago.cl/credentials/cg2_5bjYVuqiWWw0JEWP",
+      "httpStatus": 200,
+      "cookieCount": 0,
+      "protocolBadge": "Registro V2",
+      "visibleStatus": "Integridad confirmada en Stellar Testnet",
+      "lifecycleBadge": "Activa",
+      "integrityBadge": "Huella íntegra (coincide 32/32 bytes)",
+      "verifiedContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+      "recomputedDigest": "b6cb7b4e2eb15aedd2c5142dfc5c176947fa924df541bd0d9cdf811cd18177ac",
+      "onChainDigest": "b6cb7b4e2eb15aedd2c5142dfc5c176947fa924df541bd0d9cdf811cd18177ac",
+      "digestMatches32Bytes": true
+    },
+    {
+      "publicId": "cg2_qrxLiD7HACX_RFd7",
+      "url": "https://dev.culturago.cl/credentials/cg2_qrxLiD7HACX_RFd7",
+      "httpStatus": 200,
+      "cookieCount": 0,
+      "protocolBadge": "Registro V2",
+      "visibleStatus": "Integridad confirmada en Stellar Testnet",
+      "lifecycleBadge": "Activa",
+      "integrityBadge": "Huella íntegra (coincide 32/32 bytes)",
+      "verifiedContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+      "recomputedDigest": "4709179726d359a6cc041594836c22eb812884da940fcf77bc786bf0a74701e7",
+      "onChainDigest": "4709179726d359a6cc041594836c22eb812884da940fcf77bc786bf0a74701e7",
+      "digestMatches32Bytes": true
+    },
+    {
+      "publicId": "cg2_bcNUtw-vqL9a_htS",
+      "url": "https://dev.culturago.cl/credentials/cg2_bcNUtw-vqL9a_htS",
+      "httpStatus": 200,
+      "cookieCount": 0,
+      "protocolBadge": "Registro V2",
+      "visibleStatus": "Integridad confirmada en Stellar Testnet",
+      "lifecycleBadge": "Activa",
+      "integrityBadge": "Huella íntegra (coincide 32/32 bytes)",
+      "verifiedContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+      "recomputedDigest": "32cceb2cdfeebf5f821a11c65f4251da6ae25cedd1096f35c6a3cef27c42b523",
+      "onChainDigest": "32cceb2cdfeebf5f821a11c65f4251da6ae25cedd1096f35c6a3cef27c42b523",
+      "digestMatches32Bytes": true
+    }
+  ],
+  "screenshots": [
+    {
+      "step": 1,
+      "file": "v21-d3-paso-01-validador-publico-v2-v21.png",
+      "url": "https://dev.culturago.cl/verify",
+      "description": "Validador público sin sesión (/verify) con el código V2.1 cg2_-5piGh6w7-LrIjGr listo para consultar."
+    },
+    {
+      "step": 2,
+      "file": "v21-d3-paso-02-qr-a1-reemplazada-y-b1-revocada.png",
+      "url": "https://dev.culturago.cl/credentials/cg2_-5piGh6w7-LrIjGr",
+      "description": "Ficha pública del QR original A1 (cg2_-5piGh6w7-LrIjGr): muestra estado Reemplazada + huella íntegra para A1, enlace directo a B1 (cg2_t92YVjjT6w6HK56U) y estado Revocada de B1 confirmado en su propia lectura Soroban."
+    },
+    {
+      "step": 3,
+      "file": "v21-d3-paso-03-qr-b1-revocada-huella-integra.png",
+      "url": "https://dev.culturago.cl/credentials/cg2_t92YVjjT6w6HK56U",
+      "description": "Ficha pública del QR de B1 (cg2_t92YVjjT6w6HK56U): muestra Vigencia = Revocada (ledger 6353976), Integridad = Huella íntegra (32/32 B) y vínculo get_predecessor hacia A1."
+    },
+    {
+      "step": 4,
+      "file": "v21-d3-paso-04-qr-a2-activa-confirmada.png",
+      "url": "https://dev.culturago.cl/credentials/cg2_z19XOEQQXDwR-SRu",
+      "description": "Ficha pública del QR de A2 (cg2_z19XOEQQXDwR-SRu): muestra Vigencia = Activa (ledger 6353974) e Integridad = Huella íntegra (32/32 B)."
+    },
+    {
+      "step": 5,
+      "file": "v21-d3-paso-05-stellar-no-disponible.png",
+      "url": "https://dev.culturago.cl/credentials/cg2_z19XOEQQXDwR-SRu?demo=unavailable",
+      "description": "Aviso explícito de indisponibilidad de Stellar RPC: indica que en ese momento no se pudo confirmar vigencia ni huella en Stellar Testnet."
+    },
+    {
+      "step": 6,
+      "file": "v21-d3-paso-06-fallo-parcial-sucesora-pendiente.png",
+      "url": "https://dev.culturago.cl/credentials/cg2_-5piGh6w7-LrIjGr?demo=successor-unavailable",
+      "description": "Caso parcial de indisponibilidad en A1: conserva el reemplazo A1 -> B1 confirmado en Soroban e indica que el estado actual de la sucesora B1 está pendiente de verificación."
+    },
+    {
+      "step": 7,
+      "file": "v21-d3-paso-07-compatibilidad-noviembre-v2.png",
+      "url": "https://dev.culturago.cl/credentials/cg2_bcNUtw-vqL9a_htS",
+      "description": "Compatibilidad intacta de las credenciales V2 de noviembre sin sesión contra el contrato V2 original (CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6)."
+    }
+  ],
+  "driveWeek3FolderUrl": "https://drive.google.com/drive/folders/10xHPNSae6T8RAwp8lBcvFeNcLd4-VTac"
+}

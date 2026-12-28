@@ -363,17 +363,31 @@ export class SorobanStellarGateway implements StellarGateway {
   }
 
   async verifyCredentialV2(query: {
-    publicId: string;
-    payloadDigest: string;
+    publicId?: string;
+    credentialIdHexOverride?: string;
+    payloadDigest?: string | null;
     participationId?: string | null;
     familyCode?: V2ContractFamilyCode;
     issuerEntityId?: string;
     subjectEntityId?: string;
     eventEntityId?: string;
     actorAddress?: string;
+    includeV21Lineage?: boolean;
   }): Promise<ChainVerificationV2> {
-    assertHex32(query.payloadDigest, 'payloadDigest');
-    const credentialIdHex = computeV2CredentialIdHex(query.publicId);
+    if (query.payloadDigest != null) {
+      assertHex32(query.payloadDigest, 'payloadDigest');
+    }
+    if (query.credentialIdHexOverride != null) {
+      assertHex32(query.credentialIdHexOverride, 'credentialIdHexOverride');
+    }
+    if (!query.credentialIdHexOverride && !query.publicId) {
+      throw domainError(
+        'INVALID_INPUT',
+        'verifyCredentialV2 requires either publicId or credentialIdHexOverride'
+      );
+    }
+    const credentialIdHex =
+      query.credentialIdHexOverride ?? computeV2CredentialIdHex(query.publicId!);
     const signerPublicKey =
       (this.signer as { publicKey?: string; address?: string } | null)?.publicKey ??
       (this.signer as { publicKey?: string; address?: string } | null)?.address ??
@@ -384,7 +398,8 @@ export class SorobanStellarGateway implements StellarGateway {
       signerPublicKey ||
       process.env.STELLAR_TESTNET_OPERATOR_ADDRESS?.trim() ||
       process.env.STELLAR_TESTNET_ADMIN_ADDRESS?.trim() ||
-      query.publicId;
+      query.publicId ||
+      credentialIdHex;
 
     const raw = await this.transport.readback({
       contractId: this.config.credentialRegistryContractId,
@@ -414,6 +429,9 @@ export class SorobanStellarGateway implements StellarGateway {
         schemaMatches: false,
         digestMatches: false,
         revokedLedger: null,
+        revokedReasonHash: null,
+        successorIdHex: null,
+        predecessorIdHex: null,
       };
     }
 
@@ -486,18 +504,54 @@ export class SorobanStellarGateway implements StellarGateway {
       );
     }
 
+    let successorIdHex: string | null = null;
+    let predecessorIdHex: string | null = null;
+    if (query.includeV21Lineage) {
+      const [succRaw, predRaw] = await Promise.all([
+        this.transport.readback({
+          contractId: this.config.credentialRegistryContractId,
+          method: 'get_successor',
+          args: [bytes32(credentialIdHex)],
+          actorAddress,
+        }),
+        this.transport.readback({
+          contractId: this.config.credentialRegistryContractId,
+          method: 'get_predecessor',
+          args: [bytes32(credentialIdHex)],
+          actorAddress,
+        }),
+      ]);
+      successorIdHex = toHexString(succRaw);
+      predecessorIdHex = toHexString(predRaw);
+      if (succRaw !== null && !isHex32(successorIdHex)) {
+        throw domainError(
+          'INVALID_CHAIN_RESPONSE',
+          'Contract get_successor returned malformed successor bytes'
+        );
+      }
+      if (predRaw !== null && !isHex32(predecessorIdHex)) {
+        throw domainError(
+          'INVALID_CHAIN_RESPONSE',
+          'Contract get_predecessor returned malformed predecessor bytes'
+        );
+      }
+    }
+
     const tokenId =
       record.token_id !== null && record.token_id !== undefined
         ? String(record.token_id)
         : null;
 
-    const digestMatches = compareDigests32ByteForByte(
-      query.payloadDigest,
-      record.metadata_hash as string | Buffer | Uint8Array | null | undefined
-    );
+    const digestMatches =
+      query.payloadDigest != null
+        ? compareDigests32ByteForByte(
+            query.payloadDigest,
+            record.metadata_hash as string | Buffer | Uint8Array | null | undefined
+          )
+        : false;
 
     let scopeMatches = scopeIdHex !== null;
-    if (query.familyCode !== undefined) {
+    if (query.familyCode !== undefined && (query.familyCode === 103 || query.participationId)) {
       const expectedScopeHex = computeV2ScopeIdHex(
         query.familyCode,
         query.participationId
@@ -558,6 +612,8 @@ export class SorobanStellarGateway implements StellarGateway {
       digestMatches,
       revokedLedger,
       revokedReasonHash: toHexString(record.revoked_reason_hash),
+      successorIdHex,
+      predecessorIdHex,
     };
   }
 

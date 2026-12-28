@@ -37,6 +37,12 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
 
           <nav className="flex items-center gap-3 sm:gap-6 shrink-0">
             <Link
+              href="/verify"
+              className="text-xs sm:text-sm font-medium text-[#171A2C]/75 hover:text-[#20B7A6] transition-colors whitespace-nowrap"
+            >
+              Verificar QR / Código
+            </Link>
+            <Link
               href="/evento/fdvc-2026"
               className="text-xs sm:text-sm font-medium text-[#171A2C]/75 hover:text-[#5B3FD0] transition-colors whitespace-nowrap"
             >
