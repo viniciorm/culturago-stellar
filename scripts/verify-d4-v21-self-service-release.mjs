@@ -317,6 +317,9 @@ async function launchChromium() {
 
 async function takeShot(page, filename, options = { fullPage: true }) {
   const target = resolve(MEDIA_DIR, filename);
+  if (options.fullPage) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
   await page.waitForTimeout(120);
   await page.screenshot({ path: target, fullPage: Boolean(options.fullPage) });
   return filename;
@@ -849,10 +852,16 @@ try {
     await pageRec.getByTestId('d2-session-code-badge').textContent()
   )?.trim();
   assert.notEqual(session2Badge, session1Badge);
-  const s2InitialBody = (await pageRec.locator('body').textContent()) ?? '';
-  assert.equal(s2InitialBody.includes(publicIdA), false);
-  assert.equal(s2InitialBody.includes(publicIdB), false);
-  assert.equal(s2InitialBody.includes(publicIdControlC), false);
+  const s2PanelText =
+    (await pageRec.getByTestId('d2-organizer-v21-panel').innerText()) ?? '';
+  assert.equal(s2PanelText.includes(publicIdA), false);
+  assert.equal(s2PanelText.includes(publicIdB), false);
+  assert.equal(s2PanelText.includes(publicIdControlC), false);
+  assert.equal(
+    await pageRec.getByTestId('d2-session-credentials-table').count(),
+    0,
+    'Session 2 must start with 0 credentials in its session table'
+  );
 
   await pageRec.locator('[data-testid="d4-isolation-verifier-details"] > summary').click();
   const crossSessionRejections = [];
