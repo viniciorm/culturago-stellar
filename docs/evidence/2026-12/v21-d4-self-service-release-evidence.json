@@ -1,0 +1,388 @@
+{
+  "sprint": "Instawards December 2026",
+  "milestone": "Week 4 / D4 — Self-Service Testnet Demo and Release Evidence",
+  "observedAt": "2026-12-28T22:06:27.563Z",
+  "evaluatorStartUrl": "https://dev.culturago.cl",
+  "organizerSelfServiceUrl": "https://dev.culturago.cl/organizer",
+  "publicValidatorUrl": "https://dev.culturago.cl/verify",
+  "contracts": {
+    "v21ContractId": "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+    "v21ExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+    "preservedNovemberV2ContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+    "novemberV2ExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6"
+  },
+  "dedicatedTestnetSignerAddress": "GA5PR7FSYR3U4UQEMAFHBZ5VASPIXZLUKCGCURP6V3SGIJJLW2XB7NGL",
+  "evaluatorDiscoveryVerified": {
+    "homePageDesktop1440x900": true,
+    "homePageMobile390x844": true,
+    "organizerEntryDesktop1440x900": true,
+    "organizerEntryMobile390x844": true,
+    "requiresInvitationCode": false,
+    "requiresPasskey": false,
+    "requiresTeamAssistance": false
+  },
+  "sessions": {
+    "session1Code": "Sesión aislada: DEMO-8EE92C",
+    "session2Code": "Sesión aislada: DEMO-A2C9F0",
+    "session1FinalQuota": "5 / 5 usadas · 0 restantes",
+    "dailyQuotaAfterWalkthrough": "9 / 40 usadas · 31 restantes"
+  },
+  "storyCredentials": {
+    "A_original_replaced": {
+      "publicId": "cg2__aM_RPMxuPg0q8Q8",
+      "credentialIdHex": "d76476cbe60c4824f6718d91489b430bcc2edc2cc123af2d283d417eb6af871a",
+      "fichaUrl": "https://dev.culturago.cl/credentials/cg2__aM_RPMxuPg0q8Q8",
+      "qrSvgUrl": "https://dev.culturago.cl/api/credentials/cg2__aM_RPMxuPg0q8Q8/qr",
+      "qrPngUrl": "https://dev.culturago.cl/api/credentials/cg2__aM_RPMxuPg0q8Q8/qr?format=png",
+      "verifyJsonUrl": "https://dev.culturago.cl/api/verify/cg2__aM_RPMxuPg0q8Q8",
+      "savedQrFiles": [
+        "docs/evidence/2026-12/qr/qr-d4-a-original-cg2__aM_RPMxuPg0q8Q8.svg",
+        "docs/evidence/2026-12/qr/qr-d4-a-original-cg2__aM_RPMxuPg0q8Q8.png"
+      ],
+      "digestHex": "69b3ac71d100a0f23c3fbbdfc84cbccc33709bc19b5a2a310f27de86b9a00e66",
+      "onChainMetadataHashHex": "69b3ac71d100a0f23c3fbbdfc84cbccc33709bc19b5a2a310f27de86b9a00e66",
+      "issuedTxHash": "40181b89055cc7f763f130d4bfbc791ee3c8983ea849135c292f20a1002d6803",
+      "issuedLedger": 6494371,
+      "replacedTxHash": "14437af7d8631b446e6466da33578fe96215fda39e88e6320eae77f7cd3ae39c",
+      "replacedLedger": 6494373,
+      "linkedSuccessorPublicId": "cg2_P1iYa8ja2hxctE0s",
+      "publicLifecycleWithoutSession": "Reemplazada",
+      "publicIntegrityWithoutSession": "Huella íntegra (coincide 32/32 bytes)"
+    },
+    "B_successor_revoked": {
+      "publicId": "cg2_P1iYa8ja2hxctE0s",
+      "credentialIdHex": "022d60b805b847fbe4539e72770fd806248ab8e87f58505502bd2222a97b675e",
+      "fichaUrl": "https://dev.culturago.cl/credentials/cg2_P1iYa8ja2hxctE0s",
+      "qrSvgUrl": "https://dev.culturago.cl/api/credentials/cg2_P1iYa8ja2hxctE0s/qr",
+      "qrPngUrl": "https://dev.culturago.cl/api/credentials/cg2_P1iYa8ja2hxctE0s/qr?format=png",
+      "verifyJsonUrl": "https://dev.culturago.cl/api/verify/cg2_P1iYa8ja2hxctE0s",
+      "savedQrFiles": [
+        "docs/evidence/2026-12/qr/qr-d4-b-sucesora-cg2_P1iYa8ja2hxctE0s.svg",
+        "docs/evidence/2026-12/qr/qr-d4-b-sucesora-cg2_P1iYa8ja2hxctE0s.png"
+      ],
+      "digestHex": "7eb1b0e80cc3d3563cb574a1d32b486bfee4c5351c9d28443005538c5f4fafe3",
+      "onChainMetadataHashHex": "7eb1b0e80cc3d3563cb574a1d32b486bfee4c5351c9d28443005538c5f4fafe3",
+      "issuedByReplaceTxHash": "14437af7d8631b446e6466da33578fe96215fda39e88e6320eae77f7cd3ae39c",
+      "issuedLedger": 6494373,
+      "revokedTxHash": "997555b9b20a9aa471c9d4ba830657aa4ec71b36ac07e8ee7e606e5a658a30ca",
+      "revokedLedger": 6494374,
+      "revokedReasonHashHex": "ba21f45c3bbf06a97fa80ed528f0eb4c2b35292dc696caccbfc2400676865252",
+      "linkedPredecessorPublicId": "cg2__aM_RPMxuPg0q8Q8",
+      "publicLifecycleWithoutSession": "Revocada",
+      "publicIntegrityWithoutSession": "Huella íntegra (coincide 32/32 bytes)"
+    },
+    "C_active_control": {
+      "publicId": "cg2_DQgs39w2x47ugtkZ",
+      "credentialIdHex": "21c7fa69a546aa98f15fa12e32cc16e5176cc0b32fd4826cd59929c609d3f251",
+      "fichaUrl": "https://dev.culturago.cl/credentials/cg2_DQgs39w2x47ugtkZ",
+      "qrSvgUrl": "https://dev.culturago.cl/api/credentials/cg2_DQgs39w2x47ugtkZ/qr",
+      "qrPngUrl": "https://dev.culturago.cl/api/credentials/cg2_DQgs39w2x47ugtkZ/qr?format=png",
+      "verifyJsonUrl": "https://dev.culturago.cl/api/verify/cg2_DQgs39w2x47ugtkZ",
+      "savedQrFiles": [
+        "docs/evidence/2026-12/qr/qr-d4-c-control-activa-cg2_DQgs39w2x47ugtkZ.svg",
+        "docs/evidence/2026-12/qr/qr-d4-c-control-activa-cg2_DQgs39w2x47ugtkZ.png"
+      ],
+      "digestHex": "6544135541deff17d410627dc096dc563d59dd9882d953da6c46dec545596ef9",
+      "onChainMetadataHashHex": "6544135541deff17d410627dc096dc563d59dd9882d953da6c46dec545596ef9",
+      "issuedTxHash": "bf540b617361842476aa37cfabb39afc1b63dc29c04ab31e700a62c3831c1130",
+      "issuedLedger": 6494372,
+      "publicLifecycleWithoutSession": "Activa",
+      "publicIntegrityWithoutSession": "Huella íntegra (coincide 32/32 bytes)"
+    },
+    "D_fifth_write_quota_cap": {
+      "publicId": "cg2_BE-aDowgJhgHgl-W",
+      "credentialIdHex": "8b7905cbd18ab7175f29da36e542b95ab9207db16997d4b5562c325b9763bb0e",
+      "fichaUrl": "https://dev.culturago.cl/credentials/cg2_BE-aDowgJhgHgl-W",
+      "digestHex": "db884b9ff76f9a84a9df343035748313bf3972f4c1a59da0ecbb2d89eb01a02b",
+      "onChainMetadataHashHex": "db884b9ff76f9a84a9df343035748313bf3972f4c1a59da0ecbb2d89eb01a02b",
+      "issuedTxHash": "ae6fa454a1573af2f268ce3efca93e236e05453875ebadaffdb9c615f4fb5f7a",
+      "issuedLedger": 6494379,
+      "publicLifecycleWithoutSession": "Activa"
+    }
+  },
+  "realConfirmedTestnetTransactionsVsSimulatedFaults": {
+    "realConfirmedOnStellarTestnet": [
+      {
+        "order": 1,
+        "operation": "issue_credential_v2 (Credencial A)",
+        "credential": "cg2__aM_RPMxuPg0q8Q8",
+        "txHash": "40181b89055cc7f763f130d4bfbc791ee3c8983ea849135c292f20a1002d6803",
+        "ledger": 6494371,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/40181b89055cc7f763f130d4bfbc791ee3c8983ea849135c292f20a1002d6803"
+      },
+      {
+        "order": 2,
+        "operation": "issue_credential_v2 (Credencial activa de control C)",
+        "credential": "cg2_DQgs39w2x47ugtkZ",
+        "txHash": "bf540b617361842476aa37cfabb39afc1b63dc29c04ab31e700a62c3831c1130",
+        "ledger": 6494372,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/bf540b617361842476aa37cfabb39afc1b63dc29c04ab31e700a62c3831c1130"
+      },
+      {
+        "order": 3,
+        "operation": "replace_credential (Reemplazo atómico A -> B, preset_solo_pro_category)",
+        "credential": "cg2__aM_RPMxuPg0q8Q8 -> cg2_P1iYa8ja2hxctE0s",
+        "txHash": "14437af7d8631b446e6466da33578fe96215fda39e88e6320eae77f7cd3ae39c",
+        "ledger": 6494373,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/14437af7d8631b446e6466da33578fe96215fda39e88e6320eae77f7cd3ae39c"
+      },
+      {
+        "order": 4,
+        "operation": "revoke_credential (Revocación de B, revocation_attendance_rectification)",
+        "credential": "cg2_P1iYa8ja2hxctE0s",
+        "txHash": "997555b9b20a9aa471c9d4ba830657aa4ec71b36ac07e8ee7e606e5a658a30ca",
+        "ledger": 6494374,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/997555b9b20a9aa471c9d4ba830657aa4ec71b36ac07e8ee7e606e5a658a30ca"
+      },
+      {
+        "order": 5,
+        "operation": "issue_credential_v2 (Credencial D para alcanzar tope real 5/5 de cuota por sesión)",
+        "credential": "cg2_BE-aDowgJhgHgl-W",
+        "txHash": "ae6fa454a1573af2f268ce3efca93e236e05453875ebadaffdb9c615f4fb5f7a",
+        "ledger": 6494379,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/ae6fa454a1573af2f268ce3efca93e236e05453875ebadaffdb9c615f4fb5f7a"
+      }
+    ],
+    "realServerEnforcedOffChainRejectionsZeroChainTx": [
+      {
+        "category": "Same-session revoked lifecycle guard (contrast against ownership)",
+        "session": "Sesión aislada: DEMO-8EE92C",
+        "target": "cg2_P1iYa8ja2hxctE0s",
+        "serverCode": "INVALID_STATE_TRANSITION",
+        "serverMessage": "No se puede reemplazar una credencial que ya fue revocada",
+        "quotaPreserved": "4 / 5 usadas (1 restantes)",
+        "stellarTxSubmitted": false
+      },
+      {
+        "category": "Cross-session ownership isolation guard",
+        "fromSession": "Sesión aislada: DEMO-A2C9F0",
+        "targetCredential": "cg2__aM_RPMxuPg0q8Q8",
+        "targetRole": "A (original reemplazada de Sesión 1)",
+        "attemptedOperation": "replace",
+        "serverCode": "UNAUTHORIZED",
+        "serverMessage": "Operación rechazada: solo podés operar sobre credenciales sintéticas propias de tu sesión",
+        "session2QuotaAfterRejection": "0 / 5 usadas (5 restantes)",
+        "stellarTxSubmitted": false
+      },
+      {
+        "category": "Cross-session ownership isolation guard",
+        "fromSession": "Sesión aislada: DEMO-A2C9F0",
+        "targetCredential": "cg2_P1iYa8ja2hxctE0s",
+        "targetRole": "B (sucesora revocada de Sesión 1)",
+        "attemptedOperation": "revoke",
+        "serverCode": "UNAUTHORIZED",
+        "serverMessage": "Operación rechazada: solo podés operar sobre credenciales sintéticas propias de tu sesión",
+        "session2QuotaAfterRejection": "0 / 5 usadas (5 restantes)",
+        "stellarTxSubmitted": false
+      },
+      {
+        "category": "Cross-session ownership isolation guard",
+        "fromSession": "Sesión aislada: DEMO-A2C9F0",
+        "targetCredential": "cg2_DQgs39w2x47ugtkZ",
+        "targetRole": "C (credencial activa de control de Sesión 1)",
+        "attemptedOperation": "revoke",
+        "serverCode": "UNAUTHORIZED",
+        "serverMessage": "Operación rechazada: solo podés operar sobre credenciales sintéticas propias de tu sesión",
+        "session2QuotaAfterRejection": "0 / 5 usadas (5 restantes)",
+        "stellarTxSubmitted": false
+      },
+      {
+        "category": "Cross-session ownership isolation guard",
+        "fromSession": "Sesión aislada: DEMO-A2C9F0",
+        "targetCredential": "cg2_DQgs39w2x47ugtkZ",
+        "targetRole": "C (credencial activa de control de Sesión 1)",
+        "attemptedOperation": "replace",
+        "serverCode": "UNAUTHORIZED",
+        "serverMessage": "Operación rechazada: solo podés operar sobre credenciales sintéticas propias de tu sesión",
+        "session2QuotaAfterRejection": "0 / 5 usadas (5 restantes)",
+        "stellarTxSubmitted": false
+      },
+      {
+        "category": "Per-session write quota exhaustion (6th write attempt at 5/5)",
+        "session": "Sesión aislada: DEMO-8EE92C",
+        "target": "cg2_BE-aDowgJhgHgl-W",
+        "visibleBanner": "Cuota de escritura por sesión alcanzada (5/5 operaciones en esta sesión demo).",
+        "serverMessage": "Límite de escritura por sesión alcanzado (5/5 operaciones en esta sesión demo).",
+        "quotaPreserved": "5 / 5 usadas · 0 restantes",
+        "stellarTxSubmitted": false
+      }
+    ],
+    "simulatedReadOnlyRpcFaultsForUiNotices": [
+      {
+        "mode": "?demo=unavailable (indisponibilidad primaria de Stellar RPC)",
+        "url": "https://dev.culturago.cl/credentials/cg2_DQgs39w2x47ugtkZ?demo=unavailable",
+        "mutatesDatabaseOrChain": false,
+        "visibleBanner": "No se pudo confirmar el estado en Stellar en este momento"
+      },
+      {
+        "mode": "?demo=successor-unavailable (lectura real de A en Soroban + fallo simulado al consultar sucesora B)",
+        "url": "https://dev.culturago.cl/credentials/cg2__aM_RPMxuPg0q8Q8?demo=successor-unavailable",
+        "mutatesDatabaseOrChain": false,
+        "visibleBanner": "Reemplazo confirmado · estado actual de la sucesora pendiente de verificación"
+      }
+    ]
+  },
+  "novemberV2CompatibilityAfterD4Deploy": [
+    {
+      "milestone": "Noviembre D2",
+      "publicId": "cg2_5bjYVuqiWWw0JEWP",
+      "url": "https://dev.culturago.cl/credentials/cg2_5bjYVuqiWWw0JEWP",
+      "httpStatus": 200,
+      "cookieCount": 0,
+      "protocolBadge": "Registro V2",
+      "verifiedContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+      "txHash": "a11f5c4c81ae80db6fb7b9d6f73290fb3cb82085606568ce25954f35db1073f1",
+      "ledger": 5887587,
+      "lifecycleLabel": "Activa",
+      "integrityLabel": "Huella íntegra (coincide 32/32 bytes)",
+      "recomputedDigest": "b6cb7b4e2eb15aedd2c5142dfc5c176947fa924df541bd0d9cdf811cd18177ac",
+      "onChainDigest": "b6cb7b4e2eb15aedd2c5142dfc5c176947fa924df541bd0d9cdf811cd18177ac",
+      "digestMatches32Bytes": true
+    },
+    {
+      "milestone": "Noviembre D3",
+      "publicId": "cg2_qrxLiD7HACX_RFd7",
+      "url": "https://dev.culturago.cl/credentials/cg2_qrxLiD7HACX_RFd7",
+      "httpStatus": 200,
+      "cookieCount": 0,
+      "protocolBadge": "Registro V2",
+      "verifiedContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+      "txHash": "50b9132ce5adfe4f699814e332067863756d45efc7e3f5b511736bd6c1e5654a",
+      "ledger": 5940289,
+      "lifecycleLabel": "Activa",
+      "integrityLabel": "Huella íntegra (coincide 32/32 bytes)",
+      "recomputedDigest": "4709179726d359a6cc041594836c22eb812884da940fcf77bc786bf0a74701e7",
+      "onChainDigest": "4709179726d359a6cc041594836c22eb812884da940fcf77bc786bf0a74701e7",
+      "digestMatches32Bytes": true
+    },
+    {
+      "milestone": "Noviembre D4",
+      "publicId": "cg2_bcNUtw-vqL9a_htS",
+      "url": "https://dev.culturago.cl/credentials/cg2_bcNUtw-vqL9a_htS",
+      "httpStatus": 200,
+      "cookieCount": 0,
+      "protocolBadge": "Registro V2",
+      "verifiedContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+      "txHash": "02a703ccc1a35b5491abe2d4f9ae9c9960e8f46822e70cc76daf987ea0a7e8d9",
+      "ledger": 6027319,
+      "lifecycleLabel": "Activa",
+      "integrityLabel": "Huella íntegra (coincide 32/32 bytes)",
+      "recomputedDigest": "32cceb2cdfeebf5f821a11c65f4251da6ae25cedd1096f35c6a3cef27c42b523",
+      "onChainDigest": "32cceb2cdfeebf5f821a11c65f4251da6ae25cedd1096f35c6a3cef27c42b523",
+      "digestMatches32Bytes": true
+    }
+  ],
+  "screenshots": [
+    {
+      "step": "01-portada-escritorio",
+      "file": "v21-d4-paso-01-portada-entrada-demo-escritorio.png",
+      "url": "https://dev.culturago.cl",
+      "viewport": "1440x900",
+      "description": "Portada en escritorio (sesión limpia, 0 cookies): acceso directo \"Demo Testnet\" en navegación, CTA en hero y tarjeta guiada de 3 pasos para iniciar sin invitación ni passkey."
+    },
+    {
+      "step": "02-organizer-escritorio",
+      "file": "v21-d4-paso-02-organizer-entrada-autoservicio-escritorio.png",
+      "url": "https://dev.culturago.cl/organizer",
+      "viewport": "1440x900",
+      "description": "Entrada autoservicio en /organizer en escritorio (0 cookies, 0 campos requeridos): branding oficial CulturaGO, guía de 3 pasos y botón directo para iniciar sesión sintética aislada."
+    },
+    {
+      "step": "01b-portada-movil",
+      "file": "v21-d4-paso-01b-portada-entrada-demo-movil.png",
+      "url": "https://dev.culturago.cl",
+      "viewport": "390x844",
+      "description": "Portada en móvil (390x844, sesión limpia): encabezado en dos filas sin solapamiento del logo, botón \"Demo Testnet\" y tarjeta autoservicio visible sin scroll horizontal."
+    },
+    {
+      "step": "02b-organizer-movil",
+      "file": "v21-d4-paso-02b-organizer-entrada-autoservicio-movil.png",
+      "url": "https://dev.culturago.cl/organizer",
+      "viewport": "390x844",
+      "description": "Entrada autoservicio en /organizer en móvil (390x844, 0 cookies): dirección del contrato V2.1 envuelta sin desborde horizontal y botón de inicio inmediato visible."
+    },
+    {
+      "step": "03-sesion-1-desde-portada",
+      "file": "v21-d4-paso-03-sesion-1-iniciada-desde-portada.png",
+      "url": "https://dev.culturago.cl/organizer",
+      "viewport": "1280x720",
+      "description": "Sesión aislada: DEMO-8EE92C iniciada con un clic desde la portada sin invitación ni passkey, con firmante dedicado (GA5PR7FSYR3U4UQEMAFHBZ5VASPIXZLUKCGCURP6V3SGIJJLW2XB7NGL) y cuota 0/5."
+    },
+    {
+      "step": "04-emision-a-y-qr-original",
+      "file": "v21-d4-paso-04-emision-a-y-qr-original-guardado.png",
+      "url": "https://dev.culturago.cl/organizer",
+      "viewport": "1280x720",
+      "description": "Credencial sintética A (cg2__aM_RPMxuPg0q8Q8) emitida en ledger 6494371 con su código QR original visible y guardado en ese instante (https://dev.culturago.cl/credentials/cg2__aM_RPMxuPg0q8Q8)."
+    },
+    {
+      "step": "05-reemplazo-atomico-a-por-b",
+      "file": "v21-d4-paso-05-reemplazo-atomico-a-por-b.png",
+      "url": "https://dev.culturago.cl/organizer",
+      "viewport": "1280x720",
+      "description": "Reemplazo atómico confirmado en Soroban V2.1: A (cg2__aM_RPMxuPg0q8Q8) → B (cg2_P1iYa8ja2hxctE0s) en ledger 6494373, con vínculos get_successor y get_predecessor verificados 32/32 B."
+    },
+    {
+      "step": "06-revocacion-b-confirmada",
+      "file": "v21-d4-paso-06-revocacion-sucesora-b-confirmada.png",
+      "url": "https://dev.culturago.cl/organizer",
+      "viewport": "1280x720",
+      "description": "Sucesora B (cg2_P1iYa8ja2hxctE0s) revocada en ledger 6494374. La tabla de linaje de Sesión aislada: DEMO-8EE92C exhibe A Reemplazada (→ B), B Revocada (← A) y C Activa de control (cg2_DQgs39w2x47ugtkZ)."
+    },
+    {
+      "step": "07-qr-original-a-sin-sesion",
+      "file": "v21-d4-paso-07-qr-original-a-sin-sesion-muestra-b-revocada.png",
+      "url": "https://dev.culturago.cl/credentials/cg2__aM_RPMxuPg0q8Q8",
+      "viewport": "1280x720",
+      "description": "Ficha pública del QR original guardado de A (cg2__aM_RPMxuPg0q8Q8) abierta sin sesión (0 cookies): muestra A Reemplazada (ledger 6494373) y la sucesora B (cg2_P1iYa8ja2hxctE0s) Revocada (ledger 6494374) con lectura directa de Stellar Testnet."
+    },
+    {
+      "step": "08-ficha-b-revocada-sin-sesion",
+      "file": "v21-d4-paso-08-ficha-b-revocada-sin-sesion.png",
+      "url": "https://dev.culturago.cl/credentials/cg2_P1iYa8ja2hxctE0s",
+      "viewport": "1280x720",
+      "description": "Ficha pública de la sucesora B (cg2_P1iYa8ja2hxctE0s) sin sesión (0 cookies): Vigencia = Revocada (ledger 6494374), Huella íntegra (32/32 B) y vínculo get_predecessor hacia A (cg2__aM_RPMxuPg0q8Q8)."
+    },
+    {
+      "step": "09-aislamiento-sesion-2-rechazo-servidor",
+      "file": "v21-d4-paso-09-aislamiento-sesion-2-rechazo-servidor.png",
+      "url": "https://dev.culturago.cl/organizer",
+      "viewport": "1280x720",
+      "description": "Segunda sesión aislada (Sesión aislada: DEMO-A2C9F0): 0 credenciales de Sesión aislada: DEMO-8EE92C listadas y rechazo UNAUTHORIZED del servidor al intentar modificar la credencial activa de control C (cg2_DQgs39w2x47ugtkZ), conservando cuota 0/5 y C Activa."
+    },
+    {
+      "step": "10-cuota-agotada-y-rechazo-6ta-escritura",
+      "file": "v21-d4-paso-10-cuota-agotada-5-de-5-y-rechazo.png",
+      "url": "https://dev.culturago.cl/organizer",
+      "viewport": "1280x720",
+      "description": "Aviso de cuota agotada en Sesión aislada: DEMO-8EE92C (5 / 5 usadas · 0 restantes) y rechazo RATE_LIMITED del servidor al intentar una sexta escritura sobre cg2_BE-aDowgJhgHgl-W, sin enviar transacción a Stellar."
+    },
+    {
+      "step": "11-rpc-no-disponible-primario",
+      "file": "v21-d4-paso-11-aviso-stellar-rpc-no-disponible.png",
+      "url": "https://dev.culturago.cl/credentials/cg2_DQgs39w2x47ugtkZ?demo=unavailable",
+      "viewport": "1280x720",
+      "description": "Aviso simulado de Stellar RPC no disponible (?demo=unavailable sobre cg2_DQgs39w2x47ugtkZ sin sesión): informa explícitamente que no se pudo confirmar vigencia ni huella en Stellar Testnet."
+    },
+    {
+      "step": "11b-rpc-no-disponible-parcial-sucesora",
+      "file": "v21-d4-paso-11b-fallo-parcial-sucesora-pendiente.png",
+      "url": "https://dev.culturago.cl/credentials/cg2__aM_RPMxuPg0q8Q8?demo=successor-unavailable",
+      "viewport": "1280x720",
+      "description": "Fallo parcial simulado al consultar la sucesora (?demo=successor-unavailable sobre el QR original de A cg2__aM_RPMxuPg0q8Q8): conserva A Reemplazada en Soroban e informa que el estado actual de B está pendiente de verificación."
+    },
+    {
+      "step": "12-compatibilidad-noviembre-v2",
+      "file": "v21-d4-paso-12-compatibilidad-noviembre-v2-sin-sesion.png",
+      "url": "https://dev.culturago.cl/credentials/cg2_bcNUtw-vqL9a_htS",
+      "viewport": "1280x720",
+      "description": "Revalidación sin sesión (0 cookies) de los 3 QR V2 de noviembre frente al contrato original CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6: Activa y Huella íntegra (32/32 bytes)."
+    }
+  ],
+  "recordedHorizontalVideo": {
+    "resolution": "1280x720 (16:9 horizontal)",
+    "webmPath": "C:\\Users\\marco\\.gemini\\antigravity\\brain\\d035a001-858b-4671-b1ca-6503e6f4bbe8\\scratch\\d4-media\\CulturaGO-D4-Recorrido-Autoservicio-Horizontal.webm",
+    "mp4Path": "C:\\Users\\marco\\.gemini\\antigravity\\brain\\d035a001-858b-4671-b1ca-6503e6f4bbe8\\scratch\\d4-media\\CulturaGO-D4-Recorrido-Autoservicio-Horizontal-Base.mp4"
+  },
+  "mediaDir": "C:\\Users\\marco\\.gemini\\antigravity\\brain\\d035a001-858b-4671-b1ca-6503e6f4bbe8\\scratch\\d4-media"
+}

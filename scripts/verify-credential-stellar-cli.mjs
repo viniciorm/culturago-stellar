@@ -101,6 +101,67 @@ export const D3_REFERENCE_SUITE = [
   },
 ];
 
+export const D4_REFERENCE_SUITE = [
+  {
+    label: 'D4 Demo Autoservicio · QR Original A Reemplazada con Sucesora B Revocada (A -> B · V2.1)',
+    publicId: 'cg2__aM_RPMxuPg0q8Q8',
+    contractId: DEFAULT_V21_CONTRACT_ID,
+    protocolVersion: 'v2.1',
+    expectedLifecycle: 'replaced',
+    expectedIntegrity: 'intact',
+    expectedSuccessorPublicId: 'cg2_P1iYa8ja2hxctE0s',
+    expectedSuccessorLifecycle: 'revoked',
+  },
+  {
+    label: 'D4 Demo Autoservicio · Sucesora B Revocada con Huella Íntegra (B · V2.1)',
+    publicId: 'cg2_P1iYa8ja2hxctE0s',
+    contractId: DEFAULT_V21_CONTRACT_ID,
+    protocolVersion: 'v2.1',
+    expectedLifecycle: 'revoked',
+    expectedIntegrity: 'intact',
+  },
+  {
+    label: 'D4 Demo Autoservicio · Credencial Activa de Control C (Intacta tras rechazo UNAUTHORIZED · V2.1)',
+    publicId: 'cg2_DQgs39w2x47ugtkZ',
+    contractId: DEFAULT_V21_CONTRACT_ID,
+    protocolVersion: 'v2.1',
+    expectedLifecycle: 'active',
+    expectedIntegrity: 'intact',
+  },
+  {
+    label: 'D4 Demo Autoservicio · Credencial Activa D (5ta escritura 5/5, intacta tras rechazo RATE_LIMITED · V2.1)',
+    publicId: 'cg2_BE-aDowgJhgHgl-W',
+    contractId: DEFAULT_V21_CONTRACT_ID,
+    protocolVersion: 'v2.1',
+    expectedLifecycle: 'active',
+    expectedIntegrity: 'intact',
+  },
+  {
+    label: 'Noviembre D2 Compatibilidad V2',
+    publicId: 'cg2_5bjYVuqiWWw0JEWP',
+    contractId: DEFAULT_V2_CONTRACT_ID,
+    protocolVersion: 'v2',
+    expectedLifecycle: 'active',
+    expectedIntegrity: 'intact',
+  },
+  {
+    label: 'Noviembre D3 Compatibilidad V2',
+    publicId: 'cg2_qrxLiD7HACX_RFd7',
+    contractId: DEFAULT_V2_CONTRACT_ID,
+    protocolVersion: 'v2',
+    expectedLifecycle: 'active',
+    expectedIntegrity: 'intact',
+  },
+  {
+    label: 'Noviembre D4 Compatibilidad V2',
+    publicId: 'cg2_bcNUtw-vqL9a_htS',
+    contractId: DEFAULT_V2_CONTRACT_ID,
+    protocolVersion: 'v2',
+    expectedLifecycle: 'active',
+    expectedIntegrity: 'intact',
+  },
+];
+
 const FAMILY_TO_CODE = {
   participant: 101,
   guest: 102,
@@ -1029,11 +1090,13 @@ async function runCli(argv) {
     payloadBundle = JSON.parse(rawText);
   }
 
-  if (opts.suite === 'd3') {
+  if (opts.suite === 'd3' || opts.suite === 'd4') {
+    const activeSuite =
+      opts.suite === 'd4' ? D4_REFERENCE_SUITE : D3_REFERENCE_SUITE;
     const results = [];
     let allExpectedMatched = true;
 
-    for (const item of D3_REFERENCE_SUITE) {
+    for (const item of activeSuite) {
       const report = await verifyCredentialIndependently(item.publicId, {
         baseUrl: opts.baseUrl,
         rpcUrl: opts.rpcUrl,
@@ -1068,7 +1131,7 @@ async function runCli(argv) {
     if (opts.json) {
       const out = JSON.stringify(
         {
-          suite: 'd3',
+          suite: opts.suite,
           allExpectedMatched,
           results,
         },
@@ -1088,7 +1151,7 @@ async function runCli(argv) {
         console.log('');
       }
       console.log(
-        `Resumen suite D3: ${results.filter((r) => r.matchesExpectation).length}/${results.length} verificaciones independientes concordantes.`
+        `Resumen suite ${opts.suite.toUpperCase()}: ${results.filter((r) => r.matchesExpectation).length}/${results.length} verificaciones independientes concordantes.`
       );
     }
 

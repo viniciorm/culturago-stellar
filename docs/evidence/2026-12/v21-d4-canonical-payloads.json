@@ -1,0 +1,353 @@
+{
+  "description": "CulturaGO Week 4 (D4) canonical payloads bundle for 100% offline-of-DEV keyless Soroban Testnet verification via pnpm verify:stellar",
+  "generatedAt": "2026-12-28T22:06:26.108Z",
+  "v21ContractId": "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+  "preservedNovemberV2ContractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+  "credentials": {
+    "cg2__aM_RPMxuPg0q8Q8": {
+      "role": "D4 Credencial original A (Reemplazada por B)",
+      "contractId": "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+      "protocolVersion": "v2.1",
+      "successorPublicId": "cg2_P1iYa8ja2hxctE0s",
+      "canonicalPayload": {
+        "schema_version": "culturago.credential.v2",
+        "public_id": "cg2__aM_RPMxuPg0q8Q8",
+        "credential_family": "participant",
+        "participation_mode": "solo",
+        "issuer": {
+          "id": "d1000001-0000-4000-8000-000000000001",
+          "display_name": "Agrupación Danza Viva Sintética",
+          "kind": "organization",
+          "slug": "agrupacion-danza-viva-sintetica"
+        },
+        "subject": {
+          "id": "d1000003-0000-4000-8000-000000000003",
+          "display_name": "Camila Danzante Sintética",
+          "kind": "person",
+          "artistic_name": "Kamila Nur",
+          "slug": "camila-danzante-sintetica"
+        },
+        "event": {
+          "id": "5e1261c3-a4eb-451e-8432-91dab5f68311",
+          "name": "Muestra Sintética Reemplazo V2.1 (DEMO-8EE92C)",
+          "year": 2026,
+          "start_date": "2026-12-20",
+          "end_date": "2026-12-21",
+          "location": "Santiago, Chile (Sintético Testnet)"
+        },
+        "claim": {
+          "display_label": "Participante",
+          "display_subtitle": "Solista — Categoría inicial",
+          "presentation_code": "DEC26-SINT-8EE92C-01",
+          "organization_name": "Agrupación Danza Viva Sintética",
+          "roles": [
+            "dancer"
+          ],
+          "evidences": [
+            {
+              "source_type": "participation",
+              "source_id": "a2083b9b-a0d4-444c-acf6-ca92cea7b349",
+              "evidence_role": "confirmed_solo_performance"
+            }
+          ]
+        },
+        "issued_at": "2026-12-28T22:05:11.468Z"
+      }
+    },
+    "cg2_P1iYa8ja2hxctE0s": {
+      "role": "D4 Credencial sucesora B (Revocada)",
+      "contractId": "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+      "protocolVersion": "v2.1",
+      "predecessorPublicId": "cg2__aM_RPMxuPg0q8Q8",
+      "canonicalPayload": {
+        "schema_version": "culturago.credential.v2",
+        "public_id": "cg2_P1iYa8ja2hxctE0s",
+        "credential_family": "participant",
+        "participation_mode": "solo",
+        "issuer": {
+          "id": "d1000001-0000-4000-8000-000000000001",
+          "display_name": "Agrupación Danza Viva Sintética",
+          "kind": "organization",
+          "slug": "agrupacion-danza-viva-sintetica"
+        },
+        "subject": {
+          "id": "d1000003-0000-4000-8000-000000000003",
+          "display_name": "Camila Danzante Sintética",
+          "kind": "person",
+          "artistic_name": "Kamila Nur",
+          "slug": "camila-danzante-sintetica"
+        },
+        "event": {
+          "id": "5e1261c3-a4eb-451e-8432-91dab5f68311",
+          "name": "Muestra Sintética Reemplazo V2.1 (DEMO-8EE92C)",
+          "year": 2026,
+          "start_date": "2026-12-20",
+          "end_date": "2026-12-21",
+          "location": "Santiago, Chile (Sintético Testnet)"
+        },
+        "claim": {
+          "display_label": "Participante",
+          "display_subtitle": "Solista Profesional — Categoría corregida",
+          "presentation_code": "DEC26-SINT-8EE92C-01",
+          "organization_name": "Agrupación Danza Viva Sintética",
+          "roles": [
+            "dancer"
+          ],
+          "evidences": [
+            {
+              "source_type": "participation",
+              "source_id": "a2083b9b-a0d4-444c-acf6-ca92cea7b349",
+              "evidence_role": "confirmed_solo_performance"
+            }
+          ]
+        },
+        "issued_at": "2026-12-28T22:05:23.762Z"
+      }
+    },
+    "cg2_DQgs39w2x47ugtkZ": {
+      "role": "D4 Credencial activa de control C (Intacta tras pruebas de aislamiento)",
+      "contractId": "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+      "protocolVersion": "v2.1",
+      "canonicalPayload": {
+        "schema_version": "culturago.credential.v2",
+        "public_id": "cg2_DQgs39w2x47ugtkZ",
+        "credential_family": "participant",
+        "participation_mode": "solo",
+        "issuer": {
+          "id": "d1000001-0000-4000-8000-000000000001",
+          "display_name": "Agrupación Danza Viva Sintética",
+          "kind": "organization",
+          "slug": "agrupacion-danza-viva-sintetica"
+        },
+        "subject": {
+          "id": "d2000003-0000-4000-8000-000000000003",
+          "display_name": "Valeria Solista Sintética",
+          "kind": "person",
+          "artistic_name": "Valeria Shams",
+          "slug": "valeria-solista-sintetica-d2"
+        },
+        "event": {
+          "id": "5e1261c3-a4eb-451e-8432-91dab5f68311",
+          "name": "Muestra Sintética Reemplazo V2.1 (DEMO-8EE92C)",
+          "year": 2026,
+          "start_date": "2026-12-20",
+          "end_date": "2026-12-21",
+          "location": "Santiago, Chile (Sintético Testnet)"
+        },
+        "claim": {
+          "display_label": "Participante",
+          "display_subtitle": "Solista — Categoría inicial",
+          "presentation_code": "DEC26-SINT-8EE92C-02",
+          "organization_name": "Agrupación Danza Viva Sintética",
+          "roles": [
+            "dancer"
+          ],
+          "evidences": [
+            {
+              "source_type": "participation",
+              "source_id": "d65cb651-6422-4de4-a74e-318886e9096e",
+              "evidence_role": "confirmed_solo_performance"
+            }
+          ]
+        },
+        "issued_at": "2026-12-28T22:05:20.916Z"
+      }
+    },
+    "cg2_BE-aDowgJhgHgl-W": {
+      "role": "D4 Credencial activa D (5ta escritura de cuota, intacta tras rechazo 6/5)",
+      "contractId": "CCHDHMNFK6QORG4IQHTH37ETGHZKHIXTXHCRYLKP7JXQVMQ5U67PNF6Y",
+      "protocolVersion": "v2.1",
+      "canonicalPayload": {
+        "schema_version": "culturago.credential.v2",
+        "public_id": "cg2_BE-aDowgJhgHgl-W",
+        "credential_family": "participant",
+        "participation_mode": "solo",
+        "issuer": {
+          "id": "d1000001-0000-4000-8000-000000000001",
+          "display_name": "Agrupación Danza Viva Sintética",
+          "kind": "organization",
+          "slug": "agrupacion-danza-viva-sintetica"
+        },
+        "subject": {
+          "id": "d1000003-0000-4000-8000-000000000003",
+          "display_name": "Camila Danzante Sintética",
+          "kind": "person",
+          "artistic_name": "Kamila Nur",
+          "slug": "camila-danzante-sintetica"
+        },
+        "event": {
+          "id": "5e1261c3-a4eb-451e-8432-91dab5f68311",
+          "name": "Muestra Sintética Reemplazo V2.1 (DEMO-8EE92C)",
+          "year": 2026,
+          "start_date": "2026-12-20",
+          "end_date": "2026-12-21",
+          "location": "Santiago, Chile (Sintético Testnet)"
+        },
+        "claim": {
+          "display_label": "Participante",
+          "display_subtitle": "Solista — Categoría inicial",
+          "presentation_code": "DEC26-SINT-8EE92C-01",
+          "organization_name": "Agrupación Danza Viva Sintética",
+          "roles": [
+            "dancer"
+          ],
+          "evidences": [
+            {
+              "source_type": "participation",
+              "source_id": "a2083b9b-a0d4-444c-acf6-ca92cea7b349",
+              "evidence_role": "confirmed_solo_performance"
+            }
+          ]
+        },
+        "issued_at": "2026-12-28T22:05:52.828Z"
+      }
+    },
+    "cg2_5bjYVuqiWWw0JEWP": {
+      "role": "Noviembre D2 Compatibilidad V2",
+      "contractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+      "protocolVersion": "v2",
+      "canonicalPayload": {
+        "schema_version": "culturago.credential.v2",
+        "public_id": "cg2_5bjYVuqiWWw0JEWP",
+        "credential_family": "participant",
+        "participation_mode": "solo",
+        "issuer": {
+          "id": "d1000001-0000-4000-8000-000000000001",
+          "display_name": "Agrupación Danza Viva Sintética",
+          "kind": "organization",
+          "slug": "agrupacion-danza-viva-sintetica"
+        },
+        "subject": {
+          "id": "d1000003-0000-4000-8000-000000000003",
+          "display_name": "Camila Danzante Sintética",
+          "kind": "person",
+          "artistic_name": "Kamila Nur",
+          "slug": "camila-danzante-sintetica"
+        },
+        "event": {
+          "id": "d1000009-0000-4000-8000-000000000009",
+          "name": "Encuentro Sintético Danza Árabe Ñuñoa 2026",
+          "year": 2026,
+          "start_date": "2026-11-25",
+          "end_date": "2026-11-26",
+          "location": "Ñuñoa, Santiago"
+        },
+        "claim": {
+          "display_label": "Participante",
+          "display_subtitle": "Solista",
+          "presentation_code": "D1-SINT-003",
+          "organization_name": "Agrupación Danza Viva Sintética",
+          "roles": [
+            "dancer"
+          ],
+          "evidences": [
+            {
+              "source_type": "participation",
+              "source_id": "d100000a-0000-4000-8000-000000000010",
+              "evidence_role": "confirmed_solo_performance"
+            }
+          ]
+        },
+        "issued_at": "2026-11-23T19:19:31.895Z"
+      }
+    },
+    "cg2_qrxLiD7HACX_RFd7": {
+      "role": "Noviembre D3 Compatibilidad V2",
+      "contractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+      "protocolVersion": "v2",
+      "canonicalPayload": {
+        "schema_version": "culturago.credential.v2",
+        "public_id": "cg2_qrxLiD7HACX_RFd7",
+        "credential_family": "participant",
+        "participation_mode": "solo",
+        "issuer": {
+          "id": "d1000001-0000-4000-8000-000000000001",
+          "display_name": "Agrupación Danza Viva Sintética",
+          "kind": "organization",
+          "slug": "agrupacion-danza-viva-sintetica"
+        },
+        "subject": {
+          "id": "d1000003-0000-4000-8000-000000000003",
+          "display_name": "Camila Danzante Sintética",
+          "kind": "person",
+          "artistic_name": "Kamila Nur",
+          "slug": "camila-danzante-sintetica"
+        },
+        "event": {
+          "id": "d3000001-0000-4000-8000-000000000001",
+          "name": "Muestra Sintética D3 Verificación Pública 2026",
+          "year": 2026,
+          "start_date": "2026-11-30",
+          "end_date": "2026-12-01",
+          "location": "Ñuñoa, Santiago"
+        },
+        "claim": {
+          "display_label": "Participante",
+          "display_subtitle": "Solista",
+          "presentation_code": "D3-SINT-001",
+          "organization_name": "Agrupación Danza Viva Sintética",
+          "roles": [
+            "dancer"
+          ],
+          "evidences": [
+            {
+              "source_type": "participation",
+              "source_id": "d3000002-0000-4000-8000-000000000002",
+              "evidence_role": "confirmed_solo_performance"
+            }
+          ]
+        },
+        "issued_at": "2026-11-26T20:31:26.089Z"
+      }
+    },
+    "cg2_bcNUtw-vqL9a_htS": {
+      "role": "Noviembre D4 Compatibilidad V2",
+      "contractId": "CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6",
+      "protocolVersion": "v2",
+      "canonicalPayload": {
+        "schema_version": "culturago.credential.v2",
+        "public_id": "cg2_bcNUtw-vqL9a_htS",
+        "credential_family": "participant",
+        "participation_mode": "solo",
+        "issuer": {
+          "id": "d1000001-0000-4000-8000-000000000001",
+          "display_name": "Agrupación Danza Viva Sintética",
+          "kind": "organization",
+          "slug": "agrupacion-danza-viva-sintetica"
+        },
+        "subject": {
+          "id": "d1000003-0000-4000-8000-000000000003",
+          "display_name": "Camila Danzante Sintética",
+          "kind": "person",
+          "artistic_name": "Kamila Nur",
+          "slug": "camila-danzante-sintetica"
+        },
+        "event": {
+          "id": "d4000001-0000-4000-8000-000000000001",
+          "name": "Cierre Sintético D4 Release MVP 2026",
+          "year": 2026,
+          "start_date": "2026-12-03",
+          "end_date": "2026-12-04",
+          "location": "Ñuñoa, Santiago"
+        },
+        "claim": {
+          "display_label": "Participante",
+          "display_subtitle": "Solista",
+          "presentation_code": "D4-SINT-001",
+          "organization_name": "Agrupación Danza Viva Sintética",
+          "roles": [
+            "dancer"
+          ],
+          "evidences": [
+            {
+              "source_type": "participation",
+              "source_id": "d4000002-0000-4000-8000-000000000002",
+              "evidence_role": "confirmed_solo_performance"
+            }
+          ]
+        },
+        "issued_at": "2026-12-01T21:24:00.269Z"
+      }
+    }
+  }
+}

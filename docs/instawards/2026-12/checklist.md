@@ -32,10 +32,10 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 
 ### D4 · Demo autoservicio y release · 30 h
 
-- [ ] Desplegar en DEV. Entradas visibles en inicio y organizador sin invitación ni passkey.
-- [ ] Ejecutar en sesión limpia: emitir A, reemplazar por B, revocar B y abrir QR de A sin sesión. Mostrar que B fue revocada y que otra sesión no puede modificar A ni B.
-- [ ] Mostrar avisos de cuota y RPC no disponible. Revalidar los tres QR de noviembre.
-- [ ] Publicar URL, recorrido grabado, changelog y matriz con fichas, transacciones, RPC guardado y pruebas PostgreSQL y Soroban.
+- [x] Desplegar en DEV. Entradas visibles en inicio y organizador sin invitación ni passkey (`https://dev.culturago.cl` y `https://dev.culturago.cl/organizer`, SHA `cb35527879e6a0e2c4791b7aaec040951b016c01`, verificadas en escritorio `1440x900` y móvil `390x844` con `0` cookies y `0` campos previos).
+- [x] Ejecutar en sesión limpia: emitir A, reemplazar por B, revocar B y abrir QR de A sin sesión. Mostrar que B fue revocada y que otra sesión no puede modificar A ni B (`DEMO-8EE92C`: emisión de `A` [`cg2__aM_RPMxuPg0q8Q8`](https://dev.culturago.cl/credentials/cg2__aM_RPMxuPg0q8Q8) en ledger `6494371` con QR original guardado, reemplazo atómico `A → B` [`cg2_P1iYa8ja2hxctE0s`](https://dev.culturago.cl/credentials/cg2_P1iYa8ja2hxctE0s) en ledger `6494373`, revocación de `B` en ledger `6494374`, apertura sin sesión del QR de `A` mostrando `A` `Reemplazada` y `B` `Revocada`; `DEMO-A2C9F0`: rechazo `UNAUTHORIZED` sobre `A`, `B` y la credencial activa de control `C` [`cg2_DQgs39w2x47ugtkZ`](https://dev.culturago.cl/credentials/cg2_DQgs39w2x47ugtkZ) conservando estado y cuota `0/5`).
+- [x] Mostrar avisos de cuota y RPC no disponible. Revalidar los tres QR de noviembre (aviso `5/5` en `DEMO-8EE92C` tras emitir `D` `cg2_BE-aDowgJhgHgl-W` en ledger `6494379` y rechazo `RATE_LIMITED` en 6.º intento; avisos simulados `?demo=unavailable` y `?demo=successor-unavailable`; `3/3` credenciales V2 de noviembre activas e íntegras `32/32 B` sobre `CBKX6WIZ25IKKPHIDSTEPLLLMQMRK3DFO5UD3H5YZVXJZ452JNIYHYW6`).
+- [x] Publicar URL, recorrido grabado, changelog y matriz con fichas, transacciones, RPC guardado y pruebas PostgreSQL y Soroban ([`week-4.md`](week-4.md), [`v21-d4-release-matrix.md`](../../evidence/2026-12/v21-d4-release-matrix.md), [`v21-d4-self-service-release-evidence.json`](../../evidence/2026-12/v21-d4-self-service-release-evidence.json), [`v21-d4-rpc-transactions.json`](../../evidence/2026-12/v21-d4-rpc-transactions.json), [`v21-d4-rpc-readbacks.json`](../../evidence/2026-12/v21-d4-rpc-readbacks.json), [`v21-d4-postgres-reconciliation.json`](../../evidence/2026-12/v21-d4-postgres-reconciliation.json), `49` suites / `357` pruebas app+PG, `59/59` pruebas Soroban y recorrido horizontal base en [Drive Week 4](https://drive.google.com/drive/folders/1_RDkn4w-tAHDDL2efg0YvzdCYO5NZPou)).
 
 ## Stellar Passport · Entregas semanales
 
@@ -44,7 +44,7 @@ tres QR, el contrato V2 original, las transacciones y los ledgers de referencia.
 | D1 · enviado el 16-12-2026 | ☑ [Changelog D1](week-1.md) | ☑ [Demo pública](https://drive.google.com/file/d/1XfdPb-Wu4o2kYtDWyweAyPNUmYrcmuZ0/view) | ☑ [Post en X](https://x.com/blakyto/status/2133311963354497056) |
 | D2 · cierre técnico 20-12-2026 | ☐ [Changelog D2 listo (pendiente envío en Passport)](week-2.md) | ☐ [Demo pública publicada en Drive (pendiente envío en Passport)](https://drive.google.com/file/d/1lC3mO6yUzKhxzT4VC0bHRZStzFbUPy0v/view) | ☐ Post público en X (ES/EN, pendiente de publicación y envío) |
 | D3 · envío confirmado por CulturaGO | ☑ [Changelog D3](week-3.md) | ☑ [Video D3](https://drive.google.com/file/d/1TxYPb_UaDjGYPtAhXnp1zYq1GFwp38o2/view) | ☑ [Post bilingüe en X](https://x.com/blakyto/status/2137661772152582156) |
-| D4 | ☐ Changelog con evidencia | ☐ Demo pública ≤3 min | ☐ Post público en X |
+| D4 · cierre técnico 28-12-2026 | ☐ [Changelog D4 y matriz listos (pendiente envío en Passport)](week-4.md) | ☐ [Recorrido horizontal base en Drive (pendiente narración LibreCue, subtítulos EN y envío)](https://drive.google.com/drive/folders/1_RDkn4w-tAHDDL2efg0YvzdCYO5NZPou) | ☐ Post público en X (ES/EN, pendiente de publicación y envío) |
 
 Por semana: guardar PR, SHA, CI, bitácora, capturas y evidencia aplicable. Demo
 con narración ES y subtítulos EN. Post ES/EN con menciones de la guía y
@@ -61,8 +61,8 @@ Confirmar habilitación y fechas en Passport. Cierres internos propuestos:
 - [ ] Mainnet Readiness Plan genérico. Confirmar si aplica y revisar sus instrucciones.
 - [ ] Instawards #3 — Mainnet Readiness Plan. Confirmar aplicabilidad de la tarjeta rotulada para tercera participación.
 - [ ] Discord. Comprobar pertenencia y registrar según Passport.
-- [ ] Kit de marca de la guía. Reutilizar logos SVG/PNG claros y oscuros, colores y tipografías. Actualizar capturas, descripciones y enlaces.
-- [ ] Dejar constancia del siguiente paso del SOW: postulación a SCF Build Award.
+- [x] Kit de marca de la guía. Reutilizar logos SVG/PNG claros y oscuros, colores y tipografías. Actualizar capturas, descripciones y enlaces.
+- [x] Dejar constancia del siguiente paso del SOW: postulación a SCF Build Award ([`week-4.md`](week-4.md) y [`v21-d4-release-matrix.md`](../../evidence/2026-12/v21-d4-release-matrix.md)).
 
 ## Evidencia de compatibilidad de noviembre · 15 de diciembre
 
