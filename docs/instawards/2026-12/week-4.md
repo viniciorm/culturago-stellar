@@ -96,7 +96,7 @@ pnpm verify:stellar -- --suite d4
 pnpm verify:stellar -- --payload-file docs/evidence/2026-12/v21-d4-canonical-payloads.json --suite d4
 ```
 
-## Secuencia lista para grabación y montaje final (`≤ 3 min`, LibreCue ES + subtítulos EN)
+## Recorrido documentado para el video final (`≤ 3 min`, LibreCue ES + subtítulos EN)
 
 En la carpeta `Week 4 — D4 Demo autoservicio y release` de Google Drive quedaron depositados tanto el **recorrido de pantalla horizontal continuo en 16:9 (`1280x720`, `70,8 s`, `CulturaGO-D4-Recorrido-Autoservicio-Horizontal-Base.mp4`)** como las **14 capturas numeradas** siguiendo el orden exacto del guion:
 
@@ -135,8 +135,10 @@ De acuerdo con la sección `07 After the sprint` del SOW de diciembre de 2026, e
 - **Códigos QR guardados de la corrida D4 (`A`, `B` y `C` en SVG/PNG):** [`docs/evidence/2026-12/qr/`](../../evidence/2026-12/qr/)
 - **Carpeta Google Drive Week 4 (changelog, matriz, bitácora, capturas y recorrido horizontal base):** https://drive.google.com/drive/folders/1_RDkn4w-tAHDDL2efg0YvzdCYO5NZPou
 
-## Estado de envío en Stellar Passport
+## Entregables de Semana 4 para Stellar Passport
 
-- **Submit deliverable (Changelog D4 con evidencia):** [`week-4.md`](week-4.md) y [`v21-d4-release-matrix.md`](../../evidence/2026-12/v21-d4-release-matrix.md) listos en GitHub y Google Drive; **pendiente de envío manual en Stellar Passport** tras fusión de `PR #30`.
-- **Submit video (Demo pública ≤ 3 min):** Recorrido horizontal base (`1280x720`, `70,8 s`) y capturas depositados en la carpeta `Week 4` de Google Drive; **pendiente de grabación de narración en LibreCue por Vini, montaje final con subtítulos en inglés y envío en Stellar Passport**.
-- **Submit social proof (Post bilingüe ES/EN en X):** **Pendiente de publicación en X y envío en Stellar Passport**.
+- **Submit deliverable:** [Changelog D4 en `main`](https://github.com/viniciorm/culturago-stellar/blob/main/docs/instawards/2026-12/week-4.md) y [matriz de evidencia](../../evidence/2026-12/v21-d4-release-matrix.md).
+- **Submit video:** [Demo final narrada en español con subtítulos en inglés (1:56)](https://drive.google.com/file/d/1Oy0zaqiyNqhbYvjJ2XiLBOFDpY2N8Uy-/view).
+- **Submit social proof:** [Post bilingüe de CulturaGO en X](https://x.com/blakyto/status/2138648573004656807).
+
+Los tres enlaces están listos. La confirmación de envío en Stellar Passport sigue pendiente de registro.
